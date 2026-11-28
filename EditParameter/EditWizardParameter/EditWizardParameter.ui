@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>640</width>
-    <height>340</height>
+    <width>680</width>
+    <height>420</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -28,7 +28,7 @@
        <widget class="QLabel" name="labelStep">
         <property name="minimumSize">
          <size>
-          <width>120</width>
+          <width>130</width>
           <height>0</height>
          </size>
         </property>
@@ -80,6 +80,12 @@
           <item><property name="text"><string>ハングル</string></property></item>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_0">
+          <property name="text"><string>表示される言語を選択してください</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_0"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_0">
@@ -105,6 +111,13 @@
           <property name="font"><font><pointsize>11</pointsize></font></property>
           <property name="minimum"><number>0</number></property>
           <property name="maximum"><number>64</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_1">
+          <property name="text"><string>接続してソフトウエアでコントロールするカメラの台数を設定してください。
+これはページ数とは異なります。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_1"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -143,6 +156,12 @@
           </item>
          </layout>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_2">
+          <property name="text"><string>カメラのプラグインファイル名をコンボボックスから選択してください</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_2"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_2">
@@ -166,6 +185,13 @@
         <item>
          <widget class="QLineEdit" name="lineEditCameraParam">
           <property name="font"><font><pointsize>11</pointsize></font></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_3">
+          <property name="text"><string>これはカメラプラグインファイルによって異なります。相対パスで設定します。
+GigEカメラの場合、2台以上接続している場合、IPアドレスを記載します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_3"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -195,6 +221,12 @@
           <property name="maximum"><number>999</number></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_4">
+          <property name="text"><string>カメラ番号を設定します。0からの通し番号を設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_4"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_4">
@@ -222,6 +254,13 @@
           <property name="maximum"><number>999999999</number></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_5">
+          <property name="text"><string>画像の横のピクセル数を設定します。カメラプラグインによっては自動的に
+カメラの画素数に合わせます。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_5"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_5">
@@ -247,6 +286,13 @@
           <property name="font"><font><pointsize>11</pointsize></font></property>
           <property name="minimum"><number>1</number></property>
           <property name="maximum"><number>999999999</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_6">
+          <property name="text"><string>画像の縦のピクセル数を設定します。カメラプラグインによっては自動的に
+カメラの画素数に合わせます。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_6"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -277,6 +323,13 @@
           <property name="suffix"><string> nm/pixel</string></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_7">
+          <property name="text"><string>1ピクセルの実際の縦の長さを設定します。収差がある場合、中央付近の
+分解能を設定してください</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_7"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_7">
@@ -303,6 +356,13 @@
           <property name="minimum"><number>0</number></property>
           <property name="maximum"><number>999999999</number></property>
           <property name="suffix"><string> nm/pixel</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_8">
+          <property name="text"><string>1ピクセルの実際の横の長さを設定します。収差がある場合、中央付近の
+分解能を設定してください</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_8"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -332,6 +392,12 @@
           <property name="maximum"><number>256</number></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_9">
+          <property name="text"><string>モノクロカメラの場合1、カラーカメラの場合は3を設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_9"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_9">
@@ -359,6 +425,12 @@
           <property name="maximum"><number>256</number></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_10">
+          <property name="text"><string>撮影して処理するページ数を設定します。これはカメラ台数に一致する必要はありません</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_10"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_10">
@@ -384,6 +456,12 @@
           <property name="font"><font><pointsize>11</pointsize></font></property>
           <property name="minimum"><number>0</number></property>
           <property name="maximum"><number>0</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_11">
+          <property name="text"><string>設定されたカメラ数-1以下を設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_11"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -414,6 +492,12 @@
           <item><property name="text"><string>全画像ページを重ねる</string></property></item>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_12">
+          <property name="text"><string>複数ページの画像を並べる方法を選択します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_12"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_12">
@@ -441,6 +525,12 @@
           <property name="maximum"><number>256</number></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_13">
+          <property name="text"><string>複数の画像ページを設定するとき、同時に全画像を撮影する場合1、2回の撮影トリガーを必要とする場合2を設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_13"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_13">
@@ -466,6 +556,12 @@
           <property name="font"><font><pointsize>11</pointsize></font></property>
           <property name="minimum"><number>0</number></property>
           <property name="maximum"><number>0</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_14">
+          <property name="text"><string>設定されたシーケンス戦略数-1以下を設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_14"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -504,6 +600,12 @@
           </item>
          </layout>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_15">
+          <property name="text"><string>ソフトウエアからコントロールする照明プラグインファイルを選択します。照明をコントロールしないとき、空白を設定してください。相対パスで設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_15"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_15">
@@ -527,6 +629,13 @@
         <item>
          <widget class="QLineEdit" name="lineEditLightParam">
           <property name="font"><font><pointsize>11</pointsize></font></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_16">
+          <property name="text"><string>これは照明プラグインファイルによって異なります。
+Ethernetで制御する照明の場合、IP=XX.XX.XX.XX （IPアドレス）を設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_16"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -553,6 +662,12 @@
          <widget class="QCheckBox" name="checkBoxInitialLightON">
           <property name="font"><font><pointsize>11</pointsize></font></property>
           <property name="text"><string>起動時に照明をONにする</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_17">
+          <property name="text"><string>ソフトウエア起動時に照明を点灯させるときにチェックを入れます。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_17"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -591,6 +706,12 @@
           </item>
          </layout>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_18">
+          <property name="text"><string>PIO（パラレルI/O）プラグインファイルを選択します。PIOを使用しないとき、空白を設定してください。相対パスで設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_18"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_18">
@@ -614,6 +735,12 @@
         <item>
          <widget class="QLineEdit" name="lineEditPIOParam">
           <property name="font"><font><pointsize>11</pointsize></font></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_19">
+          <property name="text"><string>これはPIOプラグインファイルによって異なります。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_19"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -642,6 +769,12 @@
           <property name="text"><string>127.1.1.1</string></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_20">
+          <property name="text"><string>FirebirdデータベースサーバーのIPアドレスを設定します。外部に接続せず自身のデータに読み書きする場合、127.1.1.1を設定します。（LocalHost は名前解決が失敗するとき接続できなくなるのでお勧めしません）</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_20"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_20">
@@ -668,6 +801,13 @@
           <property name="minimum"><number>1</number></property>
           <property name="maximum"><number>65535</number></property>
           <property name="value"><number>3050</number></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_21">
+          <property name="text"><string>Firebirdデータベースポート番号を設定します。通常は3050。3050以外を設定する場合、
+Firebirdサーバー側のポート番号に合わせてください</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_21"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -705,6 +845,34 @@
           </item>
          </layout>
         </item>
+        <item>
+         <layout class="QHBoxLayout" name="hTestDB_22">
+          <item>
+           <widget class="QPushButton" name="pushButtonTestDBConnection">
+            <property name="minimumSize"><size><width>120</width><height>32</height></size></property>
+            <property name="text"><string>接続テスト</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelDBTestResult">
+            <property name="text"><string/></property>
+            <property name="wordWrap"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="hSpacerDBTest_22">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_22">
+          <property name="text"><string>データベースファイル名のサーバー側の絶対パスで設定します。ネットワークドライブの指定は通常はできません。（Firebirdの仕様） 接続テストボタンを押して、確実にサーバーに接続できることを確認してください。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_22"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_22">
@@ -740,6 +908,12 @@
           </item>
          </layout>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_23">
+          <property name="text"><string>マスターデータを保存するフォルダーを設定します。Z:\などのネットワークドライブ名を設定することもできます。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_23"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_23">
@@ -764,6 +938,12 @@
          <widget class="QComboBox" name="comboBoxResultPlugin">
           <property name="font"><font><pointsize>11</pointsize></font></property>
           <property name="editable"><bool>true</bool></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_24">
+          <property name="text"><string>ソフトウエアから出力する結果プラグインファイルを選択します。;で区切ることで、複数のファイルを設定できます。相対パスで設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_24"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -792,6 +972,12 @@
           <property name="editable"><bool>true</bool></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_25">
+          <property name="text"><string>ソフトウエアでアクセスするGeneralStockerプラグインファイルを選択します。;で区切ることで、複数のファイルを設定できます。相対パスで設定します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_25"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_25">
@@ -815,6 +1001,12 @@
         <item>
          <widget class="QLineEdit" name="lineEditGeneralStockerParam">
           <property name="font"><font><pointsize>11</pointsize></font></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_26">
+          <property name="text"><string>これはGeneralStockerプラグインファイルによって異なります。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_26"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -841,6 +1033,12 @@
          <widget class="QCheckBox" name="checkBoxMultiCore">
           <property name="font"><font><pointsize>11</pointsize></font></property>
           <property name="text"><string>マルチコアを使用する</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_27">
+          <property name="text"><string>検査処理においてマルチコア（OpenMP）を使用する場合、チェックを入れます。ただし、アルゴリズムプラグインソフトウエアによっては、常にマルチコアを使用する場合があります。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_27"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -879,6 +1077,12 @@
           </item>
          </layout>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_28">
+          <property name="text"><string>シーケンスファイル（機械とのインターフェースや制御を記載しているスクリプトファイル）を相対パスで設定します</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_28"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_28">
@@ -905,6 +1109,12 @@
           <property name="minimum"><number>0</number></property>
           <property name="maximum"><number>100000000</number></property>
           <property name="suffix"><string> ms</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_29">
+          <property name="text"><string>この時間を超えた処理時間がかかる場合、処理を打ち切ってTimeOverとしてNG出力します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>
         <item><spacer name="vSpacer_29"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
@@ -934,6 +1144,12 @@
           <property name="maximum"><number>100000000</number></property>
          </widget>
         </item>
+        <item>
+         <widget class="QLabel" name="labelDesc_30">
+          <property name="text"><string>NG数がこの個数を超えるとき、処理を打ち切ってMaxErrorとしてNG出力します。</string></property>
+          <property name="wordWrap"><bool>true</bool></property>
+         </widget>
+        </item>
         <item><spacer name="vSpacer_30"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
         <item>
          <layout class="QHBoxLayout" name="hNav_30">
@@ -956,7 +1172,10 @@
         </item>
         <item>
          <widget class="QLabel" name="labelSaveInfo">
-          <property name="text"><string>保存ボタンを押すと設定ファイルに上書き保存します。</string></property>
+          <property name="text"><string>以下のファイルに上書き保存します:
+Global.dat
+MachineInfo.dat
+データベースにOutlineOffsetを設定保存</string></property>
           <property name="wordWrap"><bool>true</bool></property>
          </widget>
         </item>

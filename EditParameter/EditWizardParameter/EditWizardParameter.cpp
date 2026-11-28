@@ -21,15 +21,24 @@
 #include "XGeneralFunc.h"
 #include "XDLLType.h"
 #include "XOpenAA.h"
+#include "XDatabase.h"
+#include "XDatabaseLoader.h"
+#include "XOutlineOffset.h"
 
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLibrary>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QSignalBlocker>
+#include <QSqlDatabase>
+#include <QSqlQuery>
+#include <QSqlRecord>
 
 EditWizardParameter::EditWizardParameter(LayersBase *base
 					,const QString &targetDir
@@ -39,9 +48,12 @@ EditWizardParameter::EditWizardParameter(LayersBase *base
 	, ServiceForLayers(base)
 	, CurrentParam(base)
 	, MachineInfoRegistry(nullptr)
+	, KDatabase(nullptr)
 	, CurrentCameraIndex(0)
 	, CurrentAllocPageIndex(0)
 	, CurrentStrategyPageIndex(0)
+	, CurrentLanguageIndex(0)
+	, DBTestState(0)
 {
 	ui.setupUi(this);
 
@@ -54,7 +66,6 @@ EditWizardParameter::EditWizardParameter(LayersBase *base
 
 	MachineInfoRegistry = new FileRegistry(MachineInfoFilePath);
 
-	ui.labelTargetDir->setText(QStringLiteral("設定ディレクトリ: ") + QDir::toNativeSeparators(TargetDir));
 	setWindowTitle(QStringLiteral("EditWizardParameter : ") + QDir::toNativeSeparators(TargetDir));
 
 	// 全ページの「前」「次」ボタンを一括接続
@@ -71,8 +82,11 @@ EditWizardParameter::EditWizardParameter(LayersBase *base
 	ui.pushButtonPrev_0->setEnabled(false);
 	ui.pushButtonNext_31->setEnabled(false);
 
+	LoadLanguageFile();
 	InitPluginComboBoxes();
 	LoadInitialValues();
+
+	ApplyLanguage(ui.comboBoxLanguage->currentIndex());
 
 	ui.stackedWidget->setCurrentIndex(Page_Language);
 	UpdateStepProgress();
@@ -80,8 +94,317 @@ EditWizardParameter::EditWizardParameter(LayersBase *base
 
 EditWizardParameter::~EditWizardParameter()
 {
+	delete KDatabase;
+	KDatabase = nullptr;
+
 	delete MachineInfoRegistry;
 	MachineInfoRegistry = nullptr;
+}
+
+void EditWizardParameter::LoadLanguageFile()
+{
+	LanguageTable.clear();
+
+	const QString fileName = QStringLiteral("EditWizardParameterLanguage.json");
+	const QStringList candidates = {
+		QDir(QCoreApplication::applicationDirPath()).filePath(fileName),
+		QDir(AppBaseDir).filePath(fileName),
+		QDir(TargetDir).filePath(fileName)
+	};
+
+	QString foundPath;
+	for(const QString &path : candidates){
+		if(QFile::exists(path)){
+			foundPath = path;
+			break;
+		}
+	}
+	if(foundPath.isEmpty()){
+		return;
+	}
+
+	QFile file(foundPath);
+	if(!file.open(QIODevice::ReadOnly)){
+		return;
+	}
+	const QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+	file.close();
+	if(!doc.isObject()){
+		return;
+	}
+
+	const QJsonObject rootObj = doc.object();
+	const QJsonObject stringsObj = rootObj.value(QStringLiteral("strings")).toObject();
+	for(auto it = stringsObj.constBegin(); it != stringsObj.constEnd(); ++it){
+		if(!it.value().isObject()){
+			continue;
+		}
+		QHash<QString, QString> langMap;
+		const QJsonObject entryObj = it.value().toObject();
+		for(auto langIt = entryObj.constBegin(); langIt != entryObj.constEnd(); ++langIt){
+			langMap.insert(langIt.key(), langIt.value().toString());
+		}
+		LanguageTable.insert(it.key(), langMap);
+	}
+}
+
+QString EditWizardParameter::GetCurrentLangCode() const
+{
+	switch(CurrentLanguageIndex){
+	case 1:  return QStringLiteral("en");
+	case 2:  return QStringLiteral("zh_TW");
+	case 3:  return QStringLiteral("zh_CN");
+	case 4:  return QStringLiteral("ko");
+	default: return QStringLiteral("ja");
+	}
+}
+
+QString EditWizardParameter::TrText(const QString &key, const QString &fallbackJa) const
+{
+	const auto it = LanguageTable.constFind(key);
+	if(it != LanguageTable.constEnd()){
+		const QString langCode = GetCurrentLangCode();
+		const auto langIt = it.value().constFind(langCode);
+		if(langIt != it.value().constEnd() && !langIt.value().isEmpty()){
+			return langIt.value();
+		}
+		const auto jaIt = it.value().constFind(QStringLiteral("ja"));
+		if(jaIt != it.value().constEnd() && !jaIt.value().isEmpty()){
+			return jaIt.value();
+		}
+	}
+	return fallbackJa;
+}
+
+void EditWizardParameter::ApplyLanguage(int langIndex)
+{
+	CurrentLanguageIndex = qBound(0, langIndex, 4);
+	if(GetLayersBase() != nullptr){
+		GetLayersBase()->SetLanguageCode(CurrentLanguageIndex);
+	}
+
+	// 言語コンボボックスの表示名切替（シグナル再発火を抑止）
+	{
+		QSignalBlocker blocker(ui.comboBoxLanguage);
+		const int savedIdx = CurrentLanguageIndex;
+		ui.comboBoxLanguage->setItemText(0, TrText(QStringLiteral("lang_ja"),    QStringLiteral("日本語")));
+		ui.comboBoxLanguage->setItemText(1, TrText(QStringLiteral("lang_en"),    QStringLiteral("英語")));
+		ui.comboBoxLanguage->setItemText(2, TrText(QStringLiteral("lang_zh_TW"), QStringLiteral("繁体中国語")));
+		ui.comboBoxLanguage->setItemText(3, TrText(QStringLiteral("lang_zh_CN"), QStringLiteral("簡体中国語")));
+		ui.comboBoxLanguage->setItemText(4, TrText(QStringLiteral("lang_ko"),    QStringLiteral("ハングル")));
+		ui.comboBoxLanguage->setCurrentIndex(savedIdx);
+	}
+
+	// 画像の並べ方コンボボックスの表示名切替
+	{
+		QSignalBlocker blocker(ui.comboBoxImageArrange);
+		const int savedArrange = ui.comboBoxImageArrange->currentIndex();
+		ui.comboBoxImageArrange->setItemText(0, TrText(QStringLiteral("arrange_tile_x"),  QStringLiteral("横にタイル")));
+		ui.comboBoxImageArrange->setItemText(1, TrText(QStringLiteral("arrange_tile_y"),  QStringLiteral("縦にタイル")));
+		ui.comboBoxImageArrange->setItemText(2, TrText(QStringLiteral("arrange_overlap"), QStringLiteral("全画像ページを重ねる")));
+		ui.comboBoxImageArrange->setCurrentIndex(savedArrange);
+	}
+
+	// 全ページの「前」「次」ボタン
+	const QString prevText = TrText(QStringLiteral("btn_prev"), QStringLiteral("前"));
+	const QString nextText = TrText(QStringLiteral("btn_next"), QStringLiteral("次"));
+	const QList<QPushButton *> buttons = ui.stackedWidget->findChildren<QPushButton *>();
+	for(QPushButton *btn : buttons){
+		if(btn->objectName().startsWith(QStringLiteral("pushButtonPrev_"))){
+			btn->setText(prevText);
+		}
+		else if(btn->objectName().startsWith(QStringLiteral("pushButtonNext_"))){
+			btn->setText(nextText);
+		}
+	}
+
+	// 各ページの見出し・固定コントロール・説明文
+	ui.labelTitle_0->setText(TrText(QStringLiteral("labelTitle_0"), QStringLiteral("言語選択")));
+	ui.labelDesc_0->setText(TrText(QStringLiteral("labelDesc_0"), QStringLiteral("表示される言語を選択してください")));
+
+	ui.labelTitle_1->setText(TrText(QStringLiteral("labelTitle_1"), QStringLiteral("カメラ使用台数")));
+	ui.labelDesc_1->setText(TrText(QStringLiteral("labelDesc_1"),
+		QStringLiteral("接続してソフトウエアでコントロールするカメラの台数を設定してください。\nこれはページ数とは異なります。")));
+
+	ui.labelDesc_2->setText(TrText(QStringLiteral("labelDesc_2"),
+		QStringLiteral("カメラのプラグインファイル名をコンボボックスから選択してください")));
+	ui.labelDesc_3->setText(TrText(QStringLiteral("labelDesc_3"),
+		QStringLiteral("これはカメラプラグインファイルによって異なります。相対パスで設定します。\nGigEカメラの場合、2台以上接続している場合、IPアドレスを記載します。")));
+	ui.labelDesc_4->setText(TrText(QStringLiteral("labelDesc_4"),
+		QStringLiteral("カメラ番号を設定します。0からの通し番号を設定します。")));
+
+	ui.labelTitle_5->setText(TrText(QStringLiteral("labelTitle_5"), QStringLiteral("画像の横のピクセル数")));
+	ui.labelDesc_5->setText(TrText(QStringLiteral("labelDesc_5"),
+		QStringLiteral("画像の横のピクセル数を設定します。カメラプラグインによっては自動的に\nカメラの画素数に合わせます。")));
+
+	ui.labelTitle_6->setText(TrText(QStringLiteral("labelTitle_6"), QStringLiteral("画像の縦のピクセル数")));
+	ui.labelDesc_6->setText(TrText(QStringLiteral("labelDesc_6"),
+		QStringLiteral("画像の縦のピクセル数を設定します。カメラプラグインによっては自動的に\nカメラの画素数に合わせます。")));
+
+	ui.labelTitle_7->setText(TrText(QStringLiteral("labelTitle_7"), QStringLiteral("縦の分解能（ナノメートル／ピクセル）")));
+	ui.labelDesc_7->setText(TrText(QStringLiteral("labelDesc_7"),
+		QStringLiteral("1ピクセルの実際の縦の長さを設定します。収差がある場合、中央付近の\n分解能を設定してください")));
+
+	ui.labelTitle_8->setText(TrText(QStringLiteral("labelTitle_8"), QStringLiteral("横の分解能（ナノメートル／ピクセル）")));
+	ui.labelDesc_8->setText(TrText(QStringLiteral("labelDesc_8"),
+		QStringLiteral("1ピクセルの実際の横の長さを設定します。収差がある場合、中央付近の\n分解能を設定してください")));
+
+	ui.labelTitle_9->setText(TrText(QStringLiteral("labelTitle_9"), QStringLiteral("レイヤー数")));
+	ui.labelDesc_9->setText(TrText(QStringLiteral("labelDesc_9"),
+		QStringLiteral("モノクロカメラの場合1、カラーカメラの場合は3を設定します。")));
+
+	ui.labelTitle_10->setText(TrText(QStringLiteral("labelTitle_10"), QStringLiteral("画像ページ数")));
+	ui.labelDesc_10->setText(TrText(QStringLiteral("labelDesc_10"),
+		QStringLiteral("撮影して処理するページ数を設定します。これはカメラ台数に一致する必要はありません")));
+
+	ui.labelDesc_11->setText(TrText(QStringLiteral("labelDesc_11"),
+		QStringLiteral("設定されたカメラ数-1以下を設定します。")));
+
+	ui.labelTitle_12->setText(TrText(QStringLiteral("labelTitle_12"), QStringLiteral("画像の並べ方")));
+	ui.labelDesc_12->setText(TrText(QStringLiteral("labelDesc_12"),
+		QStringLiteral("複数ページの画像を並べる方法を選択します。")));
+
+	ui.labelTitle_13->setText(TrText(QStringLiteral("labelTitle_13"), QStringLiteral("シーケンス戦略数")));
+	ui.labelDesc_13->setText(TrText(QStringLiteral("labelDesc_13"),
+		QStringLiteral("複数の画像ページを設定するとき、同時に全画像を撮影する場合1、2回の撮影トリガーを必要とする場合2を設定します。")));
+
+	ui.labelDesc_14->setText(TrText(QStringLiteral("labelDesc_14"),
+		QStringLiteral("設定されたシーケンス戦略数-1以下を設定します。")));
+
+	ui.labelTitle_15->setText(TrText(QStringLiteral("labelTitle_15"), QStringLiteral("照明プラグインファイル")));
+	ui.labelDesc_15->setText(TrText(QStringLiteral("labelDesc_15"),
+		QStringLiteral("ソフトウエアからコントロールする照明プラグインファイルを選択します。照明をコントロールしないとき、空白を設定してください。相対パスで設定します。")));
+
+	ui.labelTitle_16->setText(TrText(QStringLiteral("labelTitle_16"), QStringLiteral("照明設定（無設定あるいはIPアドレスなど）")));
+	ui.labelDesc_16->setText(TrText(QStringLiteral("labelDesc_16"),
+		QStringLiteral("これは照明プラグインファイルによって異なります。\nEthernetで制御する照明の場合、IP=XX.XX.XX.XX （IPアドレス）を設定します。")));
+
+	ui.labelTitle_17->setText(TrText(QStringLiteral("labelTitle_17"), QStringLiteral("照明の起動時ON設定")));
+	ui.checkBoxInitialLightON->setText(TrText(QStringLiteral("checkBoxInitialLightON"), QStringLiteral("起動時に照明をONにする")));
+	ui.labelDesc_17->setText(TrText(QStringLiteral("labelDesc_17"),
+		QStringLiteral("ソフトウエア起動時に照明を点灯させるときにチェックを入れます。")));
+
+	ui.labelTitle_18->setText(TrText(QStringLiteral("labelTitle_18"), QStringLiteral("PIOプラグインファイル")));
+	ui.labelDesc_18->setText(TrText(QStringLiteral("labelDesc_18"),
+		QStringLiteral("PIO（パラレルI/O）プラグインファイルを選択します。PIOを使用しないとき、空白を設定してください。相対パスで設定します。")));
+
+	ui.labelTitle_19->setText(TrText(QStringLiteral("labelTitle_19"), QStringLiteral("PIO設定（無設定あるいはIPアドレスなど）")));
+	ui.labelDesc_19->setText(TrText(QStringLiteral("labelDesc_19"),
+		QStringLiteral("これはPIOプラグインファイルによって異なります。")));
+
+	ui.labelTitle_20->setText(TrText(QStringLiteral("labelTitle_20"), QStringLiteral("データベースホスト")));
+	ui.labelDesc_20->setText(TrText(QStringLiteral("labelDesc_20"),
+		QStringLiteral("FirebirdデータベースサーバーのIPアドレスを設定します。外部に接続せず自身のデータに読み書きする場合、127.1.1.1を設定します。（LocalHost は名前解決が失敗するとき接続できなくなるのでお勧めしません）")));
+
+	ui.labelTitle_21->setText(TrText(QStringLiteral("labelTitle_21"), QStringLiteral("データベースポート番号")));
+	ui.labelDesc_21->setText(TrText(QStringLiteral("labelDesc_21"),
+		QStringLiteral("Firebirdデータベースポート番号を設定します。通常は3050。3050以外を設定する場合、\nFirebirdサーバー側のポート番号に合わせてください")));
+
+	ui.labelTitle_22->setText(TrText(QStringLiteral("labelTitle_22"), QStringLiteral("データベースファイル名（絶対パス）")));
+	ui.pushButtonTestDBConnection->setText(TrText(QStringLiteral("pushButtonTestDBConnection"), QStringLiteral("接続テスト")));
+	ui.labelDesc_22->setText(TrText(QStringLiteral("labelDesc_22"),
+		QStringLiteral("データベースファイル名のサーバー側の絶対パスで設定します。ネットワークドライブの指定は通常はできません。（Firebirdの仕様） 接続テストボタンを押して、確実にサーバーに接続できることを確認してください。")));
+
+	ui.labelTitle_23->setText(TrText(QStringLiteral("labelTitle_23"), QStringLiteral("マスターデータ保存先フォルダー（絶対パス）")));
+	ui.labelDesc_23->setText(TrText(QStringLiteral("labelDesc_23"),
+		QStringLiteral("マスターデータを保存するフォルダーを設定します。Z:\\などのネットワークドライブ名を設定することもできます。")));
+
+	ui.labelTitle_24->setText(TrText(QStringLiteral("labelTitle_24"), QStringLiteral("結果プラグインファイル")));
+	ui.labelDesc_24->setText(TrText(QStringLiteral("labelDesc_24"),
+		QStringLiteral("ソフトウエアから出力する結果プラグインファイルを選択します。;で区切ることで、複数のファイルを設定できます。相対パスで設定します。")));
+
+	ui.labelTitle_25->setText(TrText(QStringLiteral("labelTitle_25"), QStringLiteral("GeneralStockerプラグインファイル")));
+	ui.labelDesc_25->setText(TrText(QStringLiteral("labelDesc_25"),
+		QStringLiteral("ソフトウエアでアクセスするGeneralStockerプラグインファイルを選択します。;で区切ることで、複数のファイルを設定できます。相対パスで設定します。")));
+
+	ui.labelTitle_26->setText(TrText(QStringLiteral("labelTitle_26"), QStringLiteral("GeneralStocker設定（無設定あるいはIPアドレスなど）")));
+	ui.labelDesc_26->setText(TrText(QStringLiteral("labelDesc_26"),
+		QStringLiteral("これはGeneralStockerプラグインファイルによって異なります。")));
+
+	ui.labelTitle_27->setText(TrText(QStringLiteral("labelTitle_27"), QStringLiteral("マルチコアの使用")));
+	ui.checkBoxMultiCore->setText(TrText(QStringLiteral("checkBoxMultiCore"), QStringLiteral("マルチコアを使用する")));
+	ui.labelDesc_27->setText(TrText(QStringLiteral("labelDesc_27"),
+		QStringLiteral("検査処理においてマルチコア（OpenMP）を使用する場合、チェックを入れます。ただし、アルゴリズムプラグインソフトウエアによっては、常にマルチコアを使用する場合があります。")));
+
+	ui.labelTitle_28->setText(TrText(QStringLiteral("labelTitle_28"), QStringLiteral("シーケンスファイル名（相対パス）")));
+	ui.labelDesc_28->setText(TrText(QStringLiteral("labelDesc_28"),
+		QStringLiteral("シーケンスファイル（機械とのインターフェースや制御を記載しているスクリプトファイル）を相対パスで設定します")));
+
+	ui.labelTitle_29->setText(TrText(QStringLiteral("labelTitle_29"), QStringLiteral("最大検査時間（ミリセカンド）")));
+	ui.labelDesc_29->setText(TrText(QStringLiteral("labelDesc_29"),
+		QStringLiteral("この時間を超えた処理時間がかかる場合、処理を打ち切ってTimeOverとしてNG出力します。")));
+
+	ui.labelTitle_30->setText(TrText(QStringLiteral("labelTitle_30"), QStringLiteral("最大NG個数")));
+	ui.labelDesc_30->setText(TrText(QStringLiteral("labelDesc_30"),
+		QStringLiteral("NG数がこの個数を超えるとき、処理を打ち切ってMaxErrorとしてNG出力します。")));
+
+	ui.labelTitle_31->setText(TrText(QStringLiteral("labelTitle_31"), QStringLiteral("設定の保存")));
+	ui.pushButtonSave->setText(TrText(QStringLiteral("pushButtonSave"), QStringLiteral("保存")));
+
+	UpdateDynamicLabels();
+}
+
+void EditWizardParameter::UpdateDynamicLabels()
+{
+	ui.labelTargetDir->setText(
+		TrText(QStringLiteral("labelTargetDir"), QStringLiteral("設定ディレクトリ: %1"))
+			.arg(QDir::toNativeSeparators(TargetDir)));
+
+	const int dispCamNo = CurrentCameraIndex + 1;
+	ui.labelCameraPluginTitle->setText(
+		TrText(QStringLiteral("labelCameraPluginTitle"), QStringLiteral("カメラ %1 台目のプラグインファイル名"))
+			.arg(dispCamNo));
+	ui.labelCameraParamTitle->setText(
+		TrText(QStringLiteral("labelCameraParamTitle"), QStringLiteral("カメラ %1 台目の設定（無設定あるいはIPアドレスなど）"))
+			.arg(dispCamNo));
+	ui.labelCameraNoTitle->setText(
+		TrText(QStringLiteral("labelCameraNoTitle"), QStringLiteral("カメラ %1 台目のカメラ番号（0から）"))
+			.arg(dispCamNo));
+
+	const int maxCamNo = qMax(0, ui.spinBoxTotalCameraNumb->value() - 1);
+	ui.labelPageCameraAllocTitle->setText(
+		TrText(QStringLiteral("labelPageCameraAllocTitle"), QStringLiteral("画像ページ %1 に割り当てるカメラ番号（0 ～ %2）"))
+			.arg(CurrentAllocPageIndex + 1)
+			.arg(maxCamNo));
+
+	const int maxStratNo = qMax(0, ui.spinBoxMaxStrategyCount->value() - 1);
+	ui.labelPageStrategyTitle->setText(
+		TrText(QStringLiteral("labelPageStrategyTitle"), QStringLiteral("ページ番号 %1 に設定するシーケンス戦略番号（0 ～ %2）"))
+			.arg(CurrentStrategyPageIndex + 1)
+			.arg(maxStratNo));
+
+	UpdateSaveInfoText();
+	UpdateDBTestResultLabel();
+	UpdateStepProgress();
+}
+
+void EditWizardParameter::UpdateSaveInfoText()
+{
+	ui.labelSaveInfo->setText(
+		TrText(QStringLiteral("labelSaveInfo"),
+			QStringLiteral("以下のファイルに上書き保存します:\n%1\n%2\nデータベースにOutlineOffsetを設定保存"))
+			.arg(QDir::toNativeSeparators(GlobalDatFilePath))
+			.arg(QDir::toNativeSeparators(MachineInfoFilePath)));
+}
+
+void EditWizardParameter::UpdateDBTestResultLabel()
+{
+	if(DBTestState > 0){
+		ui.labelDBTestResult->setText(
+			TrText(QStringLiteral("db_test_ok_label"), QStringLiteral("接続成功: データベースを正常に開けました。")));
+	}
+	else if(DBTestState < 0){
+		ui.labelDBTestResult->setText(
+			TrText(QStringLiteral("db_test_ng_label"), QStringLiteral("接続失敗")));
+	}
+	else{
+		ui.labelDBTestResult->clear();
+	}
+}
+
+void EditWizardParameter::on_comboBoxLanguage_currentIndexChanged(int index)
+{
+	ApplyLanguage(index);
 }
 
 QString EditWizardParameter::GetPluginDLLFolder() const
@@ -188,7 +511,10 @@ void EditWizardParameter::LoadInitialValues()
 	if(language < 0 || language >= ui.comboBoxLanguage->count()){
 		language = 0;
 	}
-	ui.comboBoxLanguage->setCurrentIndex(language);
+	{
+		QSignalBlocker blocker(ui.comboBoxLanguage);
+		ui.comboBoxLanguage->setCurrentIndex(language);
+	}
 
 	// 2. Global.dat の読み込み
 	QFile globalFile(GlobalDatFilePath);
@@ -290,6 +616,8 @@ void EditWizardParameter::LoadInitialValues()
 			? CurrentParam.LocalDatabase_Port
 			: 3050);
 	ui.lineEditDBFile->setText(CurrentParam.LocalDatabase_FileName);
+	DBTestState = 0;
+	ui.labelDBTestResult->clear();
 
 	// マスターデータ保存先
 	ui.lineEditMasterFolder->setText(CurrentParam.ImageFilePath);
@@ -350,11 +678,14 @@ void EditWizardParameter::LoadCameraUI(int camIdx)
 	const int dispNo = camIdx + 1;
 
 	ui.labelCameraPluginTitle->setText(
-		QStringLiteral("カメラ %1 台目のプラグインファイル名").arg(dispNo));
+		TrText(QStringLiteral("labelCameraPluginTitle"), QStringLiteral("カメラ %1 台目のプラグインファイル名"))
+			.arg(dispNo));
 	ui.labelCameraParamTitle->setText(
-		QStringLiteral("カメラ %1 台目の設定（無設定あるいはIPアドレスなど）").arg(dispNo));
+		TrText(QStringLiteral("labelCameraParamTitle"), QStringLiteral("カメラ %1 台目の設定（無設定あるいはIPアドレスなど）"))
+			.arg(dispNo));
 	ui.labelCameraNoTitle->setText(
-		QStringLiteral("カメラ %1 台目のカメラ番号（0から）").arg(dispNo));
+		TrText(QStringLiteral("labelCameraNoTitle"), QStringLiteral("カメラ %1 台目のカメラ番号（0から）"))
+			.arg(dispNo));
 
 	ui.comboBoxCameraPlugin->setCurrentText(CameraEntries[camIdx].PluginFileName);
 	ui.lineEditCameraParam->setText(CameraEntries[camIdx].ParamStr);
@@ -379,7 +710,7 @@ void EditWizardParameter::LoadPageCameraAllocUI(int pageIdx)
 	ui.spinBoxPageCameraNo->setMaximum(maxCamNo);
 
 	ui.labelPageCameraAllocTitle->setText(
-		QStringLiteral("画像ページ %1 に割り当てるカメラ番号（0 ～ %2）")
+		TrText(QStringLiteral("labelPageCameraAllocTitle"), QStringLiteral("画像ページ %1 に割り当てるカメラ番号（0 ～ %2）"))
 			.arg(pageIdx + 1)
 			.arg(maxCamNo));
 
@@ -404,7 +735,7 @@ void EditWizardParameter::LoadPageStrategyUI(int pageIdx)
 	ui.spinBoxPageStrategyNo->setMaximum(maxStratNo);
 
 	ui.labelPageStrategyTitle->setText(
-		QStringLiteral("ページ番号 %1 に設定するシーケンス戦略番号（0 ～ %2）")
+		TrText(QStringLiteral("labelPageStrategyTitle"), QStringLiteral("ページ番号 %1 に設定するシーケンス戦略番号（0 ～ %2）"))
 			.arg(pageIdx + 1)
 			.arg(maxStratNo));
 
@@ -505,11 +836,14 @@ void EditWizardParameter::SlotNextPage()
 		}
 		break;
 
+	case Page_DBPort:
+		DBTestState = 0;
+		UpdateDBTestResultLabel();
+		ui.stackedWidget->setCurrentIndex(Page_DBFile);
+		break;
+
 	case Page_MaxNGCount:
-		ui.labelSaveInfo->setText(
-			QStringLiteral("以下のファイルに上書き保存します:\n%1\n%2")
-				.arg(QDir::toNativeSeparators(GlobalDatFilePath))
-				.arg(QDir::toNativeSeparators(MachineInfoFilePath)));
+		UpdateSaveInfoText();
 		ui.stackedWidget->setCurrentIndex(Page_Save);
 		break;
 
@@ -617,6 +951,12 @@ void EditWizardParameter::SlotPrevPage()
 		}
 		break;
 
+	case Page_MasterFolder:
+		DBTestState = 0;
+		UpdateDBTestResultLabel();
+		ui.stackedWidget->setCurrentIndex(Page_DBFile);
+		break;
+
 	default:
 		if(cur > 0){
 			ui.stackedWidget->setCurrentIndex(cur - 1);
@@ -698,14 +1038,203 @@ void EditWizardParameter::UpdateStepProgress()
 	ui.progressBar->setMinimum(1);
 	ui.progressBar->setMaximum(totalSteps);
 	ui.progressBar->setValue(curStep);
-	ui.labelStep->setText(QStringLiteral("ステップ %1 / %2").arg(curStep).arg(totalSteps));
+	ui.labelStep->setText(
+		TrText(QStringLiteral("labelStep"), QStringLiteral("ステップ %1 / %2"))
+			.arg(curStep)
+			.arg(totalSteps));
+}
+
+bool EditWizardParameter::BackupFileToBak(const QString &filePath, QString &retErrorMsg) const
+{
+	if(!QFile::exists(filePath)){
+		return true;
+	}
+
+	const QFileInfo fi(filePath);
+	const QString bakPath = fi.dir().filePath(fi.completeBaseName() + QStringLiteral(".bak"));
+
+	if(QFile::exists(bakPath)){
+		if(!QFile::remove(bakPath)){
+			retErrorMsg = TrText(QStringLiteral("msg_bak_remove_err"),
+				QStringLiteral("既存のバックアップファイルを削除できませんでした:\n%1"))
+				.arg(QDir::toNativeSeparators(bakPath));
+			return false;
+		}
+	}
+
+	if(!QFile::rename(filePath, bakPath)){
+		retErrorMsg = TrText(QStringLiteral("msg_bak_rename_err"),
+			QStringLiteral("元のファイルをバックアップファイルに変更できませんでした:\n%1 -> %2"))
+			.arg(QDir::toNativeSeparators(filePath))
+			.arg(QDir::toNativeSeparators(bakPath));
+		return false;
+	}
+
+	return true;
+}
+
+bool EditWizardParameter::OpenConfiguredDatabase(QString &retErrorMsg)
+{
+	const QString hostName = ui.lineEditDBHost->text().trimmed();
+	const int     portNo   = ui.spinBoxDBPort->value();
+	const QString dbFile   = ui.lineEditDBFile->text().trimmed();
+
+	if(dbFile.isEmpty()){
+		retErrorMsg = TrText(QStringLiteral("msg_db_file_empty"),
+			QStringLiteral("データベースファイル名が入力されていません。"));
+		return false;
+	}
+
+	bool tModeToShowLoadingDLLWindow = GetLayersBase()->GetParamGlobal()->ModeToShowLoadingDLLWindow;
+	GetLayersBase()->GetParamGlobal()->ModeToShowLoadingDLLWindow = false;
+	if(GetLayersBase()->GetDatabaseLoader(false) == nullptr){
+		QString loaderMsg;
+		GetLayersBase()->InitialDatabaseLoader(loaderMsg);
+		if(GetLayersBase()->GetDatabaseLoader(false) == nullptr){
+			retErrorMsg = TrText(QStringLiteral("msg_db_loader_err"),
+				QStringLiteral("DatabaseLoader の初期化に失敗しました"));
+			if(!loaderMsg.isEmpty()){
+				retErrorMsg += QStringLiteral(": ") + loaderMsg;
+			}
+			GetLayersBase()->GetParamGlobal()->ModeToShowLoadingDLLWindow = tModeToShowLoadingDLLWindow;
+			return false;
+		}
+	}
+
+	if(GetLayersBase()->GetDataBase() != nullptr && GetLayersBase()->GetDataBase()->isOpen()){
+		GetLayersBase()->GetDataBase()->close();
+	}
+
+	QString Msg;
+	GetLayersBase()->InitialDatabaseLoader(Msg);
+	delete KDatabase;
+	KDatabase = new LocalDatabaseBasicClass(
+		GetLayersBase()->GetDatabaseLoader(false),
+		dbFile,
+		hostName,
+		portNo,
+		CurrentParam.TransDatabaseIP,
+		CurrentParam.TransDatabasePort);
+	GetLayersBase()->GetParamGlobal()->ModeToShowLoadingDLLWindow = tModeToShowLoadingDLLWindow;
+
+	if(KDatabase->IsExistDatabase() == false){
+		retErrorMsg = TrText(QStringLiteral("msg_db_not_found"),
+			QStringLiteral("データベースファイルが見つかりません:\n%1")).arg(dbFile);
+		return false;
+	}
+
+	bool        isOpened = false;
+	QString     retErr;
+	QStringList retDrvList;
+	if(GetLayersBase()->OpenDatabase(*KDatabase, isOpened, retErr, retDrvList) == false){
+		retErrorMsg = TrText(QStringLiteral("msg_db_open_err"),
+			QStringLiteral("データベースを開けませんでした:\n%1")).arg(retErr);
+		if(!retDrvList.isEmpty()){
+			retErrorMsg += QStringLiteral("\n")
+				+ TrText(QStringLiteral("msg_db_drivers"), QStringLiteral("利用可能ドライバ: %1"))
+					.arg(retDrvList.join(QStringLiteral(", ")));
+		}
+		return false;
+	}
+
+	return true;
+}
+
+bool EditWizardParameter::SaveOutlineOffsetToDatabase(QString &retErrorMsg)
+{
+	// LayersBase 側の ParamGlobal とページ構成を保存直後の Global.dat に同期
+	QFile reloadFile(GlobalDatFilePath);
+	if(reloadFile.open(QIODevice::ReadOnly)){
+		GetLayersBase()->GetParamGlobal()->LoadParam(&reloadFile);
+		reloadFile.close();
+	}
+	GetLayersBase()->InitialCreatePages(false);
+
+	if(!OpenConfiguredDatabase(retErrorMsg)){
+		return false;
+	}
+
+	// MachineInfo.dat の MachineID を優先し、DB 上に存在しない場合は先頭の MACHINEID を使用
+	int machineID = MachineInfoRegistry->LoadRegInt(QStringLiteral("MachineID"), 0);
+	bool foundMachine = false;
+	{
+		QSqlQuery checkQuery(
+			QStringLiteral("SELECT MACHINEID FROM MACHINE WHERE MACHINEID=%1").arg(machineID),
+			*GetLayersBase()->GetDataBase());
+		if(checkQuery.next()){
+			foundMachine = true;
+		}
+	}
+	if(!foundMachine){
+		QSqlQuery firstQuery(
+			QStringLiteral("SELECT MACHINEID FROM MACHINE ORDER BY MACHINEID"),
+			*GetLayersBase()->GetDataBase());
+		if(firstQuery.next()){
+			machineID = firstQuery.value(firstQuery.record().indexOf(QStringLiteral("MACHINEID"))).toInt();
+			foundMachine = true;
+		}
+	}
+	if(!foundMachine){
+		retErrorMsg = TrText(QStringLiteral("msg_db_no_machine"),
+			QStringLiteral("MACHINE テーブルに更新対象のマシンレコードがありません。"));
+		return false;
+	}
+
+	OutlineOffsetInBlob *outlineOffset = new OutlineOffsetInBlob(GetLayersBase());
+	outlineOffset->Initial();
+
+	const int pageNumb   = CurrentParam.PageNumb;
+	const int arrange    = (pageNumb >= 2) ? ui.comboBoxImageArrange->currentIndex() : 2;
+	const int phaseCount = outlineOffset->GetPhaseCount();
+
+	for(int phase = 0; phase < phaseCount; ++phase){
+		int pageCount = outlineOffset->GetPageCount(phase);
+		if(pageCount <= 0){
+			outlineOffset->Reallocate();
+			pageCount = outlineOffset->GetPageCount(phase);
+		}
+		for(int r = 0; r < pageCount; ++r){
+			OutlineOffsetInPage p = outlineOffset->GetData(phase, r);
+			if(arrange == 0){
+				// 横にタイル (Tile X)
+				p.Dx = r * GetDotPerLine(r);
+				p.Dy = 0;
+			}
+			else if(arrange == 1){
+				// 縦にタイル (Tile Y)
+				p.Dx = 0;
+				p.Dy = r * GetMaxLines(r);
+			}
+			else{
+				// 全画像ページを重ねる
+				p.Dx = 0;
+				p.Dy = 0;
+			}
+			outlineOffset->SetData(phase, r, p);
+		}
+	}
+
+	bool saved = GetLayersBase()->GetDatabaseLoader()->G_SQLSaveOutlineOfset(
+		*GetLayersBase()->GetDataBase(),
+		machineID,
+		outlineOffset);
+
+	delete outlineOffset;
+
+	if(!saved){
+		retErrorMsg = TrText(QStringLiteral("msg_db_outline_save_err"),
+			QStringLiteral("データベースの OutlineOffset の更新に失敗しました (MachineID=%1)。")).arg(machineID);
+		return false;
+	}
+
+	return true;
 }
 
 void EditWizardParameter::on_pushButtonBrowseCameraPlugin_clicked()
 {
 	QString filePath = QFileDialog::getOpenFileName(
 		this,
-		QStringLiteral("カメラプラグインファイルの選択"),
+		TrText(QStringLiteral("dlg_select_camera_plugin"), QStringLiteral("カメラプラグインファイルの選択")),
 		GetPluginDLLFolder(),
 		GetPluginFileFilter());
 	if(!filePath.isEmpty()){
@@ -717,7 +1246,7 @@ void EditWizardParameter::on_pushButtonBrowseLightPlugin_clicked()
 {
 	QString filePath = QFileDialog::getOpenFileName(
 		this,
-		QStringLiteral("照明プラグインファイルの選択"),
+		TrText(QStringLiteral("dlg_select_light_plugin"), QStringLiteral("照明プラグインファイルの選択")),
 		GetPluginDLLFolder(),
 		GetPluginFileFilter());
 	if(!filePath.isEmpty()){
@@ -729,7 +1258,7 @@ void EditWizardParameter::on_pushButtonBrowsePIOPlugin_clicked()
 {
 	QString filePath = QFileDialog::getOpenFileName(
 		this,
-		QStringLiteral("PIOプラグインファイルの選択"),
+		TrText(QStringLiteral("dlg_select_pio_plugin"), QStringLiteral("PIOプラグインファイルの選択")),
 		GetPluginDLLFolder(),
 		GetPluginFileFilter());
 	if(!filePath.isEmpty()){
@@ -745,11 +1274,32 @@ void EditWizardParameter::on_pushButtonBrowseDBFile_clicked()
 	}
 	QString filePath = QFileDialog::getOpenFileName(
 		this,
-		QStringLiteral("データベースファイルの選択"),
+		TrText(QStringLiteral("dlg_select_db_file"), QStringLiteral("データベースファイルの選択")),
 		startDir,
 		QStringLiteral("Firebird Database (*.fdb *.gdb);;All Files (*.*)"));
 	if(!filePath.isEmpty()){
 		ui.lineEditDBFile->setText(QDir::toNativeSeparators(QFileInfo(filePath).absoluteFilePath()));
+		DBTestState = 0;
+		UpdateDBTestResultLabel();
+	}
+}
+
+void EditWizardParameter::on_pushButtonTestDBConnection_clicked()
+{
+	QString errMsg;
+	if(OpenConfiguredDatabase(errMsg)){
+		DBTestState = 1;
+		UpdateDBTestResultLabel();
+		QMessageBox::information(this,
+			TrText(QStringLiteral("dlg_db_test_title"), QStringLiteral("接続テスト")),
+			TrText(QStringLiteral("msg_db_test_ok"), QStringLiteral("データベースに正常に接続できました。")));
+	}
+	else{
+		DBTestState = -1;
+		UpdateDBTestResultLabel();
+		QMessageBox::critical(this,
+			TrText(QStringLiteral("dlg_db_test_err_title"), QStringLiteral("接続テストエラー")),
+			errMsg);
 	}
 }
 
@@ -761,7 +1311,7 @@ void EditWizardParameter::on_pushButtonBrowseMasterFolder_clicked()
 	}
 	QString dirPath = QFileDialog::getExistingDirectory(
 		this,
-		QStringLiteral("マスターデータ保存先フォルダーの選択"),
+		TrText(QStringLiteral("dlg_select_master_folder"), QStringLiteral("マスターデータ保存先フォルダーの選択")),
 		startDir);
 	if(!dirPath.isEmpty()){
 		ui.lineEditMasterFolder->setText(QDir::toNativeSeparators(QDir(dirPath).absolutePath()));
@@ -772,7 +1322,7 @@ void EditWizardParameter::on_pushButtonBrowseSequenceFile_clicked()
 {
 	QString filePath = QFileDialog::getOpenFileName(
 		this,
-		QStringLiteral("シーケンスファイルの選択"),
+		TrText(QStringLiteral("dlg_select_sequence_file"), QStringLiteral("シーケンスファイルの選択")),
 		TargetDir,
 		QStringLiteral("Sequence File (*.dat);;All Files (*.*)"));
 	if(!filePath.isEmpty()){
@@ -875,29 +1425,77 @@ void EditWizardParameter::on_pushButtonSave_clicked()
 	CurrentParam.MaxInspectMilisec = ui.spinBoxMaxInspectMilisec->value();
 	CurrentParam.MaxNGCountsPerCam = ui.spinBoxMaxNGCountsPerCam->value();
 
+	const QString errTitle = TrText(QStringLiteral("dlg_save_error"), QStringLiteral("保存エラー"));
+
+	// Global.dat の直前バックアップ (.bak へ変更。既存 .bak があれば削除してから変更)
+	QString bakErrMsg;
+	if(!BackupFileToBak(GlobalDatFilePath, bakErrMsg)){
+		QMessageBox::critical(this, errTitle, bakErrMsg);
+		return;
+	}
+
 	// Global.dat への上書き保存
 	QFile globalFile(GlobalDatFilePath);
 	if(!globalFile.open(QIODevice::WriteOnly)){
-		QMessageBox::critical(this, QStringLiteral("保存エラー"),
-			QStringLiteral("Global.dat を開けませんでした:\n") + GlobalDatFilePath);
+		QMessageBox::critical(this, errTitle,
+			TrText(QStringLiteral("msg_global_open_err"), QStringLiteral("Global.dat を開けませんでした:\n%1"))
+				.arg(GlobalDatFilePath));
 		return;
 	}
 	bool savedGlobal = CurrentParam.SaveParam(&globalFile);
 	globalFile.close();
 	if(!savedGlobal){
-		QMessageBox::critical(this, QStringLiteral("保存エラー"),
-			QStringLiteral("Global.dat の書き込みに失敗しました。"));
+		QMessageBox::critical(this, errTitle,
+			TrText(QStringLiteral("msg_global_write_err"), QStringLiteral("Global.dat の書き込みに失敗しました。")));
 		return;
+	}
+
+	// MachineInfo.dat の直前バックアップ（既存の他キー保持のため内容を一時退避）
+	QByteArray origMachineInfoData;
+	const bool hadMachineInfo = QFile::exists(MachineInfoFilePath);
+	if(hadMachineInfo){
+		QFile origFile(MachineInfoFilePath);
+		if(origFile.open(QIODevice::ReadOnly)){
+			origMachineInfoData = origFile.readAll();
+			origFile.close();
+		}
+	}
+
+	if(!BackupFileToBak(MachineInfoFilePath, bakErrMsg)){
+		QMessageBox::critical(this, errTitle, bakErrMsg);
+		return;
+	}
+
+	if(hadMachineInfo && !origMachineInfoData.isEmpty()){
+		QFile restoreFile(MachineInfoFilePath);
+		if(restoreFile.open(QIODevice::WriteOnly)){
+			restoreFile.write(origMachineInfoData);
+			restoreFile.close();
+		}
 	}
 
 	// MachineInfo.dat への上書き保存
 	const int language = ui.comboBoxLanguage->currentIndex();
 	if(!MachineInfoRegistry->Save(QStringLiteral("Language"), language)){
-		QMessageBox::critical(this, QStringLiteral("保存エラー"),
-			QStringLiteral("MachineInfo.dat の書き込みに失敗しました:\n") + MachineInfoFilePath);
+		QMessageBox::critical(this, errTitle,
+			TrText(QStringLiteral("msg_machineinfo_write_err"), QStringLiteral("MachineInfo.dat の書き込みに失敗しました:\n%1"))
+				.arg(MachineInfoFilePath));
 		return;
 	}
 
-	QMessageBox::information(this, QStringLiteral("保存完了"),
-		QStringLiteral("Global.dat と MachineInfo.dat に保存しました。"));
+	// データベースへ OutlineOffset を保存
+	QString dbErrMsg;
+	if(!SaveOutlineOffsetToDatabase(dbErrMsg)){
+		QMessageBox::warning(this,
+			TrText(QStringLiteral("dlg_save_partial_title"), QStringLiteral("一部保存完了（DB更新失敗）")),
+			TrText(QStringLiteral("msg_save_partial"),
+				QStringLiteral("Global.dat と MachineInfo.dat は保存しましたが、OutlineOffset のデータベース保存に失敗しました。\n\n%1"))
+				.arg(dbErrMsg));
+		return;
+	}
+
+	QMessageBox::information(this,
+		TrText(QStringLiteral("dlg_save_done_title"), QStringLiteral("保存完了")),
+		TrText(QStringLiteral("msg_save_done"),
+			QStringLiteral("Global.dat、MachineInfo.dat、およびデータベースの OutlineOffset に保存しました。")));
 }

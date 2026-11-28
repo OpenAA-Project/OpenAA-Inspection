@@ -842,7 +842,8 @@ void	LearningLeafForSave::ReleaseData(void)
 			delete	p;
 		}
 		*/
-		delete	[]Data;
+		BYTE	*P=(BYTE *)Data;
+		delete	[]P;
 		Data=NULL;
 	}
 }

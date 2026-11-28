@@ -325,18 +325,21 @@ DisplayImageWithAlgorithm::~DisplayImageWithAlgorithm(void)
 }
 bool	DisplayImageWithAlgorithm::Reallocate(int newPhaseNumb , int newPageNumb ,int newLayerNumb)
 {
-	DisplayImage::Reallocate(newPhaseNumb , newPageNumb ,newLayerNumb);
+	bool	Ret=DisplayImage::Reallocate(newPhaseNumb , newPageNumb ,newLayerNumb);
 	AllocInnerBuffWithAlgorithm();
+	return Ret;
 }
 bool	DisplayImageWithAlgorithm::InsertPage(int IndexPage)	//Create page before Indexed page
 {
-	DisplayImage::InsertPage(IndexPage);
+	bool	Ret=DisplayImage::InsertPage(IndexPage);
 	AllocInnerBuffWithAlgorithm();
+	return Ret;
 }
 bool	DisplayImageWithAlgorithm::RemovePage(int IndexPage)
 {
-	DisplayImage::RemovePage(IndexPage);
+	bool	Ret=DisplayImage::RemovePage(IndexPage);
 	AllocInnerBuffWithAlgorithm();
+	return Ret;
 }
 
 AlgorithmBase	*DisplayImageWithAlgorithm::GetAlgorithmBase(void)	const
@@ -393,7 +396,6 @@ void	DisplayImageWithAlgorithm::InsertIconButton(const QString &BeforeIcon,QWidg
 		}
 	}
 }
-
 
 void	DisplayImageWithAlgorithm::AllUpToolButton(void)
 {

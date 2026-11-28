@@ -1,0 +1,761 @@
+{
+  "languages": ["ja", "en", "zh_TW", "zh_CN", "ko"],
+  "strings": {
+    "labelTargetDir": {
+      "ja": "設定ディレクトリ: %1",
+      "en": "Configuration Directory: %1",
+      "zh_TW": "設定目錄: %1",
+      "zh_CN": "配置目录: %1",
+      "ko": "설정 디렉터리: %1"
+    },
+    "labelStep": {
+      "ja": "ステップ %1 / %2",
+      "en": "Step %1 / %2",
+      "zh_TW": "步驟 %1 / %2",
+      "zh_CN": "步骤 %1 / %2",
+      "ko": "단계 %1 / %2"
+    },
+    "btn_prev": {
+      "ja": "前",
+      "en": "Previous",
+      "zh_TW": "上一步",
+      "zh_CN": "上一步",
+      "ko": "이전"
+    },
+    "btn_next": {
+      "ja": "次",
+      "en": "Next",
+      "zh_TW": "下一步",
+      "zh_CN": "下一步",
+      "ko": "다음"
+    },
+    "lang_ja": {
+      "ja": "日本語",
+      "en": "Japanese",
+      "zh_TW": "日語",
+      "zh_CN": "日语",
+      "ko": "일본어"
+    },
+    "lang_en": {
+      "ja": "英語",
+      "en": "English",
+      "zh_TW": "英語",
+      "zh_CN": "英语",
+      "ko": "영어"
+    },
+    "lang_zh_TW": {
+      "ja": "繁体中国語",
+      "en": "Traditional Chinese",
+      "zh_TW": "繁體中文",
+      "zh_CN": "繁体中文",
+      "ko": "번체 중국어"
+    },
+    "lang_zh_CN": {
+      "ja": "簡体中国語",
+      "en": "Simplified Chinese",
+      "zh_TW": "簡體中文",
+      "zh_CN": "简体中文",
+      "ko": "간체 중국어"
+    },
+    "lang_ko": {
+      "ja": "ハングル",
+      "en": "Korean",
+      "zh_TW": "韓語",
+      "zh_CN": "韩语",
+      "ko": "한국어"
+    },
+    "arrange_tile_x": {
+      "ja": "横にタイル",
+      "en": "Tile Horizontally",
+      "zh_TW": "水平平鋪",
+      "zh_CN": "水平平铺",
+      "ko": "가로 타일 배열"
+    },
+    "arrange_tile_y": {
+      "ja": "縦にタイル",
+      "en": "Tile Vertically",
+      "zh_TW": "垂直平鋪",
+      "zh_CN": "垂直平铺",
+      "ko": "세로 타일 배열"
+    },
+    "arrange_overlap": {
+      "ja": "全画像ページを重ねる",
+      "en": "Overlay All Image Pages",
+      "zh_TW": "重疊所有影像頁面",
+      "zh_CN": "重叠所有图像页面",
+      "ko": "모든 이미지 페이지 겹치기"
+    },
+    "labelTitle_0": {
+      "ja": "言語選択",
+      "en": "Language Selection",
+      "zh_TW": "語言選擇",
+      "zh_CN": "语言选择",
+      "ko": "언어 선택"
+    },
+    "labelDesc_0": {
+      "ja": "表示される言語を選択してください",
+      "en": "Select the display language.",
+      "zh_TW": "請選擇顯示語言。",
+      "zh_CN": "请选择显示语言。",
+      "ko": "표시할 언어를 선택해 주세요."
+    },
+    "labelTitle_1": {
+      "ja": "カメラ使用台数",
+      "en": "Number of Cameras",
+      "zh_TW": "相機使用台數",
+      "zh_CN": "相机使用台数",
+      "ko": "사용 카메라 대수"
+    },
+    "labelDesc_1": {
+      "ja": "接続してソフトウエアでコントロールするカメラの台数を設定してください。\nこれはページ数とは異なります。",
+      "en": "Set the number of connected cameras controlled by the software.\nThis is different from the number of image pages.",
+      "zh_TW": "請設定連接並由軟體控制的相機台數。\n這與頁面數不同。",
+      "zh_CN": "请设置连接并由软件控制的相机台数。\n这与页面数不同。",
+      "ko": "연결하여 소프트웨어로 제어할 카메라 대수를 설정해 주세요.\n이는 페이지 수와 다릅니다."
+    },
+    "labelCameraPluginTitle": {
+      "ja": "カメラ %1 台目のプラグインファイル名",
+      "en": "Camera #%1 Plugin File Name",
+      "zh_TW": "第 %1 台相機的外掛程式檔案名稱",
+      "zh_CN": "第 %1 台相机的插件文件名",
+      "ko": "카메라 %1번 플러그인 파일명"
+    },
+    "labelDesc_2": {
+      "ja": "カメラのプラグインファイル名をコンボボックスから選択してください",
+      "en": "Select the camera plugin file name from the combo box.",
+      "zh_TW": "請從下拉式選單中選擇相機外掛程式檔案名稱。",
+      "zh_CN": "请从下拉框中选择相机插件文件名。",
+      "ko": "콤보 박스에서 카메라 플러그인 파일명을 선택해 주세요."
+    },
+    "labelCameraParamTitle": {
+      "ja": "カメラ %1 台目の設定（無設定あるいはIPアドレスなど）",
+      "en": "Camera #%1 Setting (Blank or IP Address, etc.)",
+      "zh_TW": "第 %1 台相機的設定（未設定或IP位址等）",
+      "zh_CN": "第 %1 台相机的设置（留空或IP地址等）",
+      "ko": "카메라 %1번 설정(미설정 또는 IP 주소 등)"
+    },
+    "labelDesc_3": {
+      "ja": "これはカメラプラグインファイルによって異なります。相対パスで設定します。\nGigEカメラの場合、2台以上接続している場合、IPアドレスを記載します。",
+      "en": "This depends on the camera plugin file. Specify a relative path if applicable.\nFor GigE cameras, enter the IP address when 2 or more cameras are connected.",
+      "zh_TW": "此設定依相機外掛程式檔案而異，請使用相對路徑設定。\n若為 GigE 相機且連接 2 台以上時，請填入 IP 位址。",
+      "zh_CN": "此设置因相机插件文件而异，请使用相对路径设置。\n如果是 GigE 相机且连接 2 台以上时，请填写 IP 地址。",
+      "ko": "이 설정은 카메라 플러그인 파일에 따라 다릅니다. 상대 경로로 설정합니다.\nGigE 카메라의 경우 2대 이상 연결되어 있으면 IP 주소를 기재합니다."
+    },
+    "labelCameraNoTitle": {
+      "ja": "カメラ %1 台目のカメラ番号（0から）",
+      "en": "Camera #%1 Camera Number (Starting from 0)",
+      "zh_TW": "第 %1 台相機的相機編號（從 0 開始）",
+      "zh_CN": "第 %1 台相机的相机编号（从 0 开始）",
+      "ko": "카메라 %1번 카메라 번호(0부터)"
+    },
+    "labelDesc_4": {
+      "ja": "カメラ番号を設定します。0からの通し番号を設定します。",
+      "en": "Set the camera number as a sequential number starting from 0.",
+      "zh_TW": "設定相機編號。請設定從 0 開始的連續編號。",
+      "zh_CN": "设置相机编号。请设置从 0 开始的连续编号。",
+      "ko": "카메라 번호를 설정합니다. 0부터 시작하는 일련번호를 설정합니다."
+    },
+    "labelTitle_5": {
+      "ja": "画像の横のピクセル数",
+      "en": "Image Width (Pixels)",
+      "zh_TW": "影像水平像素數",
+      "zh_CN": "图像水平像素数",
+      "ko": "이미지 가로 픽셀 수"
+    },
+    "labelDesc_5": {
+      "ja": "画像の横のピクセル数を設定します。カメラプラグインによっては自動的に\nカメラの画素数に合わせます。",
+      "en": "Set the horizontal pixel count of the image. Depending on the camera plugin,\nit may automatically match the camera's pixel resolution.",
+      "zh_TW": "設定影像的水平像素數。視相機外掛程式而定，\n可能會自動配合相機的像素數。",
+      "zh_CN": "设置图像的水平像素数。视相机插件而定，\n可能会自动匹配相机的像素数。",
+      "ko": "이미지의 가로 픽셀 수를 설정합니다. 카메라 플러그인에 따라 자동으로\n카메라의 화소 수에 맞춰집니다."
+    },
+    "labelTitle_6": {
+      "ja": "画像の縦のピクセル数",
+      "en": "Image Height (Pixels)",
+      "zh_TW": "影像垂直像素數",
+      "zh_CN": "图像垂直像素数",
+      "ko": "이미지 세로 픽셀 수"
+    },
+    "labelDesc_6": {
+      "ja": "画像の縦のピクセル数を設定します。カメラプラグインによっては自動的に\nカメラの画素数に合わせます。",
+      "en": "Set the vertical pixel count of the image. Depending on the camera plugin,\nit may automatically match the camera's pixel resolution.",
+      "zh_TW": "設定影像的垂直像素數。視相機外掛程式而定，\n可能會自動配合相機的像素數。",
+      "zh_CN": "设置图像的垂直像素数。视相机插件而定，\n可能会自动匹配相机的像素数。",
+      "ko": "이미지의 세로 픽셀 수를 설정합니다. 카메라 플러그인에 따라 자동으로\n카메라의 화소 수에 맞춰집니다."
+    },
+    "labelTitle_7": {
+      "ja": "縦の分解能（ナノメートル／ピクセル）",
+      "en": "Vertical Resolution (nm/pixel)",
+      "zh_TW": "垂直解析度（奈米／像素）",
+      "zh_CN": "垂直分辨率（纳米／像素）",
+      "ko": "세로 분해능(나노미터/픽셀)"
+    },
+    "labelDesc_7": {
+      "ja": "1ピクセルの実際の縦の長さを設定します。収差がある場合、中央付近の\n分解能を設定してください",
+      "en": "Set the actual vertical length of 1 pixel. If optical aberration exists,\nset the resolution near the center.",
+      "zh_TW": "設定 1 像素的實際垂直長度。若有像差，\n請設定中央附近的解析度。",
+      "zh_CN": "设置 1 像素的实际垂直长度。如果有像差，\n请设置中央附近的分辨率。",
+      "ko": "1픽셀의 실제 세로 길이를 설정합니다. 수차가 있는 경우 중앙 부근의\n분해능을 설정해 주세요."
+    },
+    "labelTitle_8": {
+      "ja": "横の分解能（ナノメートル／ピクセル）",
+      "en": "Horizontal Resolution (nm/pixel)",
+      "zh_TW": "水平解析度（奈米／像素）",
+      "zh_CN": "水平分辨率（纳米／像素）",
+      "ko": "가로 분해능(나노미터/픽셀)"
+    },
+    "labelDesc_8": {
+      "ja": "1ピクセルの実際の横の長さを設定します。収差がある場合、中央付近の\n分解能を設定してください",
+      "en": "Set the actual horizontal length of 1 pixel. If optical aberration exists,\nset the resolution near the center.",
+      "zh_TW": "設定 1 像素的實際水平長度。若有像差，\n請設定中央附近的解析度。",
+      "zh_CN": "设置 1 像素的实际水平长度。如果有像差，\n请设置中央附近的分辨率。",
+      "ko": "1픽셀의 실제 가로 길이를 설정합니다. 수차가 있는 경우 중앙 부근의\n분해능을 설정해 주세요."
+    },
+    "labelTitle_9": {
+      "ja": "レイヤー数",
+      "en": "Number of Layers",
+      "zh_TW": "圖層數",
+      "zh_CN": "图层数",
+      "ko": "레이어 수"
+    },
+    "labelDesc_9": {
+      "ja": "モノクロカメラの場合1、カラーカメラの場合は3を設定します。",
+      "en": "Set to 1 for a monochrome camera, or 3 for a color camera.",
+      "zh_TW": "單色相機請設定 1，彩色相機請設定 3。",
+      "zh_CN": "黑白相机请设置 1，彩色相机请设置 3。",
+      "ko": "모노크롬 카메라의 경우 1, 컬러 카메라의 경우 3을 설정합니다."
+    },
+    "labelTitle_10": {
+      "ja": "画像ページ数",
+      "en": "Number of Image Pages",
+      "zh_TW": "影像頁面數",
+      "zh_CN": "图像页面数",
+      "ko": "이미지 페이지 수"
+    },
+    "labelDesc_10": {
+      "ja": "撮影して処理するページ数を設定します。これはカメラ台数に一致する必要はありません",
+      "en": "Set the number of pages to capture and process. This does not need to match the number of cameras.",
+      "zh_TW": "設定要拍攝並處理的頁面數。此數值不需要與相機台數一致。",
+      "zh_CN": "设置要拍摄并处理的页面数。此数值不需要与相机台数一致。",
+      "ko": "촬영하여 처리할 페이지 수를 설정합니다. 이는 카메라 대수와 일치할 필요는 없습니다."
+    },
+    "labelPageCameraAllocTitle": {
+      "ja": "画像ページ %1 に割り当てるカメラ番号（0 ～ %2）",
+      "en": "Camera Number Assigned to Image Page %1 (0 - %2)",
+      "zh_TW": "指派給影像頁面 %1 的相機編號（0 ～ %2）",
+      "zh_CN": "分配给图像页面 %1 的相机编号（0 ～ %2）",
+      "ko": "이미지 페이지 %1에 할당할 카메라 번호(0 ~ %2)"
+    },
+    "labelDesc_11": {
+      "ja": "設定されたカメラ数-1以下を設定します。",
+      "en": "Set a value less than or equal to (number of cameras - 1).",
+      "zh_TW": "請設定為「已設定相機台數 - 1」以下的值。",
+      "zh_CN": "请设置为“已设置相机台数 - 1”以下的值。",
+      "ko": "설정된 카메라 대수 - 1 이하의 값을 설정합니다."
+    },
+    "labelTitle_12": {
+      "ja": "画像の並べ方",
+      "en": "Image Arrangement",
+      "zh_TW": "影像排列方式",
+      "zh_CN": "图像排列方式",
+      "ko": "이미지 배열 방식"
+    },
+    "labelDesc_12": {
+      "ja": "複数ページの画像を並べる方法を選択します。",
+      "en": "Select how multiple image pages are arranged.",
+      "zh_TW": "選擇多個影像頁面的排列方式。",
+      "zh_CN": "选择多个图像页面的排列方式。",
+      "ko": "여러 페이지의 이미지를 배열하는 방식을 선택합니다."
+    },
+    "labelTitle_13": {
+      "ja": "シーケンス戦略数",
+      "en": "Number of Sequence Strategies",
+      "zh_TW": "順序策略數",
+      "zh_CN": "序列策略数",
+      "ko": "시퀀스 전략 수"
+    },
+    "labelDesc_13": {
+      "ja": "複数の画像ページを設定するとき、同時に全画像を撮影する場合1、2回の撮影トリガーを必要とする場合2を設定します。",
+      "en": "When configuring multiple image pages, set to 1 if all images are captured simultaneously, or 2 if two capture triggers are required.",
+      "zh_TW": "設定多個影像頁面時，若同時拍攝所有影像請設定 1，若需要 2 次拍攝觸發請設定 2。",
+      "zh_CN": "设置多个图像页面时，如果同时拍摄所有图像请设置 1，如果需要 2 次拍摄触发请设置 2。",
+      "ko": "여러 이미지 페이지를 설정할 때 모든 이미지를 동시에 촬영하는 경우 1, 2회의 촬영 트리거가 필요한 경우 2를 설정합니다."
+    },
+    "labelPageStrategyTitle": {
+      "ja": "ページ番号 %1 に設定するシーケンス戦略番号（0 ～ %2）",
+      "en": "Sequence Strategy Number for Page %1 (0 - %2)",
+      "zh_TW": "設定給頁面編號 %1 的順序策略編號（0 ～ %2）",
+      "zh_CN": "设置给页面编号 %1 的序列策略编号（0 ～ %2）",
+      "ko": "페이지 번호 %1에 설정할 시퀀스 전략 번호(0 ~ %2)"
+    },
+    "labelDesc_14": {
+      "ja": "設定されたシーケンス戦略数-1以下を設定します。",
+      "en": "Set a value less than or equal to (number of sequence strategies - 1).",
+      "zh_TW": "請設定為「已設定順序策略數 - 1」以下的值。",
+      "zh_CN": "请设置为“已设置序列策略数 - 1”以下的值。",
+      "ko": "설정된 시퀀스 전략 수 - 1 이하의 값을 설정합니다."
+    },
+    "labelTitle_15": {
+      "ja": "照明プラグインファイル",
+      "en": "Light Plugin File",
+      "zh_TW": "照明外掛程式檔案",
+      "zh_CN": "照明插件文件",
+      "ko": "조명 플러그인 파일"
+    },
+    "labelDesc_15": {
+      "ja": "ソフトウエアからコントロールする照明プラグインファイルを選択します。照明をコントロールしないとき、空白を設定してください。相対パスで設定します。",
+      "en": "Select the light plugin file controlled by the software. Leave blank if lighting is not controlled. Specify as a relative path.",
+      "zh_TW": "選擇由軟體控制的照明外掛程式檔案。若不控制照明，請留白。請使用相對路徑設定。",
+      "zh_CN": "选择由软件控制的照明插件文件。如果不控制照明，请留空。请使用相对路径设置。",
+      "ko": "소프트웨어에서 제어할 조명 플러그인 파일을 선택합니다. 조명을 제어하지 않을 때는 비워 두세요. 상대 경로로 설정합니다."
+    },
+    "labelTitle_16": {
+      "ja": "照明設定（無設定あるいはIPアドレスなど）",
+      "en": "Light Setting (Blank or IP Address, etc.)",
+      "zh_TW": "照明設定（未設定或IP位址等）",
+      "zh_CN": "照明设置（留空或IP地址等）",
+      "ko": "조명 설정(미설정 또는 IP 주소 등)"
+    },
+    "labelDesc_16": {
+      "ja": "これは照明プラグインファイルによって異なります。\nEthernetで制御する照明の場合、IP=XX.XX.XX.XX （IPアドレス）を設定します。",
+      "en": "This depends on the light plugin file.\nFor Ethernet-controlled lighting, set IP=XX.XX.XX.XX (IP address).",
+      "zh_TW": "此設定依照明外掛程式檔案而異。\n若為透過乙太網路控制的照明，請設定 IP=XX.XX.XX.XX（IP位址）。",
+      "zh_CN": "此设置因照明插件文件而异。\n如果是通过以太网控制的照明，请设置 IP=XX.XX.XX.XX（IP地址）。",
+      "ko": "이 설정은 조명 플러그인 파일에 따라 다릅니다.\nEthernet으로 제어하는 조명의 경우 IP=XX.XX.XX.XX (IP 주소)를 설정합니다."
+    },
+    "labelTitle_17": {
+      "ja": "照明の起動時ON設定",
+      "en": "Turn Light ON at Startup",
+      "zh_TW": "啟動時開啟照明設定",
+      "zh_CN": "启动时开启照明设置",
+      "ko": "조명 시작 시 ON 설정"
+    },
+    "checkBoxInitialLightON": {
+      "ja": "起動時に照明をONにする",
+      "en": "Turn lighting ON at startup",
+      "zh_TW": "啟動時開啟照明",
+      "zh_CN": "启动时开启照明",
+      "ko": "시작 시 조명 켜기"
+    },
+    "labelDesc_17": {
+      "ja": "ソフトウエア起動時に照明を点灯させるときにチェックを入れます。",
+      "en": "Check this box to turn on the lighting when the software starts.",
+      "zh_TW": "若要在軟體啟動時點亮照明，請勾選此項。",
+      "zh_CN": "如果要在软件启动时点亮照明，请勾选此项。",
+      "ko": "소프트웨어 시작 시 조명을 켜려면 체크하세요."
+    },
+    "labelTitle_18": {
+      "ja": "PIOプラグインファイル",
+      "en": "PIO Plugin File",
+      "zh_TW": "PIO 外掛程式檔案",
+      "zh_CN": "PIO 插件文件",
+      "ko": "PIO 플러그인 파일"
+    },
+    "labelDesc_18": {
+      "ja": "PIO（パラレルI/O）プラグインファイルを選択します。PIOを使用しないとき、空白を設定してください。相対パスで設定します。",
+      "en": "Select the PIO (Parallel I/O) plugin file. Leave blank if PIO is not used. Specify as a relative path.",
+      "zh_TW": "選擇 PIO（並列 I/O）外掛程式檔案。若不使用 PIO，請留白。請使用相對路徑設定。",
+      "zh_CN": "选择 PIO（并行 I/O）插件文件。如果不使用 PIO，请留空。请使用相对路径设置。",
+      "ko": "PIO(병렬 I/O) 플러그인 파일을 선택합니다. PIO를 사용하지 않을 때는 비워 두세요. 상대 경로로 설정합니다."
+    },
+    "labelTitle_19": {
+      "ja": "PIO設定（無設定あるいはIPアドレスなど）",
+      "en": "PIO Setting (Blank or IP Address, etc.)",
+      "zh_TW": "PIO 設定（未設定或IP位址等）",
+      "zh_CN": "PIO 设置（留空或IP地址等）",
+      "ko": "PIO 설정(미설정 또는 IP 주소 등)"
+    },
+    "labelDesc_19": {
+      "ja": "これはPIOプラグインファイルによって異なります。",
+      "en": "This depends on the PIO plugin file.",
+      "zh_TW": "此設定依 PIO 外掛程式檔案而異。",
+      "zh_CN": "此设置因 PIO 插件文件而异。",
+      "ko": "이 설정은 PIO 플러그인 파일에 따라 다릅니다."
+    },
+    "labelTitle_20": {
+      "ja": "データベースホスト",
+      "en": "Database Host",
+      "zh_TW": "資料庫主機",
+      "zh_CN": "数据库主机",
+      "ko": "데이터베이스 호스트"
+    },
+    "labelDesc_20": {
+      "ja": "FirebirdデータベースサーバーのIPアドレスを設定します。外部に接続せず自身のデータに読み書きする場合、127.1.1.1を設定します。（LocalHost は名前解決が失敗するとき接続できなくなるのでお勧めしません）",
+      "en": "Set the IP address of the Firebird database server. To read/write locally without connecting externally, set 127.1.1.1. (LocalHost is not recommended because connection fails if name resolution fails.)",
+      "zh_TW": "設定 Firebird 資料庫伺服器的 IP 位址。若不連線至外部而僅讀寫本機資料，請設定 127.1.1.1。（不建議使用 LocalHost，因為名稱解析失敗時會無法連線）",
+      "zh_CN": "设置 Firebird 数据库服务器的 IP 地址。如果不连接外部而仅读写本机数据，请设置 127.1.1.1。（不建议使用 LocalHost，因为名称解析失败时会无法连接）",
+      "ko": "Firebird 데이터베이스 서버의 IP 주소를 설정합니다. 외부에 연결하지 않고 로컬 데이터를 읽고 쓸 경우 127.1.1.1을 설정합니다. (LocalHost는 이름 확인 실패 시 연결할 수 없으므로 권장하지 않습니다.)"
+    },
+    "labelTitle_21": {
+      "ja": "データベースポート番号",
+      "en": "Database Port Number",
+      "zh_TW": "資料庫連接埠號碼",
+      "zh_CN": "数据库端口号",
+      "ko": "데이터베이스 포트 번호"
+    },
+    "labelDesc_21": {
+      "ja": "Firebirdデータベースポート番号を設定します。通常は3050。3050以外を設定する場合、\nFirebirdサーバー側のポート番号に合わせてください",
+      "en": "Set the Firebird database port number. Normally 3050. If using a value other than 3050,\nmatch it to the Firebird server port number.",
+      "zh_TW": "設定 Firebird 資料庫連接埠號碼。通常為 3050。若設定 3050 以外的值，\n請配合 Firebird 伺服器端的連接埠號碼。",
+      "zh_CN": "设置 Firebird 数据库端口号。通常为 3050。如果设置 3050 以外的值，\n请与 Firebird 服务器端的端口号保持一致。",
+      "ko": "Firebird 데이터베이스 포트 번호를 설정합니다. 보통 3050입니다. 3050 이외의 값을 설정할 경우\nFirebird 서버 측 포트 번호에 맞춰 주세요."
+    },
+    "labelTitle_22": {
+      "ja": "データベースファイル名（絶対パス）",
+      "en": "Database File Name (Absolute Path)",
+      "zh_TW": "資料庫檔案名稱（絕對路徑）",
+      "zh_CN": "数据库文件名（绝对路径）",
+      "ko": "데이터베이스 파일명(절대 경로)"
+    },
+    "pushButtonTestDBConnection": {
+      "ja": "接続テスト",
+      "en": "Connection Test",
+      "zh_TW": "連線測試",
+      "zh_CN": "连接测试",
+      "ko": "연결 테스트"
+    },
+    "labelDesc_22": {
+      "ja": "データベースファイル名のサーバー側の絶対パスで設定します。ネットワークドライブの指定は通常はできません。（Firebirdの仕様） 接続テストボタンを押して、確実にサーバーに接続できることを確認してください。",
+      "en": "Set the server-side absolute path of the database file. Network drives normally cannot be specified (Firebird specification). Press the Connection Test button to verify the server connection.",
+      "zh_TW": "請設定資料庫檔案在伺服器端的絕對路徑。通常無法指定網路磁碟機（Firebird 規格）。請按下連線測試按鈕，確認能確實連線至伺服器。",
+      "zh_CN": "请设置数据库文件在服务器端的绝对路径。通常无法指定网络驱动器（Firebird 规范）。请按下连接测试按钮，确认能够可靠连接到服务器。",
+      "ko": "데이터베이스 파일의 서버 측 절대 경로로 설정합니다. 네트워크 드라이브 지정은 일반적으로 불가능합니다(Firebird 사양). 연결 테스트 버튼을 눌러 서버에 확실히 연결되는지 확인해 주세요."
+    },
+    "labelTitle_23": {
+      "ja": "マスターデータ保存先フォルダー（絶対パス）",
+      "en": "Master Data Storage Folder (Absolute Path)",
+      "zh_TW": "主資料儲存資料夾（絕對路徑）",
+      "zh_CN": "主数据保存文件夹（绝对路径）",
+      "ko": "마스터 데이터 저장 폴더(절대 경로)"
+    },
+    "labelDesc_23": {
+      "ja": "マスターデータを保存するフォルダーを設定します。Z:\\などのネットワークドライブ名を設定することもできます。",
+      "en": "Set the folder for saving master data. A network drive such as Z:\\ can also be specified.",
+      "zh_TW": "設定儲存主資料的資料夾。也可以設定如 Z:\\ 等網路磁碟機名稱。",
+      "zh_CN": "设置保存主数据的文件夹。也可以设置如 Z:\\ 等网络驱动器名。",
+      "ko": "마스터 데이터를 저장할 폴더를 설정합니다. Z:\\ 등의 네트워크 드라이브 이름도 설정할 수 있습니다."
+    },
+    "labelTitle_24": {
+      "ja": "結果プラグインファイル",
+      "en": "Result Plugin File",
+      "zh_TW": "結果外掛程式檔案",
+      "zh_CN": "结果插件文件",
+      "ko": "결과 플러그인 파일"
+    },
+    "labelDesc_24": {
+      "ja": "ソフトウエアから出力する結果プラグインファイルを選択します。;で区切ることで、複数のファイルを設定できます。相対パスで設定します。",
+      "en": "Select the result plugin file output by the software. Multiple files can be specified separated by ';'. Specify as relative paths.",
+      "zh_TW": "選擇由軟體輸出的結果外掛程式檔案。使用 ; 分隔可設定多個檔案。請使用相對路徑設定。",
+      "zh_CN": "选择由软件输出的结果插件文件。使用 ; 分隔可以设置多个文件。请使用相对路径设置。",
+      "ko": "소프트웨어에서 출력할 결과 플러그인 파일을 선택합니다. ;로 구분하여 여러 파일을 설정할 수 있습니다. 상대 경로로 설정합니다."
+    },
+    "labelTitle_25": {
+      "ja": "GeneralStockerプラグインファイル",
+      "en": "GeneralStocker Plugin File",
+      "zh_TW": "GeneralStocker 外掛程式檔案",
+      "zh_CN": "GeneralStocker 插件文件",
+      "ko": "GeneralStocker 플러그인 파일"
+    },
+    "labelDesc_25": {
+      "ja": "ソフトウエアでアクセスするGeneralStockerプラグインファイルを選択します。;で区切ることで、複数のファイルを設定できます。相対パスで設定します。",
+      "en": "Select the GeneralStocker plugin file accessed by the software. Multiple files can be specified separated by ';'. Specify as relative paths.",
+      "zh_TW": "選擇軟體存取的 GeneralStocker 外掛程式檔案。使用 ; 分隔可設定多個檔案。請使用相對路徑設定。",
+      "zh_CN": "选择软件访问的 GeneralStocker 插件文件。使用 ; 分隔可以设置多个文件。请使用相对路径设置。",
+      "ko": "소프트웨어에서 액세스할 GeneralStocker 플러그인 파일을 선택합니다. ;로 구분하여 여러 파일을 설정할 수 있습니다. 상대 경로로 설정합니다."
+    },
+    "labelTitle_26": {
+      "ja": "GeneralStocker設定（無設定あるいはIPアドレスなど）",
+      "en": "GeneralStocker Setting (Blank or IP Address, etc.)",
+      "zh_TW": "GeneralStocker 設定（未設定或IP位址等）",
+      "zh_CN": "GeneralStocker 设置（留空或IP地址等）",
+      "ko": "GeneralStocker 설정(미설정 또는 IP 주소 등)"
+    },
+    "labelDesc_26": {
+      "ja": "これはGeneralStockerプラグインファイルによって異なります。",
+      "en": "This depends on the GeneralStocker plugin file.",
+      "zh_TW": "此設定依 GeneralStocker 外掛程式檔案而異。",
+      "zh_CN": "此设置因 GeneralStocker 插件文件而异。",
+      "ko": "이 설정은 GeneralStocker 플러그인 파일에 따라 다릅니다."
+    },
+    "labelTitle_27": {
+      "ja": "マルチコアの使用",
+      "en": "Use Multi-Core",
+      "zh_TW": "使用多核心",
+      "zh_CN": "使用多核",
+      "ko": "멀티코어 사용"
+    },
+    "checkBoxMultiCore": {
+      "ja": "マルチコアを使用する",
+      "en": "Use multi-core processing",
+      "zh_TW": "使用多核心處理",
+      "zh_CN": "使用多核处理",
+      "ko": "멀티코어 사용"
+    },
+    "labelDesc_27": {
+      "ja": "検査処理においてマルチコア（OpenMP）を使用する場合、チェックを入れます。ただし、アルゴリズムプラグインソフトウエアによっては、常にマルチコアを使用する場合があります。",
+      "en": "Check this box to use multi-core (OpenMP) for inspection processing. Note that some algorithm plugin software always uses multi-core.",
+      "zh_TW": "若要在檢測處理中使用多核心（OpenMP），請勾選此項。但部分演算法外掛程式軟體可能始終使用多核心。",
+      "zh_CN": "如果要在检测处理中使用多核（OpenMP），请勾选此项。但部分算法插件软件可能始终使用多核。",
+      "ko": "검사 처리에서 멀티코어(OpenMP)를 사용하려면 체크하세요. 단, 알고리즘 플러그인 소프트웨어에 따라 항상 멀티코어를 사용하는 경우도 있습니다."
+    },
+    "labelTitle_28": {
+      "ja": "シーケンスファイル名（相対パス）",
+      "en": "Sequence File Name (Relative Path)",
+      "zh_TW": "順序檔案名稱（相對路徑）",
+      "zh_CN": "序列文件名（相对路径）",
+      "ko": "시퀀스 파일명(상대 경로)"
+    },
+    "labelDesc_28": {
+      "ja": "シーケンスファイル（機械とのインターフェースや制御を記載しているスクリプトファイル）を相対パスで設定します",
+      "en": "Set the sequence file (a script file describing machine interfaces and control) as a relative path.",
+      "zh_TW": "請以相對路徑設定順序檔案（記載與機械介面及控制的腳本檔案）。",
+      "zh_CN": "请以相对路径设置序列文件（记载与机械接口及控制的脚本文件）。",
+      "ko": "시퀀스 파일(기계와의 인터페이스 및 제어를 기재한 스크립트 파일)을 상대 경로로 설정합니다."
+    },
+    "labelTitle_29": {
+      "ja": "最大検査時間（ミリセカンド）",
+      "en": "Maximum Inspection Time (ms)",
+      "zh_TW": "最大檢測時間（毫秒）",
+      "zh_CN": "最大检测时间（毫秒）",
+      "ko": "최대 검사 시간(밀리초)"
+    },
+    "labelDesc_29": {
+      "ja": "この時間を超えた処理時間がかかる場合、処理を打ち切ってTimeOverとしてNG出力します。",
+      "en": "If processing exceeds this time, processing is aborted and an NG result is output as TimeOver.",
+      "zh_TW": "若處理時間超過此時間，將中止處理並以 TimeOver 輸出 NG。",
+      "zh_CN": "如果处理时间超过此时间，将中止处理并以 TimeOver 输出 NG。",
+      "ko": "이 시간을 초과하는 처리 시간이 걸릴 경우 처리를 중단하고 TimeOver로 NG 출력합니다."
+    },
+    "labelTitle_30": {
+      "ja": "最大NG個数",
+      "en": "Maximum NG Count",
+      "zh_TW": "最大 NG 數量",
+      "zh_CN": "最大 NG 数量",
+      "ko": "최대 NG 개수"
+    },
+    "labelDesc_30": {
+      "ja": "NG数がこの個数を超えるとき、処理を打ち切ってMaxErrorとしてNG出力します。",
+      "en": "When the number of NGs exceeds this count, processing is aborted and an NG result is output as MaxError.",
+      "zh_TW": "當 NG 數量超過此數量時，將中止處理並以 MaxError 輸出 NG。",
+      "zh_CN": "当 NG 数量超过此数量时，将中止处理并以 MaxError 输出 NG。",
+      "ko": "NG 수가 이 개수를 초과할 때 처리를 중단하고 MaxError로 NG 출력합니다."
+    },
+    "labelTitle_31": {
+      "ja": "設定の保存",
+      "en": "Save Settings",
+      "zh_TW": "儲存設定",
+      "zh_CN": "保存设置",
+      "ko": "설정 저장"
+    },
+    "labelSaveInfo": {
+      "ja": "以下のファイルに上書き保存します:\n%1\n%2\nデータベースにOutlineOffsetを設定保存",
+      "en": "Settings will be overwritten to the following files:\n%1\n%2\nSave OutlineOffset settings to the database",
+      "zh_TW": "將覆寫並儲存至以下檔案:\n%1\n%2\n將 OutlineOffset 設定儲存至資料庫",
+      "zh_CN": "将覆盖保存至以下文件:\n%1\n%2\n将 OutlineOffset 设置保存到数据库",
+      "ko": "다음 파일에 덮어써서 저장합니다:\n%1\n%2\n데이터베이스에 OutlineOffset 설정 저장"
+    },
+    "pushButtonSave": {
+      "ja": "保存",
+      "en": "Save",
+      "zh_TW": "儲存",
+      "zh_CN": "保存",
+      "ko": "저장"
+    },
+    "db_test_ok_label": {
+      "ja": "接続成功: データベースを正常に開けました。",
+      "en": "Connection succeeded: Database opened successfully.",
+      "zh_TW": "連線成功：已正常開啟資料庫。",
+      "zh_CN": "连接成功：已正常打开数据库。",
+      "ko": "연결 성공: 데이터베이스를 정상적으로 열었습니다."
+    },
+    "db_test_ng_label": {
+      "ja": "接続失敗",
+      "en": "Connection failed",
+      "zh_TW": "連線失敗",
+      "zh_CN": "连接失败",
+      "ko": "연결 실패"
+    },
+    "dlg_db_test_title": {
+      "ja": "接続テスト",
+      "en": "Connection Test",
+      "zh_TW": "連線測試",
+      "zh_CN": "连接测试",
+      "ko": "연결 테스트"
+    },
+    "dlg_db_test_err_title": {
+      "ja": "接続テストエラー",
+      "en": "Connection Test Error",
+      "zh_TW": "連線測試錯誤",
+      "zh_CN": "连接测试错误",
+      "ko": "연결 테스트 오류"
+    },
+    "msg_db_test_ok": {
+      "ja": "データベースに正常に接続できました。",
+      "en": "Successfully connected to the database.",
+      "zh_TW": "已成功連線至資料庫。",
+      "zh_CN": "已成功连接到数据库。",
+      "ko": "데이터베이스에 정상적으로 연결되었습니다."
+    },
+    "msg_db_file_empty": {
+      "ja": "データベースファイル名が入力されていません。",
+      "en": "Database file name is empty.",
+      "zh_TW": "尚未輸入資料庫檔案名稱。",
+      "zh_CN": "未输入数据库文件名。",
+      "ko": "데이터베이스 파일명이 입력되지 않았습니다."
+    },
+    "msg_db_loader_err": {
+      "ja": "DatabaseLoader の初期化に失敗しました",
+      "en": "Failed to initialize DatabaseLoader",
+      "zh_TW": "DatabaseLoader 初始化失敗",
+      "zh_CN": "DatabaseLoader 初始化失败",
+      "ko": "DatabaseLoader 초기화에 실패했습니다"
+    },
+    "msg_db_not_found": {
+      "ja": "データベースファイルが見つかりません:\n%1",
+      "en": "Database file not found:\n%1",
+      "zh_TW": "找不到資料庫檔案:\n%1",
+      "zh_CN": "找不到数据库文件:\n%1",
+      "ko": "데이터베이스 파일을 찾을 수 없습니다:\n%1"
+    },
+    "msg_db_open_err": {
+      "ja": "データベースを開けませんでした:\n%1",
+      "en": "Could not open the database:\n%1",
+      "zh_TW": "無法開啟資料庫:\n%1",
+      "zh_CN": "无法打开数据库:\n%1",
+      "ko": "데이터베이스를 열 수 없습니다:\n%1"
+    },
+    "msg_db_drivers": {
+      "ja": "利用可能ドライバ: %1",
+      "en": "Available drivers: %1",
+      "zh_TW": "可用驅動程式: %1",
+      "zh_CN": "可用驱动程序: %1",
+      "ko": "사용 가능한 드라이버: %1"
+    },
+    "msg_db_no_machine": {
+      "ja": "MACHINE テーブルに更新対象のマシンレコードがありません。",
+      "en": "No target machine record found in the MACHINE table.",
+      "zh_TW": "MACHINE 資料表中找不到可更新的機台記錄。",
+      "zh_CN": "MACHINE 表中找不到可更新的机台记录。",
+      "ko": "MACHINE 테이블에 업데이트할 머신 레코드가 없습니다."
+    },
+    "msg_db_outline_save_err": {
+      "ja": "データベースの OutlineOffset の更新に失敗しました (MachineID=%1)。",
+      "en": "Failed to update OutlineOffset in the database (MachineID=%1).",
+      "zh_TW": "更新資料庫中的 OutlineOffset 失敗 (MachineID=%1)。",
+      "zh_CN": "更新数据库中的 OutlineOffset 失败 (MachineID=%1)。",
+      "ko": "데이터베이스의 OutlineOffset 업데이트에 실패했습니다 (MachineID=%1)."
+    },
+    "dlg_select_camera_plugin": {
+      "ja": "カメラプラグインファイルの選択",
+      "en": "Select Camera Plugin File",
+      "zh_TW": "選擇相機外掛程式檔案",
+      "zh_CN": "选择相机插件文件",
+      "ko": "카메라 플러그인 파일 선택"
+    },
+    "dlg_select_light_plugin": {
+      "ja": "照明プラグインファイルの選択",
+      "en": "Select Light Plugin File",
+      "zh_TW": "選擇照明外掛程式檔案",
+      "zh_CN": "选择照明插件文件",
+      "ko": "조명 플러그인 파일 선택"
+    },
+    "dlg_select_pio_plugin": {
+      "ja": "PIOプラグインファイルの選択",
+      "en": "Select PIO Plugin File",
+      "zh_TW": "選擇 PIO 外掛程式檔案",
+      "zh_CN": "选择 PIO 插件文件",
+      "ko": "PIO 플러그인 파일 선택"
+    },
+    "dlg_select_db_file": {
+      "ja": "データベースファイルの選択",
+      "en": "Select Database File",
+      "zh_TW": "選擇資料庫檔案",
+      "zh_CN": "选择数据库文件",
+      "ko": "데이터베이스 파일 선택"
+    },
+    "dlg_select_master_folder": {
+      "ja": "マスターデータ保存先フォルダーの選択",
+      "en": "Select Master Data Storage Folder",
+      "zh_TW": "選擇主資料儲存資料夾",
+      "zh_CN": "选择主数据保存文件夹",
+      "ko": "마스터 데이터 저장 폴더 선택"
+    },
+    "dlg_select_sequence_file": {
+      "ja": "シーケンスファイルの選択",
+      "en": "Select Sequence File",
+      "zh_TW": "選擇順序檔案",
+      "zh_CN": "选择序列文件",
+      "ko": "시퀀스 파일 선택"
+    },
+    "dlg_save_error": {
+      "ja": "保存エラー",
+      "en": "Save Error",
+      "zh_TW": "儲存錯誤",
+      "zh_CN": "保存错误",
+      "ko": "저장 오류"
+    },
+    "msg_bak_remove_err": {
+      "ja": "既存のバックアップファイルを削除できませんでした:\n%1",
+      "en": "Failed to remove the existing backup file:\n%1",
+      "zh_TW": "無法刪除既有的備份檔案:\n%1",
+      "zh_CN": "无法删除现有的备份文件:\n%1",
+      "ko": "기존 백업 파일을 삭제할 수 없습니다:\n%1"
+    },
+    "msg_bak_rename_err": {
+      "ja": "元のファイルをバックアップファイルに変更できませんでした:\n%1 -> %2",
+      "en": "Failed to rename the original file to a backup file:\n%1 -> %2",
+      "zh_TW": "無法將原始檔案變更為備份檔案:\n%1 -> %2",
+      "zh_CN": "无法将原始文件重命名为备份文件:\n%1 -> %2",
+      "ko": "원본 파일을 백업 파일로 변경할 수 없습니다:\n%1 -> %2"
+    },
+    "msg_global_open_err": {
+      "ja": "Global.dat を開けませんでした:\n%1",
+      "en": "Could not open Global.dat:\n%1",
+      "zh_TW": "無法開啟 Global.dat:\n%1",
+      "zh_CN": "无法打开 Global.dat:\n%1",
+      "ko": "Global.dat을 열 수 없습니다:\n%1"
+    },
+    "msg_global_write_err": {
+      "ja": "Global.dat の書き込みに失敗しました。",
+      "en": "Failed to write Global.dat.",
+      "zh_TW": "寫入 Global.dat 失敗。",
+      "zh_CN": "写入 Global.dat 失败。",
+      "ko": "Global.dat 쓰기에 실패했습니다."
+    },
+    "msg_machineinfo_write_err": {
+      "ja": "MachineInfo.dat の書き込みに失敗しました:\n%1",
+      "en": "Failed to write MachineInfo.dat:\n%1",
+      "zh_TW": "寫入 MachineInfo.dat 失敗:\n%1",
+      "zh_CN": "写入 MachineInfo.dat 失败:\n%1",
+      "ko": "MachineInfo.dat 쓰기에 실패했습니다:\n%1"
+    },
+    "dlg_save_partial_title": {
+      "ja": "一部保存完了（DB更新失敗）",
+      "en": "Partially Saved (DB Update Failed)",
+      "zh_TW": "部分儲存完成（資料庫更新失敗）",
+      "zh_CN": "部分保存完成（数据库更新失败）",
+      "ko": "일부 저장 완료(DB 업데이트 실패)"
+    },
+    "msg_save_partial": {
+      "ja": "Global.dat と MachineInfo.dat は保存しましたが、OutlineOffset のデータベース保存に失敗しました。\n\n%1",
+      "en": "Global.dat and MachineInfo.dat were saved, but saving OutlineOffset to the database failed.\n\n%1",
+      "zh_TW": "已儲存 Global.dat 與 MachineInfo.dat，但將 OutlineOffset 儲存至資料庫失敗。\n\n%1",
+      "zh_CN": "已保存 Global.dat 和 MachineInfo.dat，但将 OutlineOffset 保存到数据库失败。\n\n%1",
+      "ko": "Global.dat과 MachineInfo.dat은 저장되었으나 OutlineOffset의 데이터베이스 저장에 실패했습니다.\n\n%1"
+    },
+    "dlg_save_done_title": {
+      "ja": "保存完了",
+      "en": "Save Complete",
+      "zh_TW": "儲存完成",
+      "zh_CN": "保存完成",
+      "ko": "저장 완료"
+    },
+    "msg_save_done": {
+      "ja": "Global.dat、MachineInfo.dat、およびデータベースの OutlineOffset に保存しました。",
+      "en": "Saved to Global.dat, MachineInfo.dat, and OutlineOffset in the database.",
+      "zh_TW": "已儲存至 Global.dat、MachineInfo.dat 及資料庫的 OutlineOffset。",
+      "zh_CN": "已保存至 Global.dat、MachineInfo.dat 及数据库的 OutlineOffset。",
+      "ko": "Global.dat, MachineInfo.dat 및 데이터베이스의 OutlineOffset에 저장했습니다."
+    }
+  }
+}

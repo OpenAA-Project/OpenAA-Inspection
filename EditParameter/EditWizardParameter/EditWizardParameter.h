@@ -20,6 +20,7 @@
 #define EDITWIZARDPARAMETER_H
 
 #include <QMainWindow>
+#include <QHash>
 #include <QString>
 #include <QStringList>
 #include <QVector>
@@ -27,6 +28,8 @@
 #include "XServiceForLayers.h"
 #include "XParamGlobal.h"
 #include "XFileRegistry.h"
+
+class LocalDatabaseBasicClass;
 
 class EditWizardParameter : public QMainWindow, public ServiceForLayers
 {
@@ -43,10 +46,12 @@ private slots:
 	void SlotPrevPage();
 	void SlotNextPage();
 
+	void on_comboBoxLanguage_currentIndexChanged(int index);
 	void on_pushButtonBrowseCameraPlugin_clicked();
 	void on_pushButtonBrowseLightPlugin_clicked();
 	void on_pushButtonBrowsePIOPlugin_clicked();
 	void on_pushButtonBrowseDBFile_clicked();
+	void on_pushButtonTestDBConnection_clicked();
 	void on_pushButtonBrowseMasterFolder_clicked();
 	void on_pushButtonBrowseSequenceFile_clicked();
 	void on_pushButtonSave_clicked();
@@ -100,6 +105,7 @@ private:
 	Ui::EditWizardParameterClass	ui;
 	ParamGlobal						CurrentParam;
 	FileRegistry					*MachineInfoRegistry;
+	LocalDatabaseBasicClass			*KDatabase;
 
 	QString		TargetDir;
 	QString		GlobalDatFilePath;
@@ -113,6 +119,18 @@ private:
 	int		CurrentCameraIndex;
 	int		CurrentAllocPageIndex;
 	int		CurrentStrategyPageIndex;
+
+	int		CurrentLanguageIndex;
+	int		DBTestState; // 0:ñ¢é¿çs, 1:ê¨å˜, -1:é∏îs
+	QHash<QString, QHash<QString, QString>>	LanguageTable;
+
+	void		LoadLanguageFile();
+	QString		GetCurrentLangCode() const;
+	QString		TrText(const QString &key, const QString &fallbackJa) const;
+	void		ApplyLanguage(int langIndex);
+	void		UpdateDynamicLabels();
+	void		UpdateSaveInfoText();
+	void		UpdateDBTestResultLabel();
 
 	void		InitPluginComboBoxes();
 	QStringList	ScanPluginDLLs(const QString &searchDir, WORD targetDLLType, bool relativeToBase) const;
@@ -130,6 +148,10 @@ private:
 	void		SavePageCameraAllocUI(int pageIdx);
 	void		LoadPageStrategyUI(int pageIdx);
 	void		SavePageStrategyUI(int pageIdx);
+
+	bool		BackupFileToBak(const QString &filePath, QString &retErrorMsg) const;
+	bool		OpenConfiguredDatabase(QString &retErrorMsg);
+	bool		SaveOutlineOffsetToDatabase(QString &retErrorMsg);
 
 	void		UpdateStepProgress();
 	int			CalcTotalDynamicSteps() const;
