@@ -29,7 +29,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 option(FORCE_RECONFIGURE "Force re-running CMake configure for all subprojects" OFF)
-set(TOTAL_PROJECTS 845)
+set(TOTAL_PROJECTS 846)
 
 include(ProcessorCount)
 ProcessorCount(DETECTED_CORES)
@@ -14597,6 +14597,23 @@ add_custom_target(GUI_EdgeMatchingProperty_build
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
     VERBATIM
 )
+add_custom_target(EditParameter_EditWizardParameter_build
+    COMMAND ${CMAKE_COMMAND}
+        -DMODE=STEP
+        "-DMETA_SRC_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+        "-DMETA_BIN_DIR=${CMAKE_BINARY_DIR}"
+        "-DPROJ_REL_DIR=EditParameter/EditWizardParameter"
+        "-DTOTAL_PROJECTS=${TOTAL_PROJECTS}"
+        "-DBUILD_TYPE=${CMAKE_BUILD_TYPE}"
+        "-DINNER_JOBS=${SLN_INNER_JOBS}"
+        "-DMETA_GENERATOR=${CMAKE_GENERATOR}"
+        "-DMETA_GEN_PLATFORM=${CMAKE_GENERATOR_PLATFORM}"
+        "-DMETA_GEN_TOOLSET=${CMAKE_GENERATOR_TOOLSET}"
+        "-DFORCE_RECONFIGURE=${FORCE_RECONFIGURE}"
+        -P "${META_HELPER_SCRIPT}"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    VERBATIM
+)
 add_custom_target(OtherProjects_all)
 add_dependencies(OtherProjects_all
     Algorithm_ReviewStructure_build
@@ -15439,6 +15456,7 @@ add_dependencies(OtherProjects_all
     Algorithm_EdgeMatching_build
     GUI_EdgeMatchingImagePanel_build
     GUI_EdgeMatchingProperty_build
+    EditParameter_EditWizardParameter_build
 )
 
 # === Master Parallel Build Entrypoint ===
