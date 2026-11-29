@@ -237,6 +237,7 @@ void	DisplayImageWithAlgorithm::DrawItems(DisplayImage *Target,QPainter &pnt ,do
 					int	globalPage=GetLayersBase()->GetGlobalPageFromLocal(page);
 					if(GetLayersBase()->GetSendingData(globalPage)==true){
 						ReEntrant=false;
+						delete	DAttr;
 						return;
 					}
 				}
@@ -246,6 +247,7 @@ void	DisplayImageWithAlgorithm::DrawItems(DisplayImage *Target,QPainter &pnt ,do
 						ErrorPages.Add(c->GetPage());
 					}
 					GetLayersBase()->MessageSocketError(ErrorPages);
+					delete	DAttr;
 					ReEntrant=false;
 					return;
 				}
@@ -255,6 +257,7 @@ void	DisplayImageWithAlgorithm::DrawItems(DisplayImage *Target,QPainter &pnt ,do
 						ErrorPages.Add(c->GetPage());
 					}
 					GetLayersBase()->MessageSocketError(ErrorPages);
+					delete	DAttr;
 					ReEntrant=false;
 					return;
 				}
@@ -514,6 +517,7 @@ void	DisplayImageWithAlgorithm::DrawItemsOnePage(DisplayImage *Target,QPainter &
 		return;
 	}
 	if(globalPage>=GetLayersBase()->GetGlobalPageNumb()){
+		ReEntrant=false;
 		return;
 	}
 
@@ -528,7 +532,7 @@ void	DisplayImageWithAlgorithm::DrawItemsOnePage(DisplayImage *Target,QPainter &
 	else{
 		GUICmdReqClearTemporaryItems	CmdReqClearTemporaryItems(GetAlgorithmBase(),EmitterRoot,EmitterName,globalPage);
 		GetAlgorithm(CmdReqClearTemporaryItems.AlgoRoot,CmdReqClearTemporaryItems.AlgoName);
-		if(CmdReqClearTemporaryItems.Send(NULL,GetLayersBase()->GetGlobalPageFromLocal(globalPage),0)==false){
+		if(CmdReqClearTemporaryItems.Send(NULL,globalPage,0)==false){
 			SetError(Error_Comm , /**/"Send error :DrawAfterImage-GUICmdReqClearTemporaryItems",ErrorCodeList::_Alart);
 		}
 	}

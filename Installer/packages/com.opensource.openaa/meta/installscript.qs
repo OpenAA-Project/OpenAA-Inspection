@@ -294,6 +294,7 @@ function buildWindowsFinalizeScript(targetDir, dbDir, setDir, overwriteDB, homeD
     s += "}\r\n";
     s += "Create-AppShortcut (Join-Path $DesktopPath 'Inspection.lnk') (Join-Path $InstallDir 'InspectionFastPlayer.exe') \"$qParam GSenario51-ImageBank.gui NDM W1 -R\"\r\n";
     s += "Create-AppShortcut (Join-Path $DesktopPath 'EditParameter.lnk') (Join-Path $InstallDir 'EditParameter.exe') $qParam\r\n";
+    s += "Create-AppShortcut (Join-Path $DesktopPath 'SettingWizard.lnk') (Join-Path $InstallDir 'EditWizardParameter.exe') $qParam\r\n";
     s += "Create-AppShortcut (Join-Path $DesktopPath 'DataManagement.lnk') (Join-Path $InstallDir 'DataManagement.exe') $qParam\r\n";
     s += "Create-AppShortcut (Join-Path $DesktopPath 'TutrialExecuter.lnk') (Join-Path $InstallDir 'TutrialExecuter.exe') ''\r\n";
     s += "Create-AppShortcut (Join-Path $DesktopPath 'EditGUI.lnk') (Join-Path $InstallDir 'EditGUI.exe') $qParam\r\n";
@@ -473,6 +474,7 @@ function buildLinuxFinalizeScript() {
     s += "done\n\n";
     s += "create_desktop_shortcut \"$DESKTOP_DIR/Inspection.desktop\" \"Inspection\" \"InspectionFastPlayer\" \"$Q_PARAM\" \"GSenario51-ImageBank.gui\" \"NDM\" \"W1\" \"-R\"\n";
     s += "create_desktop_shortcut \"$DESKTOP_DIR/EditParameter.desktop\" \"EditParameter\" \"EditParameter\" \"$Q_PARAM\"\n";
+    s += "create_desktop_shortcut \"$DESKTOP_DIR/SettingWizard.desktop\" \"SettingWizard\" \"EditWizardParameter\" \"$Q_PARAM\"\n";
     s += "create_desktop_shortcut \"$DESKTOP_DIR/DataManagement.desktop\" \"DataManagement\" \"DataManagement\" \"$Q_PARAM\"\n";
     s += "create_desktop_shortcut \"$DESKTOP_DIR/TutrialExecuter.desktop\" \"TutrialExecuter\" \"TutrialExecuter\"\n";
     s += "create_desktop_shortcut \"$DESKTOP_DIR/EditGUI.desktop\" \"EditGUI\" \"EditGUI\" \"$Q_PARAM\"\n";
@@ -614,7 +616,7 @@ function buildLinuxRootSetupScript() {
     s += "exec \"\\$TARGET_EXE\" \"\\$@\"\n";
     s += "EOF_LAUNCH\n";
     s += "chmod 755 \"$INSTALL_DIR/launch_openaa.sh\" 2>/dev/null || true\n\n";
-    s += "for base in InspectionFastPlayer EditParameter DataManagement TutrialExecuter EditGUI FileRegistryEditor EditGlobalOnMaster MakeMasterReport PIOViewer ReportDisk TesterLightDLL XMLExplorer XMLServerV3 EditAnyDataInLibrary EditStatusComment; do\n";
+    s += "for base in InspectionFastPlayer EditParameter EditWizardParameter DataManagement TutrialExecuter EditGUI FileRegistryEditor EditGlobalOnMaster MakeMasterReport PIOViewer ReportDisk TesterLightDLL XMLExplorer XMLServerV3 EditAnyDataInLibrary EditStatusComment; do\n";
     s += "    [ -f \"$INSTALL_DIR/$base\" ] && chmod 755 \"$INSTALL_DIR/$base\"\n";
     s += "    [ -f \"$INSTALL_DIR/${base}App\" ] && chmod 755 \"$INSTALL_DIR/${base}App\"\n";
     s += "done\n\n";
@@ -917,7 +919,7 @@ Component.prototype.createOperations = function() {
         var escapedTargetDir = targetDir.replace(/'/g, "''");
         var undoPsCmd = "";
         undoPsCmd += "$DesktopPath = [Environment]::GetFolderPath('Desktop'); ";
-        undoPsCmd += "$items = @('Tutrial', 'Management', 'Inspection.lnk', 'EditParameter.lnk', 'DataManagement.lnk', 'TutrialExecuter.lnk', 'EditGUI.lnk', 'FileRegistryEditor.lnk'); ";
+        undoPsCmd += "$items = @('Tutrial', 'Management', 'Inspection.lnk', 'EditParameter.lnk', 'SettingWizard.lnk', 'DataManagement.lnk', 'TutrialExecuter.lnk', 'EditGUI.lnk', 'FileRegistryEditor.lnk'); ";
         undoPsCmd += "foreach ($item in $items) { ";
         undoPsCmd += "    $p = Join-Path $DesktopPath $item; ";
         undoPsCmd += "    if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue } ";
@@ -938,7 +940,7 @@ Component.prototype.createOperations = function() {
         var undoShCmd = "";
         undoShCmd += "HOME_DIR='" + escapedHomeDir + "'; ";
         undoShCmd += "DESKTOP_DIR=$(HOME=\"$HOME_DIR\" xdg-user-dir DESKTOP 2>/dev/null || echo \"$HOME_DIR/Desktop\"); ";
-        undoShCmd += "for item in 'Tutrial' 'Management' 'Inspection.desktop' 'EditParameter.desktop' 'DataManagement.desktop' 'TutrialExecuter.desktop' 'EditGUI.desktop' 'FileRegistryEditor.desktop'; do ";
+        undoShCmd += "for item in 'Tutrial' 'Management' 'Inspection.desktop' 'EditParameter.desktop' 'SettingWizard.desktop' 'DataManagement.desktop' 'TutrialExecuter.desktop' 'EditGUI.desktop' 'FileRegistryEditor.desktop'; do ";
         undoShCmd += "  rm -rf \"$DESKTOP_DIR/$item\"; ";
         undoShCmd += "done; ";
         undoShCmd += "rm -f \"$HOME_DIR/.local/share/applications/OpenAA_\"*.desktop; ";

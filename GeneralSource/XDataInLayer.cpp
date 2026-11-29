@@ -524,9 +524,15 @@ void	LayersBase::InitialCreatePages(bool EnabledImageMemoryAllocation)
 
 	if((GetEntryPoint()!=NULL) && (GetEntryPoint()->IsMasterPC()==true)){
 		GlobalPageNumb=GetPageNumb();
+		if(GlobalOffset!=NULL){
+			delete	[]GlobalOffset;
+		}
 		GlobalOffset=new DataInPage::ConstructionData[GlobalPageNumb];
 		for(int page=0;page<GlobalPageNumb;page++){
 			GlobalOffset[page].OutlineOffset= *GetPageData(page)->GetOutlineOffset();
+		}
+		if(SendingData!=NULL){
+			delete	[]SendingData;
 		}
 		SendingData=new bool[GlobalPageNumb];
 		for(int page=0;page<GlobalPageNumb;page++){
@@ -536,6 +542,9 @@ void	LayersBase::InitialCreatePages(bool EnabledImageMemoryAllocation)
 			int	SlaveNumb=GetIntegrationBasePointer()->GetIntegrationSlaveCount();
 			if(SlaveNumb==0)
 				SlaveNumb=1;
+			if(IntegrationSendingData!=NULL){
+				delete	[]IntegrationSendingData;
+			}
 			IntegrationSendingData=new bool[SlaveNumb];
 			for(int n=0;n<SlaveNumb;n++){
 				IntegrationSendingData[n]=false;
@@ -1524,6 +1533,7 @@ void    LayersBase::InitialAlgorithm(RootNameListContainer &List ,const QStringL
 			 LibraryTypeList	*NextL=L->GetNext();
 			 if(GetLogicDLLBase()->SearchByLibType(L->GetLibType())==NULL){
 				GetLayersBase()->GetInstalledLibType()->RemoveList(L);
+				delete	L;
 			 }
 			 L=NextL;
 		 }
@@ -1638,8 +1648,8 @@ bool    LayersBase::InitialPrinter(void)
 			PrinterClassPackData=NULL;
 			return false;
 		}
-		if(QFile::exists(GetParamGlobal()->LightSettingFileName)==true){
-			QFile	File(GetParamGlobal()->LightSettingFileName);
+		if(QFile::exists(GetParamGlobal()->PrinterSettingFileName)==true){
+			QFile	File(GetParamGlobal()->PrinterSettingFileName);
 			if(File.open(QIODevice::ReadOnly)==true){
 				if(GetPrinterClassPackData()->Load(&File)==true){
 					return true;
@@ -1853,7 +1863,7 @@ void    LayersBase::InitialResult(bool ShowInWindow)
 		}
 		*/
 		if(GetParamGlobal()->ResultDLLFileName.isEmpty()==false){
-			GetResultDLLBase()->LoadDLL(GetParamGlobal()->ResultDLLFileName,ShowInWindow);
+			GetResultDLLBase()->LoadDLL(ShowInWindow);
 		}
 	}
 	if(GetLotBase()!=NULL){
@@ -2221,7 +2231,7 @@ void	LayersBase::operator=(IntegrationCmdPacketBase *s)
 	IntegrationCmdContainer=s;
 }
 
-void	LayersBase::RemovePacket(const QString &DLLRoot,const QString &&DLLName)
+void	LayersBase::RemovePacket(const QString &DLLRoot,const QString &DLLName)
 {
 	for(GUICmdPacketBasePointerList *s=GUICmdContainer.GetFirst();s!=NULL;){
 		GUICmdPacketBasePointerList *NextS=s->GetNext();
@@ -5380,11 +5390,12 @@ int			LayersBase::SetCurrentPhase(int phase)
 			}
 		}
 	}
-	ReEntrantSetCurrentPhase=false;
 
 	if(PhaseChanged==true){
 		emit	SignalChangeCurrentPhase();
 	}
+	ReEntrantSetCurrentPhase=false;
+
 	return CurrentPhase;
 }
 

@@ -375,24 +375,24 @@ void	DisplayImageWithAlgorithm::InsertIconButton(const QString &BeforeIcon,QWidg
 		QList<QAction *> L=IBar.actions();
 		if(Index<L.count()){
 			QAction *a=L[Index];
-			IBar.insertWidget(a,b);
+			WBar.insertWidget(a,b);
 		}
 		else if(L.count()!=0){
 			QAction *a=L[0];
-			IBar.insertWidget(a,b);
+			WBar.insertWidget(a,b);
 		}
 		else{
-			IBar.addWidget(b);
+			WBar.addWidget(b);
 		}
 	}
 	else{
 		QList<QAction *> L=IBar.actions();
 		if(L.count()!=0){
 			QAction *a=L[0];
-			IBar.insertWidget(a,b);
+			WBar.insertWidget(a,b);
 		}
 		else{
-			IBar.addWidget(b);
+			WBar.addWidget(b);
 		}
 	}
 }
@@ -1462,6 +1462,7 @@ void	DisplayImageWithAlgorithm::SlotChangeLibItem()
 			}
 		}
 	}
+	PForm->deleteLater();
 }
 void	DisplayImageWithAlgorithm::SlotAlgorithmComponentWindow()
 {
@@ -1715,7 +1716,7 @@ void	DisplayImageWithAlgorithm::SlotSelectByOrigin()
 				OriginNames *s;
 				for(s=OriginNameList.GetFirst();s!=NULL;s=s->GetNext()){
 					if(v->DLLRoot==s->DLLRoot && v->DLLName==s->DLLName){
-						v->Numb+=s->Numb;
+						s->Numb+=v->Numb;
 						break;
 					}
 				}
@@ -3070,7 +3071,7 @@ void	DisplayImageWithAlgorithm::ExecuteMenu(int ID)
 			GroupBtnDown();
 			break;
 		case 10:
-			GroupBtnDown();
+			CopyBtnDown();
 			break;
 		case 11:
 			PasteBtnDown();

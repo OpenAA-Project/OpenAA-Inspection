@@ -39,6 +39,8 @@
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QSqlRecord>
+#include <QtEndian>
+#include <cstring>
 
 EditWizardParameter::EditWizardParameter(LayersBase *base
 					,const QString &targetDir
@@ -425,12 +427,328 @@ QString EditWizardParameter::GetPluginFileFilter() const
 #endif
 }
 
+void EditWizardParameter::PopulateComboBox(QComboBox *combo, const QStringList &items, const QString &currentValue)
+{
+	combo->clear();
+	combo->addItem(QString());
+	combo->addItems(items);
+	combo->setCurrentText(currentValue);
+}
+bool EditWizardParameter::HasExportedSymbolPE(const QString &filePath, const char *symbolName)
+{
+	QFile file(filePath);
+	if(!file.open(QIODevice::ReadOnly)){
+		return false;
+	}
+	const qint64 fileSize = file.size();
+	if(fileSize < 64){
+		return false;
+	}
+
+	auto readBytes = [&](qint64 offset, char *dst, qint64 len) -> bool {
+		if(offset < 0 || len < 0 || offset + len > fileSize){
+			return false;
+		}
+		if(!file.seek(offset)){
+			return false;
+		}
+		return (file.read(dst, len) == len);
+	};
+
+	// 1. DOS Header ("MZ")
+	char dosHeader[64];
+	if(!readBytes(0, dosHeader, sizeof(dosHeader))){
+		return false;
+	}
+	if(qFromLittleEndian<quint16>(dosHeader) != 0x5A4D){
+		return false;
+	}
+	const quint32 peOffset = qFromLittleEndian<quint32>(dosHeader + 60);
+
+	// 2. PE Signature ("PE\0\0") + COFF File Header (20 bytes)
+	char peAndCoff[24];
+	if(!readBytes(peOffset, peAndCoff, sizeof(peAndCoff))){
+		return false;
+	}
+	if(qFromLittleEndian<quint32>(peAndCoff) != 0x00004550){
+		return false;
+	}
+
+	const quint16 machine            = qFromLittleEndian<quint16>(peAndCoff + 4);
+	const quint16 numSections        = qFromLittleEndian<quint16>(peAndCoff + 6);
+	const quint16 sizeOfOptHeader    = qFromLittleEndian<quint16>(peAndCoff + 20);
+	const quint16 characteristics    = qFromLittleEndian<quint16>(peAndCoff + 22);
+
+	// 実行アーキテクチャ一致と IMAGE_FILE_DLL (0x2000) の確認
+#if defined(_M_X64) || defined(__x86_64__)
+	if(machine != 0x8664){
+		return false;
+	}
+#elif defined(_M_IX86) || defined(__i386__)
+	if(machine != 0x014C){
+		return false;
+	}
+#elif defined(_M_ARM64) || defined(__aarch64__)
+	if(machine != 0xAA64){
+		return false;
+	}
+#endif
+	if((characteristics & 0x2000) == 0 || numSections == 0 || sizeOfOptHeader < 2){
+		return false;
+	}
+
+	// 3. Optional Header から Export Directory の RVA を取得
+	const qint64 optOffset = static_cast<qint64>(peOffset) + 24;
+	QByteArray optBuf(sizeOfOptHeader, '\0');
+	if(!readBytes(optOffset, optBuf.data(), sizeOfOptHeader)){
+		return false;
+	}
+	const quint16 optMagic = qFromLittleEndian<quint16>(optBuf.constData());
+	int numRvaOff = 0;
+	int expDirOff = 0;
+	if(optMagic == 0x010B){       // PE32
+		numRvaOff = 92;
+		expDirOff = 96;
+	}
+	else if(optMagic == 0x020B){  // PE32+
+		numRvaOff = 108;
+		expDirOff = 112;
+	}
+	else{
+		return false;
+	}
+	if(sizeOfOptHeader < expDirOff + 8){
+		return false;
+	}
+	const quint32 numRvaAndSizes = qFromLittleEndian<quint32>(optBuf.constData() + numRvaOff);
+	const quint32 exportRva      = qFromLittleEndian<quint32>(optBuf.constData() + expDirOff);
+	if(numRvaAndSizes == 0 || exportRva == 0){
+		return false;
+	}
+
+	// 4. Section Header Table の読み込み
+	struct SectionInfo {
+		quint32 virtualSize;
+		quint32 virtualAddress;
+		quint32 sizeOfRawData;
+		quint32 pointerToRawData;
+	};
+	QVector<SectionInfo> sections;
+	sections.reserve(numSections);
+
+	const qint64 secTableOffset = optOffset + sizeOfOptHeader;
+	QByteArray secTableBuf(static_cast<int>(numSections) * 40, '\0');
+	if(!readBytes(secTableOffset, secTableBuf.data(), secTableBuf.size())){
+		return false;
+	}
+	for(quint16 i = 0; i < numSections; ++i){
+		const char *p = secTableBuf.constData() + i * 40;
+		SectionInfo s;
+		s.virtualSize      = qFromLittleEndian<quint32>(p + 8);
+		s.virtualAddress   = qFromLittleEndian<quint32>(p + 12);
+		s.sizeOfRawData    = qFromLittleEndian<quint32>(p + 16);
+		s.pointerToRawData = qFromLittleEndian<quint32>(p + 20);
+		sections.append(s);
+	}
+
+	auto rvaToFileOffset = [&](quint32 rva, qint64 &outOffset) -> bool {
+		for(const SectionInfo &s : sections){
+			const quint32 span = qMax(s.virtualSize, s.sizeOfRawData);
+			if(rva >= s.virtualAddress && rva < s.virtualAddress + span){
+				const quint32 delta = rva - s.virtualAddress;
+				if(delta < s.sizeOfRawData){
+					outOffset = static_cast<qint64>(s.pointerToRawData) + delta;
+					return (outOffset >= 0 && outOffset < fileSize);
+				}
+			}
+		}
+		return false;
+	};
+
+	// 5. Export Directory (40 bytes)
+	qint64 exportFileOff = 0;
+	if(!rvaToFileOffset(exportRva, exportFileOff)){
+		return false;
+	}
+	char exportDir[40];
+	if(!readBytes(exportFileOff, exportDir, sizeof(exportDir))){
+		return false;
+	}
+	const quint32 numberOfNames  = qFromLittleEndian<quint32>(exportDir + 24);
+	const quint32 addressOfNames = qFromLittleEndian<quint32>(exportDir + 32);
+	if(numberOfNames == 0 || numberOfNames > 1000000 || addressOfNames == 0){
+		return false;
+	}
+
+	// 6. Export Name Pointer Table を走査して symbolName を検索
+	qint64 namesTableOff = 0;
+	if(!rvaToFileOffset(addressOfNames, namesTableOff)){
+		return false;
+	}
+	const qint64 namesTableBytes = static_cast<qint64>(numberOfNames) * 4;
+	if(namesTableOff + namesTableBytes > fileSize){
+		return false;
+	}
+	QByteArray namesTableBuf(static_cast<int>(namesTableBytes), '\0');
+	if(!readBytes(namesTableOff, namesTableBuf.data(), namesTableBytes)){
+		return false;
+	}
+
+	const int targetLen = static_cast<int>(std::strlen(symbolName));
+	QByteArray nameBuf(targetLen + 1, '\0');
+
+	for(quint32 i = 0; i < numberOfNames; ++i){
+		const quint32 nameRva = qFromLittleEndian<quint32>(namesTableBuf.constData() + i * 4);
+		qint64 nameFileOff = 0;
+		if(!rvaToFileOffset(nameRva, nameFileOff)){
+			continue;
+		}
+		if(readBytes(nameFileOff, nameBuf.data(), targetLen + 1)){
+			if(std::memcmp(nameBuf.constData(), symbolName, static_cast<size_t>(targetLen + 1)) == 0){
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+bool EditWizardParameter::HasExportedSymbolELF(const QString &filePath, const char *symbolName)
+{
+	QFile file(filePath);
+	if(!file.open(QIODevice::ReadOnly)){
+		return false;
+	}
+	const qint64 fileSize = file.size();
+	if(fileSize < 64){
+		return false;
+	}
+
+	auto readBytes = [&](qint64 offset, char *dst, qint64 len) -> bool {
+		if(offset < 0 || len < 0 || offset + len > fileSize){
+			return false;
+		}
+		if(!file.seek(offset)){
+			return false;
+		}
+		return (file.read(dst, len) == len);
+	};
+
+	char ehdr[64];
+	if(!readBytes(0, ehdr, sizeof(ehdr))){
+		return false;
+	}
+	// ELF Magic (0x7F 'E' 'L' 'F') + 64-bit (2) + Little Endian (1)
+	if(static_cast<unsigned char>(ehdr[0]) != 0x7F || ehdr[1] != 'E' || ehdr[2] != 'L' || ehdr[3] != 'F'){
+		return false;
+	}
+	if(ehdr[4] != 2 || ehdr[5] != 1){
+		return false;
+	}
+	const quint16 eType = qFromLittleEndian<quint16>(ehdr + 16);
+	if(eType != 3){ // ET_DYN (Shared Object)
+		return false;
+	}
+
+	const quint64 eShoff     = qFromLittleEndian<quint64>(ehdr + 40);
+	const quint16 eShentsize = qFromLittleEndian<quint16>(ehdr + 58);
+	const quint16 eShnum     = qFromLittleEndian<quint16>(ehdr + 60);
+	if(eShoff == 0 || eShentsize < 64 || eShnum == 0){
+		return false;
+	}
+
+	const qint64 shTableSize = static_cast<qint64>(eShentsize) * eShnum;
+	if(static_cast<qint64>(eShoff) + shTableSize > fileSize){
+		return false;
+	}
+	QByteArray shTable(static_cast<int>(shTableSize), '\0');
+	if(!readBytes(static_cast<qint64>(eShoff), shTable.data(), shTableSize)){
+		return false;
+	}
+
+	const int targetLen = static_cast<int>(std::strlen(symbolName));
+
+	for(quint16 i = 0; i < eShnum; ++i){
+		const char *sh = shTable.constData() + static_cast<int>(i) * eShentsize;
+		const quint32 shType = qFromLittleEndian<quint32>(sh + 4);
+		if(shType != 11){ // SHT_DYNSYM
+			continue;
+		}
+
+		const quint64 symOff     = qFromLittleEndian<quint64>(sh + 24);
+		const quint64 symSize    = qFromLittleEndian<quint64>(sh + 32);
+		const quint32 strSecIdx  = qFromLittleEndian<quint32>(sh + 40);
+		const quint64 symEntSize = qFromLittleEndian<quint64>(sh + 56);
+		if(strSecIdx >= eShnum || symEntSize < 24 || symSize == 0){
+			continue;
+		}
+
+		const char *strSh = shTable.constData() + static_cast<int>(strSecIdx) * eShentsize;
+		const quint64 strOff  = qFromLittleEndian<quint64>(strSh + 24);
+		const quint64 strSize = qFromLittleEndian<quint64>(strSh + 32);
+		if(strSize == 0 || static_cast<qint64>(strOff + strSize) > fileSize){
+			continue;
+		}
+		if(static_cast<qint64>(symOff + symSize) > fileSize){
+			continue;
+		}
+
+		QByteArray strData(static_cast<int>(strSize), '\0');
+		QByteArray symData(static_cast<int>(symSize), '\0');
+		if(!readBytes(static_cast<qint64>(strOff), strData.data(), static_cast<qint64>(strSize))
+		|| !readBytes(static_cast<qint64>(symOff), symData.data(), static_cast<qint64>(symSize))){
+			continue;
+		}
+
+		const quint64 symCount = symSize / symEntSize;
+		for(quint64 s = 0; s < symCount; ++s){
+			const char *sym = symData.constData() + static_cast<int>(s * symEntSize);
+			const quint32 stName  = qFromLittleEndian<quint32>(sym + 0);
+			const quint8  stInfo  = static_cast<quint8>(sym[4]);
+			const quint16 stShndx = qFromLittleEndian<quint16>(sym + 6);
+			const quint8  stBind  = stInfo >> 4;
+
+			// 外部定義済みのグローバル/ウィークシンボルのみ判定 (SHN_UNDEF == 0 を除外)
+			if(stShndx == 0 || (stBind != 1 && stBind != 2)){
+				continue;
+			}
+			if(static_cast<quint64>(stName) + static_cast<quint64>(targetLen) + 1 <= strSize){
+				if(std::memcmp(strData.constData() + stName, symbolName, static_cast<size_t>(targetLen + 1)) == 0){
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+bool EditWizardParameter::HasExportedSymbol(const QString &filePath, const char *symbolName)
+{
+#ifdef Q_OS_WIN
+	return HasExportedSymbolPE(filePath, symbolName);
+#else
+	return HasExportedSymbolELF(filePath, symbolName);
+#endif
+}
+
 QStringList EditWizardParameter::ScanPluginDLLs(const QString &searchDir, WORD targetDLLType, bool relativeToBase) const
 {
 	QStringList result;
+	QStringList unused;
+	ScanPluginDLLsPair(searchDir, targetDLLType, result, 0xFFFF, unused, relativeToBase);
+	return result;
+}
+
+void EditWizardParameter::ScanPluginDLLsPair(const QString &searchDir,
+											 WORD targetType1, QStringList &outList1,
+											 WORD targetType2, QStringList &outList2,
+											 bool relativeToBase) const
+{
+	outList1.clear();
+	outList2.clear();
+
 	QDir dir(searchDir);
 	if(!dir.exists()){
-		return result;
+		return;
 	}
 
 	QStringList nameFilters;
@@ -445,6 +763,12 @@ QStringList EditWizardParameter::ScanPluginDLLs(const QString &searchDir, WORD t
 
 	for(const QFileInfo &fi : entries){
 		const QString absPath = fi.absoluteFilePath();
+
+		// ロード前にバイナリを静的解析し、DLL_GetDLLType をエクスポートしていない DLL/SO を除外
+		if(!HasExportedSymbol(absPath, "DLL_GetDLLType")){
+			continue;
+		}
+
 		QLibrary lib(absPath);
 		if(!lib.load()){
 			continue;
@@ -452,27 +776,17 @@ QStringList EditWizardParameter::ScanPluginDLLs(const QString &searchDir, WORD t
 		using DLLGetDLLTypeFunc = WORD (*)(void);
 		DLLGetDLLTypeFunc getDLLType = reinterpret_cast<DLLGetDLLTypeFunc>(lib.resolve("DLL_GetDLLType"));
 		if(getDLLType != nullptr){
-			WORD dllType = getDLLType();
-			if(dllType == targetDLLType){
-				if(relativeToBase){
-					result.append(baseDir.relativeFilePath(absPath));
-				}
-				else{
-					result.append(fi.fileName());
-				}
+			const WORD dllType = getDLLType();
+			const QString entryName = relativeToBase ? baseDir.relativeFilePath(absPath) : fi.fileName();
+			if(dllType == targetType1){
+				outList1.append(entryName);
+			}
+			else if(targetType2 != 0xFFFF && dllType == targetType2){
+				outList2.append(entryName);
 			}
 		}
 		lib.unload();
 	}
-	return result;
-}
-
-void EditWizardParameter::PopulateComboBox(QComboBox *combo, const QStringList &items, const QString &currentValue)
-{
-	combo->clear();
-	combo->addItem(QString());
-	combo->addItems(items);
-	combo->setCurrentText(currentValue);
 }
 
 void EditWizardParameter::InitPluginComboBoxes()
@@ -490,20 +804,26 @@ void EditWizardParameter::InitPluginComboBoxes()
 					 ScanPluginDLLs(pluginDir, DLLPIOMode, true),
 					 QString());
 
-	// 結果・GeneralStocker はプログラム起動フォルダー内を検索
-	QStringList resultPlugins = ScanPluginDLLs(appDir, DLLResultMode, false);
-	if(resultPlugins.isEmpty() && QDir(appDir) != QDir(AppBaseDir)){
-		resultPlugins = ScanPluginDLLs(AppBaseDir, DLLResultMode, false);
-	}
-	PopulateComboBox(ui.comboBoxResultPlugin, resultPlugins, QString());
+	// 結果・GeneralStocker はプログラム起動フォルダー内を1回の走査でまとめて検索
+	QStringList resultPlugins;
+	QStringList stockerPlugins;
+	ScanPluginDLLsPair(appDir, DLLResultMode, resultPlugins, DLLGeneralStockerMode, stockerPlugins, false);
 
-	QStringList stockerPlugins = ScanPluginDLLs(appDir, DLLGeneralStockerMode, false);
-	if(stockerPlugins.isEmpty() && QDir(appDir) != QDir(AppBaseDir)){
-		stockerPlugins = ScanPluginDLLs(AppBaseDir, DLLGeneralStockerMode, false);
+	if(QDir(appDir) != QDir(AppBaseDir) && (resultPlugins.isEmpty() || stockerPlugins.isEmpty())){
+		QStringList baseResultPlugins;
+		QStringList baseStockerPlugins;
+		ScanPluginDLLsPair(AppBaseDir, DLLResultMode, baseResultPlugins, DLLGeneralStockerMode, baseStockerPlugins, false);
+		if(resultPlugins.isEmpty()){
+			resultPlugins = baseResultPlugins;
+		}
+		if(stockerPlugins.isEmpty()){
+			stockerPlugins = baseStockerPlugins;
+		}
 	}
+
+	PopulateComboBox(ui.comboBoxResultPlugin, resultPlugins, QString());
 	PopulateComboBox(ui.comboBoxGeneralStockerPlugin, stockerPlugins, QString());
 }
-
 void EditWizardParameter::LoadInitialValues()
 {
 	// 1. MachineInfo.dat の読み込み

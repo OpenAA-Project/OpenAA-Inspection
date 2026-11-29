@@ -79,6 +79,7 @@ public:
 	QString	AlgorithmName;
 
 	GUICmdReqAlgorithmGeneralData(LayersBase *base ,const QString &EmitterRoot,const QString &EmitterName ,int globalPage=-1);
+	virtual	~GUICmdReqAlgorithmGeneralData(void);
 
 	bool	BuildData(QString algorithmRoot,QString	algorithmName ,int32 reqCommand ,int32 sendCommand);
 

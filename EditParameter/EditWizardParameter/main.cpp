@@ -27,6 +27,7 @@
 #include "XDataInLayer.h"
 #include "XParamGlobal.h"
 #include "XParamBase.h"
+#include <QMessageBox>
 
 int	LanguageCode;
 
@@ -55,16 +56,21 @@ int main(int argc, char *argv[])
 	QCoreApplication::addLibraryPath(AddedLibPath);
 
     QApplication a(argc, argv);
+	a.setWindowIcon(QIcon(":/EditWizardParameter.png"));
 
 	QString	AbsPath;
 	QString ParamGlobalFileName;
 	QString	UserPath;
+	bool	StopForDebug	=false;
 
 	for(int i=0;i<argc;i++){
 		if(*argv[i]=='A' || *argv[i]=='a'){
 			char	*fp=argv[i]+1;
 			AbsPath	=fp;
 			QDir::setCurrent(AbsPath);
+		}
+		else if(strnicmp(argv[i],"StopForDebug",12)==0){
+			StopForDebug=true;
 		}
 		else if(*argv[i]=='S' || *argv[i]=='s'){
 			char	*fp=argv[i]+1;
@@ -75,7 +81,9 @@ int main(int argc, char *argv[])
 			UserPath	=fp;
 		}
 	}
-
+	if(StopForDebug==true){
+		QMessageBox::information(NULL,"Stop","Please push OK button to go",QMessageBox::Ok);
+	}
     a.connect(&a, SIGNAL(lastWindowClosed()), &a, SLOT(quit()));
 
 	if(AbsPath.isEmpty()==false){

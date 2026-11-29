@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
-
 #include <QFile>
 #include <QBitmap>
 #include <QImageReader>
@@ -419,6 +417,7 @@ bool	AlgorithmItemCountInBase::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		AlgorithmItemCountInPage *p=new AlgorithmItemCountInPage();
 		if(p->Load(f)==false){
+			delete	p;
 			return false;
 		}
 		CountInPage.AppendList(p);
@@ -666,6 +665,7 @@ bool	ItemSearchGroup::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		ItemPointerList *a=new ItemPointerList();
 		if(a->Load(f)==false){
+			delete	a;
 			return false;
 		}
 		Items.AppendList(a);
@@ -719,6 +719,7 @@ bool	ItemSearchGroupContainer::LoadGroup(QIODevice *f)
 	for(int i=0;i<N;i++){
 		ItemSearchGroup *a=new ItemSearchGroup();
 		if(a->Load(f)==false){
+			delete	a;
 			return false;
 		}
 		AppendList(a);
@@ -963,7 +964,7 @@ bool	AlgorithmItemRoot::CheckInAreaAfterShift(int mx ,int my ,int MerginX,int Me
 	}
 	return false;
 }
-
+#pragma	pack(push,1)
 struct	AlgorithmItemRootStructVer11
 {
 	bool	Editable;			//部品から生成されたようなときの編集可?属性
@@ -1020,7 +1021,7 @@ struct	AlgorithmItemRootStructVer14
 	bool	FromRental:1;
 	bool	CalcEnable:1;
 };
-#pragma	pack(push,1)
+
 struct	AlgorithmItemRootStructVer15
 {
 	int64	ItemID;				//無設定時 -1
@@ -1179,9 +1180,13 @@ bool    AlgorithmItemRoot::Load(QIODevice *f ,LayersBase *LBase)
 				VBase=CreateVectorBase();
 				if(VBase==NULL){
 					std::cout << /**/"This class needs virtual CreateVectorBase() function" << std::endl;
+					delete	VBase;
+					VBase=NULL;
 					return false;
 				}
 				if(VBase->Load(f)==false){
+					delete	VBase;
+					VBase=NULL;
 					return false;
 				}
 			}
@@ -1229,6 +1234,7 @@ bool    AlgorithmItemRoot::Load(QIODevice *f ,LayersBase *LBase)
 				if(EnabledThreshold==true){
 					AlgorithmThreshold	*Threshold=CreateThresholdInstance();
 					if(Threshold->Load(f)==false){
+						ThresholdStocker.RemoveList(Threshold);
 						delete	Threshold;
 						return false;
 					}
@@ -1243,6 +1249,7 @@ bool    AlgorithmItemRoot::Load(QIODevice *f ,LayersBase *LBase)
 					ThresholdStocker.AppendList(Threshold);
 				}
 				if(Threshold->Load(f)==false){
+					ThresholdStocker.RemoveList(Threshold);
 					delete	Threshold;
 					return false;
 				}
@@ -1309,6 +1316,7 @@ bool    AlgorithmItemRoot::Load(QIODevice *f ,LayersBase *LBase)
 				GetParentBase()->SetLoadedVersion(CreatedVer);
 			}
 		}
+		Visible=true;
 		MasterNo=0;
 	}
 	else if(LoadedVersion>=11 && LoadedVersion<14){
@@ -1332,6 +1340,7 @@ bool    AlgorithmItemRoot::Load(QIODevice *f ,LayersBase *LBase)
 		InvertLogic		=ItemData11.InvertLogic	;
 		FromRental		=ItemData11.FromRental	;
 		CalcEnable		=ItemData11.CalcEnable	;
+		Visible			=ItemData11.Visible		;
 		MasterNo=0;
 		if(Area.Read(f)==false){
 			return(false);
@@ -1371,6 +1380,7 @@ bool    AlgorithmItemRoot::Load(QIODevice *f ,LayersBase *LBase)
 		if(ItemData11.EnabledThreshold==true){
 			AlgorithmThreshold	*Threshold=GetThresholdBaseWritable();
 			if(Threshold->Load(f)==false){
+				ThresholdStocker.RemoveList(Threshold);
 				delete	Threshold;
 				return false;
 			}
@@ -1437,6 +1447,7 @@ bool    AlgorithmItemRoot::Load(QIODevice *f ,LayersBase *LBase)
 		FromRental		=ItemData14.FromRental	;
 		CalcEnable		=ItemData14.CalcEnable	;
 		GeneratedOrigin	=(OriginType)ItemData14.OType;
+		Visible			=ItemData14.Visible;
 		MasterNo		=0;
 		if(Area.Read(f)==false){
 			return(false);
@@ -1525,6 +1536,7 @@ bool    AlgorithmItemRoot::Load(QIODevice *f ,LayersBase *LBase)
 		GeneratedOrigin	=(OriginType)ItemData15.OType;
 		MasterNo		=ItemData15.MasterNo	;
 		ThroughAllPhases=ItemData15.ThroughAllPhases;
+		Visible			=ItemData15.Visible;
 		if(Area.Read(f)==false){
 			return(false);
 		}
@@ -3553,6 +3565,8 @@ AlgorithmItemIndex::AlgorithmItemIndex(int _ItemID,int _Layer ,int _Page ,int _P
 AlgorithmItemIndex::AlgorithmItemIndex(int _ItemID,int _Layer ,int _Page ,int _Phase 
 					,const QString &dllRoot,const QString &dllName)
 {
+	IndexInAlgorithm.ShadowNumber	=0;
+	IndexInAlgorithm.ShadowLevel	=0;
 	IndexInAlgorithm.ItemID	=_ItemID;
 	IndexInAlgorithm.Page	=_Page;
 	IndexInAlgorithm.Layer	=_Layer;
@@ -3594,6 +3608,10 @@ AlgorithmItemIndex::AlgorithmItemIndex(const AlgorithmItemRoot &Item)
 	if(Base!=NULL){
 		IndexInAlgorithm.ShadowNumber	=Base->GetShadowNumber();
 		IndexInAlgorithm.ShadowLevel	=Base->GetShadowLevel();
+	}
+	else{
+		IndexInAlgorithm.ShadowNumber	=0;
+		IndexInAlgorithm.ShadowLevel	=0;
 	}
 }
 void	AlgorithmItemIndex::Set(int _ItemID,int _Layer ,int _Page ,int _Phase 
@@ -3675,6 +3693,18 @@ ChangedMap::ChangedMap(void)
 {
 	Map=NULL;
 	MapByte=0;
+}
+ChangedMap::ChangedMap(const ChangedMap &src)
+{
+	if(src.MapByte>0 && src.Map!=NULL){
+		MapByte=src.MapByte;
+		Map=new BYTE [MapByte];
+		memcpy(Map,src.Map,MapByte);
+	}
+	else{
+		Map=NULL;
+		MapByte=0;
+	}
 }
 ChangedMap::~ChangedMap(void)
 {
@@ -4454,10 +4484,14 @@ void	AlgorithmInPageRoot::UndoMirrorItems(QIODevice *f)
 			if(::Load(f,ItemClassType)==false)
 				return;
 			AlgorithmItemRoot	*Item=CreateItem(ItemClassType);
-			if(Item==NULL)
+			if(Item==NULL){
+				delete	Item;
 				break;
-			if(Item->Load(f,GetLayersBase())==false)
+			}
+			if(Item->Load(f,GetLayersBase())==false){
+				delete	Item;
 				break;
+			}
 			SelectedItemPointers.Add(Item);
 		}
 		int32	AddedItemCount;
@@ -5797,8 +5831,10 @@ bool	AlgorithmBase::RegisteredHistgramListContainer::Load(QIODevice *f)
 	RemoveAll();
 	for(int i=0;i<N;i++){
 		RegisteredHistgramList *a=new RegisteredHistgramList();
-		if(a->Load(f)==false)
+		if(a->Load(f)==false){
+			delete	a;
 			return false;
+		}
 		AppendList(a);
 	}
 	return true;
@@ -5961,8 +5997,8 @@ bool	AlgorithmBase::Reallocate(int newPhaseNumb , int newPageNumb ,int newLayerN
 			delete	[]PageDataPhase;
 			PageDataPhase=iPageDataPhase;
 			for(;i<newPhaseNumb;i++){
-				iPageDataPhase[i]=new AlgorithmInPageInOnePhase(i,this);
-				iPageDataPhase[i]->InitialCreate();
+				PageDataPhase[i]=new AlgorithmInPageInOnePhase(i,this);
+				PageDataPhase[i]->InitialCreate();
 			}
 		}
 		else if(newPhaseNumb<AllocatedPhaseNumb){
@@ -6016,8 +6052,8 @@ bool	AlgorithmBase::Reallocate(int newPhaseNumb)
 			delete	[]PageDataPhase;
 			PageDataPhase=iPageDataPhase;
 			for(;i<newPhaseNumb;i++){
-				iPageDataPhase[i]=new AlgorithmInPageInOnePhase(i,this);
-				iPageDataPhase[i]->InitialCreate();
+				PageDataPhase[i]=new AlgorithmInPageInOnePhase(i,this);
+				PageDataPhase[i]->InitialCreate();
 			}
 		}
 		else if(newPhaseNumb<AllocatedPhaseNumb){
@@ -6347,7 +6383,7 @@ void	AlgorithmBase::DeliverTransmitDirectly(GUIDirectMessage *packet)
 }
 bool	AlgorithmBase::SaveInPacket(QIODevice *f ,GUIDirectMessage *packet)
 {
-	QString	ClassName=typeid(packet).name();
+	QString	ClassName=typeid(*packet).name();
 	if(::Save(f,ClassName)==false)
 		return false;
 	return packet->Save(f);
@@ -6841,18 +6877,23 @@ bool	AlgorithmBase::ExecutePaste(int32 PastedLayer,ClipboardAlgorithmItem *item 
 	if(item->Vector!=NULL){
 		int	id=item->Vector->GetID();
 		VectorLineBase	*v=VectorLineBase::Create(id);
-		*v=*item->Vector;
-		v->MoveTo(GetLayersBase()->GetPageData(item->Page)->GetOutlineOffset()->x
-				, GetLayersBase()->GetPageData(item->Page)->GetOutlineOffset()->y);
-		v->MoveTo(globalDx,globalDy);
+		if(v!=NULL){
+			*v=*item->Vector;
+			v->MoveTo(GetLayersBase()->GetPageData(item->Page)->GetOutlineOffset()->x
+					, GetLayersBase()->GetPageData(item->Page)->GetOutlineOffset()->y);
+			v->MoveTo(globalDx,globalDy);
 
-		if(GetLayersBase()->GetPageData(item->Page)->IsOverlapped(v)==true){
-			GetLayersBase()->GetPageData(item->Page)->ClipMoveVectorFromGlobal(v);
-			AlgorithmInPageRoot	*Ap=GetPageData(item->Page);
-			if(Ap!=NULL){
-				if(Ap->ExecutePaste(PastedLayer,item ,globalDx, globalDy,v,SelectModeAfterPaste)==false){
-					Ret=false;
+			if(GetLayersBase()->GetPageData(item->Page)->IsOverlapped(v)==true){
+				GetLayersBase()->GetPageData(item->Page)->ClipMoveVectorFromGlobal(v);
+				AlgorithmInPageRoot	*Ap=GetPageData(item->Page);
+				if(Ap!=NULL){
+					if(Ap->ExecutePaste(PastedLayer,item ,globalDx, globalDy,v,SelectModeAfterPaste)==false){
+						Ret=false;
+					}
 				}
+			}
+			else{
+				delete	v;
 			}
 		}
 	}
@@ -7497,6 +7538,19 @@ AlgorithmItemIndependent::AlgorithmItemIndependent(const AlgorithmItemIndependen
 	TypeInNoLib		=src.TypeInNoLib	;
 }
 
+AlgorithmItemIndependent::~AlgorithmItemIndependent(void)
+{
+	GlobalPage	=-1;
+	Layer		=-1;
+	ItemID		=-1;
+	LibID		=-1;
+	ItemClassType=-1;
+	Data		=NULL;
+	Base		=NULL;
+	PhaseCode	=-1;
+	Result		=-1;
+}
+
 AlgorithmItemIndependent	&AlgorithmItemIndependent::operator=(const AlgorithmItemIndependent &src)
 {
 	PhaseCode		=src.PhaseCode		;
@@ -7659,6 +7713,7 @@ bool	AlgorithmItemIndependentPack::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		AlgorithmItemIndependent *a=new AlgorithmItemIndependent(Base);
 		if(a->Load(f)==false){
+			delete	a;
 			return false;
 		}
 		Items.AppendList(a);
@@ -7769,11 +7824,21 @@ bool	ItemPointerListInLayer::Load(QIODevice *f,AlgorithmInPageRoot *Pg,LayersBas
 			ItemPointerList	*L=new ItemPointerList();
 			int32 ItemClassType;
 			if(::Load(f,ItemClassType)==false){
+				delete	L;
 				return false;
 			}
 			AlgorithmItemRoot	*item=Ly->CreateItem(ItemClassType);
-			L->Load(f,item,LBase);
-			ItemList.AppendList(L);
+			if(item!=NULL){
+				if(L->Load(f,item,LBase)==false){
+					delete	L;
+					delete	item;
+					return false;
+				}
+				ItemList.AppendList(L);
+			}
+			else{
+				delete	L;
+			}
 		}
 	}
 	else{
@@ -7781,12 +7846,20 @@ bool	ItemPointerListInLayer::Load(QIODevice *f,AlgorithmInPageRoot *Pg,LayersBas
 			ItemPointerList	*L=new ItemPointerList();
 			int32 ItemClassType;
 			if(::Load(f,ItemClassType)==false){
+				delete	L;
 				return false;
 			}
 			AlgorithmItemRoot	*item=Pg->CreateItem(ItemClassType);
 			if(item!=NULL){
-				L->Load(f,item,LBase);
+				if(L->Load(f,item,LBase)==false){
+					delete	L;
+					delete	item;
+					return false;
+				}
 				ItemList.AppendList(L);
+			}
+			else{
+				delete	L;
 			}
 		}
 	}
@@ -7804,6 +7877,15 @@ ItemPointerList::~ItemPointerList(void)
 		delete	ItemPointer;
 	}
 	ItemPointer=NULL;
+}
+
+ItemPointerList	&ItemPointerList::operator=(const ItemPointerList &src)
+{
+	ItemPointer=src.ItemPointer;
+	Created=false;
+	Dx=src.Dx;
+	Dy=src.Dy;
+	return *this;
 }
 
 bool	ItemPointerList::Save(QIODevice *f)

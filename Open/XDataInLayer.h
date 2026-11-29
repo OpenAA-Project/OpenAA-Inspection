@@ -180,6 +180,8 @@ public:
 	int32			Layer;
 
 	ClipboardAlgorithmItem(void);
+	ClipboardAlgorithmItem(const ClipboardAlgorithmItem &src);
+	virtual	~ClipboardAlgorithmItem(void);
 
 	bool	Save(QIODevice *f);
 	bool	Load(QIODevice *f);
@@ -759,6 +761,7 @@ public:
 	void	GetMasterImages		(ImagePointerContainer &Images)			const;
 	void	GetMasterImages		(int n ,ImagePointerContainer &Images)	const;
 	void	GetTargetImages		(ImagePointerContainer &Images)			const;
+	void	GetBackGroundImages	(ImagePointerContainer &Images)			const;
 	void	GetTargetTRImages	(ImagePointerContainer &Images)			const;
 	void	GetDelayedViewImages(ImagePointerContainer &Images)			const;
 	void	GetLastDelayedViewImages(ImagePointerContainer &Images)		const;
@@ -770,6 +773,7 @@ public:
 	int		GetMasterImages		(ImageBuffer *Images[],int MaxCountOfBuff)		const;
 	int		GetMasterImages		(int n,ImageBuffer *Images[],int MaxCountOfBuff)const;
 	int		GetTargetImages		(ImageBuffer *Images[],int MaxCountOfBuff)		const;
+	int		GetBackGroundImages	(ImageBuffer *Images[],int MaxCountOfBuff)		const;
 	int		GetTargetTRImages	(ImageBuffer *Images[],int MaxCountOfBuff)		const;
 	int		GetDelayedViewImages(ImageBuffer *Images[],int MaxCountOfBuff)		const;
 	int		GetLastDelayedViewImages(ImageBuffer *Images[],int MaxCountOfBuff)	const;
@@ -1529,7 +1533,7 @@ public:
 	GUICmdPacketBasePointerListContainer			&GetGUICmdContainer						(void)	{	return	GUICmdContainer	;			}
 	DirectCmdPacketBaseContainer					&GetDirectCmdContainer					(void)	{	return	DirectCmdContainer;			}
 	IntegrationCmdPacketBasePointerListContainer	&GetIntegrationCmdContainer				(void)	{	return	IntegrationCmdContainer;	}
-	void	RemovePacket(const QString &DLLRoot,const QString &&DLLName);
+	void	RemovePacket(const QString &DLLRoot,const QString &DLLName);
 
 	bool		InitialParamFromDatabase(int masterCode);
 

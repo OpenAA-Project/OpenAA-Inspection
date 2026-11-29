@@ -281,7 +281,6 @@ public:
 
 
 //=========================================================================================
-//�ꏊ�ɂ����ĕs�ςȂ������l
 class	AlgorithmThreshold :public NPList<AlgorithmThreshold> 
 							,public HistgramInThreshold
 							,public LearningValueInThreshold
@@ -293,7 +292,7 @@ class	AlgorithmThreshold :public NPList<AlgorithmThreshold>
 public:
 	AlgorithmThreshold(AlgorithmItemRoot *parent);
 	//AlgorithmThreshold(const AlgorithmThreshold &src);
-	~AlgorithmThreshold(void){}
+	virtual	~AlgorithmThreshold(void){}
 
 	AlgorithmThreshold	&operator=(const AlgorithmThreshold &src);
 	virtual	void	CopyFrom(const AlgorithmThreshold &src);

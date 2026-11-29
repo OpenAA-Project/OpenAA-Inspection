@@ -362,8 +362,8 @@ bool    LayersBase::SaveMasterImage(const QString &filename)
             for(int r=0;r<GetLayerNumb(p);r++){
 				DataInLayer	*Ly=P->GetLayerData(r);	
 				int y;
-				int	Lx	=min(P->GetDotPerLine()	,GetParamGlobal()->DotPerLine	,Ly->GetTargetBuff().GetWidth());
-				int	LinY=min(P->GetMaxLines()	,GetParamGlobal()->MaxLines		,Ly->GetTargetBuff().GetHeight());
+				int	Lx	=min(P->GetDotPerLine()	,GetParamGlobal()->DotPerLine	,Ly->GetMasterBuff().GetWidth());
+				int	LinY=min(P->GetMaxLines()	,GetParamGlobal()->MaxLines		,Ly->GetMasterBuff().GetHeight());
                 for(y=0;y<LinY;y++){
                     BYTE    *dp=Ly->GetMasterBuff().GetY(y);
 					if(file.write((const char *)dp ,Lx)!=Lx){

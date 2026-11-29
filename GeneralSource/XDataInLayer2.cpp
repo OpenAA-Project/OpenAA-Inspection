@@ -162,15 +162,14 @@ void ThreadImageCompresserInPage::run()
 		Accessor.unlock();
 		if(r!=NULL){
 			ResultInspection	*R=r->GetPoint()->GetParent()->GetParent();
-			if(r!=NULL){
-				if(R->GetTimeOutBreak()==false){
-					r->GetPoint()->CompressImages();
-				}
-				else{
-					r->GetPoint()->SetCompressedFlag(true);
-				}
-				delete	r;
+
+			if(R->GetTimeOutBreak()==false){
+				r->GetPoint()->CompressImages();
 			}
+			else{
+				r->GetPoint()->SetCompressedFlag(true);
+			}
+			delete	r;
 		}
 	}
 }
@@ -1118,9 +1117,6 @@ void	DataInLayer::SwapImageInToBuffer(int ImageDataType)
 		if((ImageDataType & ImageBufferTarget)!=0 && TargetBuffDim[0]!=NULL){
 			TargetBuffDim[0]->Load(&File);
 		}
-		if((ImageDataType & ImageBufferRawTarget)!=0 && RawTargetBuff!=NULL){
-			RawTargetBuff	->Load(&File);
-		}
 		if((ImageDataType & ImageBufferDelayedView)!=0 && TargetBuffDim[1]!=NULL){
 			TargetBuffDim[1]->Load(&File);
 		}
@@ -1300,10 +1296,10 @@ bool	DataInLayer::ReallocXYPixels(int NewDotPerLine ,int NewMaxLines)
 			}
 			if(Tmp==NULL){
 				Tmp=new ImageBuffer();
-				Tmp->Set(0,ImageBufferMaster ,CamTargetBuff->GetWidth(),CamTargetBuff->GetHeight());
+				Tmp->Set(0,ImageBufferTrialTargetBuffer ,TrialTargetBuff->GetWidth(),TrialTargetBuff->GetHeight());
 			}
-			if(Tmp!=NULL && CamTargetBuff->IsNull()==false){
-				*Tmp=*CamTargetBuff;
+			if(Tmp!=NULL && TrialTargetBuff->IsNull()==false){
+				*Tmp=*TrialTargetBuff;
 			}
 			TrialTargetBuff->Set(GetPage(),ImageBufferTrialTargetBuffer ,NewDotPerLine ,NewMaxLines);
 			if(Tmp!=NULL){
@@ -1540,7 +1536,7 @@ bool	DataInLayer::ReallocateBackGroundCount(int CountBackGround)
 		ImageBuffer     **tBackGroundBuff=BackGroundBuff;
 		BackGroundBuff=iBackGroundBuff;
 		delete	[]tBackGroundBuff;
-		AllocatedCountMasterBuff=CountBackGround;
+		AllocatedCountBackGroundBuff=CountBackGround;
 	}
 	else if(CountOnlyBackGroundBuff>CountBackGround){
 		ImageBuffer     **iBackGroundBuff=new ImageBuffer*[CountBackGround];
@@ -1550,13 +1546,13 @@ bool	DataInLayer::ReallocateBackGroundCount(int CountBackGround)
 		for(int j=CountBackGround;j<CountOnlyBackGroundBuff;j++){
 			BufferInfoList	*B=GetLayersBase()->GetBufferInfo(j);
 			if(B!=NULL && B->OriginCode<=0){
-				delete	MasterBuff[j];
+				delete	BackGroundBuff[j];
 			}
 		}
 		ImageBuffer     **tBackGroundBuff=BackGroundBuff;
 		BackGroundBuff=iBackGroundBuff;
 		delete	[]tBackGroundBuff;
-		AllocatedCountMasterBuff=CountBackGround;
+		AllocatedCountBackGroundBuff=CountBackGround;
 	}
 	return true;
 }
@@ -2105,6 +2101,9 @@ void	DataInLayer::UndoPasteRect(QIODevice *f)
 	else if(DType==__TrialTarget){
 		DBuff=&GetTrialTargetBuff();
 	}
+	else{
+		return;
+	}
 	FlexAreaImage	UndoAreaImage;
 	if(UndoAreaImage.Load(f)==false){
 		return;
@@ -2398,7 +2397,7 @@ int		DataInPage::GetDotPerLine(void)	const
 }
 int		DataInPage::GetMaxLines(void)	const
 {	
-	if(CData.DotPerLine>0)
+	if(CData.MaxLines>0)
 		return CData.MaxLines;
 	ParamGlobal	*Pg=GetLayersBase()->GetParamGlobal();
 	if(Pg->CountOfPageLocal>GetPage() && Pg->PageLocalData[GetPage()].UseEachPage==true){
@@ -3060,6 +3059,15 @@ void	DataInPage::GetTargetImages(ImagePointerContainer &Images)	const
 		Images.AppendList(r);
 	}
 }
+void	DataInPage::GetBackGroundImages(ImagePointerContainer &Images)	const
+{
+	Images.RemoveAll();
+	for(int i=0;i<GetLayerNumb();i++){
+		DataInLayer	*p=GetLayerData(i);
+		ImagePointerList	*r=new ImagePointerList(&p->GetBackGroundBuff());
+		Images.AppendList(r);
+	}
+}
 void	DataInPage::GetTargetTRImages(ImagePointerContainer &Images)	const
 {
 	Images.RemoveAll();
@@ -3146,6 +3154,15 @@ int	DataInPage::GetTargetImages		(ImageBuffer *Images[],int MaxCountOfBuff)	cons
 	for(int i=0;i<LNumb;i++){
 		DataInLayer	*p=GetLayerData(i);
 		Images[i]=p->GetTargetBuffPointer();
+	}
+	return LNumb;
+}
+int	DataInPage::GetBackGroundImages		(ImageBuffer *Images[],int MaxCountOfBuff)	const
+{
+	int	LNumb=min(GetLayerNumb(),MaxCountOfBuff);
+	for(int i=0;i<LNumb;i++){
+		DataInLayer	*p=GetLayerData(i);
+		Images[i]=p->GetBackGroundBuffPointer();
 	}
 	return LNumb;
 }
@@ -4254,13 +4271,13 @@ bool	PageDataInOnePhase::RemovePage(int IndexPage)
 			int spage=0;
 			for(;spage<AllocatedPageNumb && spage<IndexPage;spage++,dpage++){
 				tFilterContainer[dpage]=FilterContainer[spage];
-				FilterContainer[dpage]=NULL;
+				FilterContainer[spage]=NULL;
 			}
 			delete	FilterContainer[spage];
 			spage++;
 			for(;spage<AllocatedPageNumb && dpage<sPageNumb;dpage++,spage++){
 				tFilterContainer[dpage]=FilterContainer[spage];
-				FilterContainer[dpage]=NULL;
+				FilterContainer[spage]=NULL;
 			}
 			delete	[]FilterContainer;
 			FilterContainer=tFilterContainer;
@@ -4407,6 +4424,10 @@ bool	PageDataInOnePhase::LoadPhaseSource(QIODevice *f)
 }
 bool    PageDataInOnePhase::SaveBrightTable(QIODevice *f)
 {
+	int32	Ver=1;
+	if(::Save(f,Ver)==false){
+		return false;
+	}
 	int32	PageNumb=Parent->GetPageNumb();
 	if(::Save(f,PageNumb)==false){
 		return false;

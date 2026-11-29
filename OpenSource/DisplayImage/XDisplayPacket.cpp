@@ -2278,6 +2278,7 @@ bool	DisplayImageCopyStructure::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		FlexAreaImageList *a=new FlexAreaImageList();
 		if(a->Load(f)==false){
+			delete	a;
 			return false;
 		}
 		ImageWithAreas.AppendList(a);
@@ -2427,6 +2428,7 @@ bool	GUICmdReqPasteRectPacket::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		DisplayImageCopyStructure *a=new DisplayImageCopyStructure(MasterNo);
 		if(a->Load(f)==false){
+			delete	a;
 			return false;
 		}
 		ImageClipData.AppendList(a);
@@ -2609,8 +2611,8 @@ void	GUICmdReqClippedImage::Receive(int32 localPage, int32 cmd ,QString &Emitter
 	GUICmdSendClippedImage	*SendBack=GetSendBack(GUICmdSendClippedImage,GetLayersBase(),EmitterRoot,EmitterName ,localPage);
 
 	//SendBack->ZoomedArea.CreateZoom(ZoomRate,RealArea,Cx,Cy);
-	SendBack->CreateImageData(GetLayersBase(),RealArea,ZoomRate,Source,MasterNo);
 	SendBack->LayerList=LayerList;
+	SendBack->CreateImageData(GetLayersBase(),RealArea,ZoomRate,Source,MasterNo);
 
 	SendBack->Send(this ,GetLayersBase()->GetGlobalPageFromLocal(localPage),0);
 	CloseSendBack(SendBack);
@@ -2730,6 +2732,7 @@ bool	GUICmdSendClippedImage::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		DisplayImageCopyStructureMemoryList	*a=new DisplayImageCopyStructureMemoryList();
 		if(a->Load(f)==false){
+			delete	a;
 			return false;
 		}
 		BuffList.AppendList(a);
@@ -3949,7 +3952,7 @@ void	GUICmdCopyImageInPhases::Receive(int32 localPage, int32 cmd ,QString &Emitt
 		PageDataInOnePhase	*PhDst=GetLayersBase()->GetPageDataPhase(DstPhase);
 		DataInPage *PageSrc=PhSrc->GetPageData(localPage);
 		DataInPage *PageDst=PhDst->GetPageData(localPage);
-		for(int Layer=0;Layer<PageSrc->GetLayerNumb() && PageDst->GetLayerNumb();Layer++){
+		for(int Layer=0;Layer<PageSrc->GetLayerNumb() && Layer<PageDst->GetLayerNumb();Layer++){
 			DataInLayer	*LySrc=PageSrc->GetLayerData(Layer);
 			DataInLayer	*LyDst=PageDst->GetLayerData(Layer);
 
@@ -4264,6 +4267,7 @@ void	GUICmdClearImage::Receive(int32 localPage, int32 cmd ,QString &EmitterRoot,
 		PageDataInOnePhase	*Ph=GetLayersBase()->GetPageDataPhase(TargetPhase);
 		ClearImage(Ph,localPage);
 	}
+	SendAck(localPage);
 }
 
 void	GUICmdClearImage::ClearImage(PageDataInOnePhase *Ph,int32 localPage)
@@ -4346,7 +4350,6 @@ void	GUICmdClearImage::ClearImage(PageDataInOnePhase *Ph,int32 localPage)
 			}
 		}
 	}
-	SendAck(localPage);
 }
 //=======================================================================
 
@@ -4410,6 +4413,7 @@ bool	GUICmdAckSelectByOrigin::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		OriginNames *v= new OriginNames();
 		if(v->Load(f)==false){
+			delete	v;
 			return false;
 		}
 		OriginNameList.AppendList(v);
@@ -5005,13 +5009,14 @@ bool	GUICmdSendDrawItemListsForPaste::Load(QIODevice *f)
 }
 bool	GUICmdSendDrawItemListsForPaste::Save(QIODevice *f)
 {
-	Image->save(f,/**/"PNG");
 	if(::Save(f,Width)==false){
 		return false;
 	}
 	if(::Save(f,Height)==false){
 		return false;
 	}
+	Image->save(f,/**/"PNG");
+
 	return true;
 }
 void	GUICmdSendDrawItemListsForPaste::Receive(int32 localPage, int32 cmd ,QString &EmitterRoot,QString &EmitterName)
@@ -5232,6 +5237,7 @@ bool	AvrVarListByLayerContainer::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		AvrVarListByLayer *L=new AvrVarListByLayer();
 		if(L->Load(f)==false){
+			delete	L;
 			return false;
 		}
 		AppendList(L);
@@ -5297,6 +5303,7 @@ bool	HistgramListContainer::Load(QIODevice *f)
 	for(int i=0;i<N;i++){
 		HistgramList *L=new HistgramList();
 		if(L->Load(f)==false){
+			delete	L;
 			return false;
 		}
 		AppendList(L);
@@ -5379,7 +5386,7 @@ void	GUICmdRegulateBrightness::Receive(int32 localPage, int32 cmd ,QString &Emit
 		else if((ImageType&__BackGround)!=0){
 			Area.RegulateBrightness(L->GetBackGroundBuff(),c->Average,c->Dispersion,BlockSize
 									,GetParamGlobal()->AdoptRateLForAvr,GetParamGlobal()->AdoptRateHForAvr);
-			L->GetTargetBuff().SetChanged(true);
+			L->GetBackGroundBuff().SetChanged(true);
 		}
 		else if((ImageType&__TargetTR)!=0){
 			Area.RegulateBrightness(L->GetTargetTRBuff(),c->Average,c->Dispersion,BlockSize
@@ -5478,7 +5485,7 @@ void	GUICmdGetAvrVar::Receive(int32 localPage, int32 cmd ,QString &EmitterRoot,Q
 		else if((ImageType&__BackGround)!=0){
 			Area.CalcAvrVar(0,0,L->GetBackGroundBuff(),a->Average ,a->Dispersion
 							,GetParamGlobal()->AdoptRateLForAvr,GetParamGlobal()->AdoptRateHForAvr);
-			Area.MakeBrightList(h->BrightList ,P->GetDotPerLine(),P->GetMaxLines(),L->GetTargetBuff());
+			Area.MakeBrightList(h->BrightList ,P->GetDotPerLine(),P->GetMaxLines(),L->GetBackGroundBuff());
 		}
 		else if((ImageType&__Target)!=0){
 			Area.CalcAvrVar(0,0,L->GetTargetBuff(),a->Average ,a->Dispersion
@@ -5627,7 +5634,7 @@ void	GUICmdGetColorSample::Receive(int32 localPage, int32 cmd ,QString &EmitterR
 			Pg->GetMasterImages(MasterNo,Images);
 		}
 		else if((ImageType&__BackGround)!=0){
-			Pg->GetTargetImages(Images);
+			Pg->GetBackGroundImages(Images);
 		}
 		else if((ImageType&__Target)!=0){
 			Pg->GetTargetImages(Images);
@@ -6156,7 +6163,7 @@ bool	GUICmdAckAllItemsForSelect::Load(QIODevice *f)
 
 bool	GUICmdAckAllItemsForSelect::Save(QIODevice *f)
 {
-	if(ItemInfo.Load(f)==false)
+	if(ItemInfo.Save(f)==false)
 		return false;
 	return true;
 }
@@ -6775,8 +6782,8 @@ void	GUICmdPourImage::Receive(int32 localPage, int32 cmd ,QString &EmitterRoot,Q
 					::Save(UndoPointer->GetWritePointer(),MasterNo);
 
 					FlexAreaColorImage	UndoAreaImage;
-					ImageBuffer *Buffer[3];
 					int LayerNumb=Images.GetCount();
+					ImageBuffer **Buffer=new ImageBuffer*[LayerNumb];
 					int	t=0;
 					for(ImagePointerList *p=Images.GetFirst();p!=NULL;p=p->GetNext(),t++){
 						Buffer[t]=p->GetImage();
@@ -6784,6 +6791,7 @@ void	GUICmdPourImage::Receive(int32 localPage, int32 cmd ,QString &EmitterRoot,Q
 					UndoAreaImage.Set(Area,Buffer ,LayerNumb);
 					UndoAreaImage.Save(UndoPointer->GetWritePointer());
 					GetLayersBase()->GetUndoStocker().SetElementToNewTopic(UndoPointer);
+					delete	[]Buffer;
 				}
 				int	Col[3];
 				Col[0]=PickedColor.red();
@@ -6875,7 +6883,7 @@ void	GUICmdReplaceColorImage::Receive(int32 localPage, int32 cmd ,QString &Emitt
 					SBuff=&P->GetLayerData(0)->GetMasterBuff(MasterNo);
 				}
 				else if((DType&__BackGround)!=0){
-					P->GetTargetImages(Images);
+					P->GetBackGroundImages(Images);
 					SBuff=&P->GetLayerData(0)->GetBackGroundBuff();
 				}
 				else if((DType&__Target)!=0){
@@ -7057,7 +7065,7 @@ void	GUICmdReplaceColorImage::Receive(int32 localPage, int32 cmd ,QString &Emitt
 					GetLayersBase()->FatAreaN(Mask,BuffMap,XByte,YLen,ExpandedDot);
 				}
 				else{
-					GetLayersBase()->ThinAreaN(Mask,BuffMap,XByte,YLen,ExpandedDot);
+					GetLayersBase()->ThinAreaN(Mask,BuffMap,XByte,YLen,-ExpandedDot);
 				}
 
 				UndoDataInPage	*UndoPointer=new UndoDataInPage(P ,&DataInPage::UndoReplaceColorImage);

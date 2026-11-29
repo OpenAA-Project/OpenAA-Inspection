@@ -64,7 +64,7 @@ public:
 								,int phase
 								,int localPage 
 								,EntryPointBase &entryPoint);
-	int64	OutputResultDirectly(int mode ,ResultInspection *RBase
+	bool	OutputResultDirectly(int mode ,ResultInspection *RBase
 								,GUIDirectMessage *packet
 								,EntryPointBase &entryPoint);
 	bool	RemoveResult(int32 MachineID ,const XDateTime &ResultTime ,int64 InspectionID);
@@ -117,7 +117,7 @@ public:
 	void	Prepare(void);
 	ResultDLLBaseClass	&operator=(const ResultDLLBaseClass &src);
 	int		SearchAddDLL(const QString &path);
-	int		LoadDLL(const QString &FileNames,bool ShowInWindow);
+	int		LoadDLL(bool ShowInWindow);
 	bool	Release(void);
 	bool	UnSavedResult(void);
 	bool	CheckSystemVersion(QStringList &Str);

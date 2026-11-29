@@ -143,7 +143,7 @@ int	DisplayImageWithAlgorithm::SetPropertyInDLL(struct	PropertyClass Data[] ,WOR
 	if(ret<0){
 		return -1;
 	}
-	if(ret+34>maxDataDim){
+	if(ret+39>maxDataDim){
 		return -1;
 	}
 
@@ -262,11 +262,8 @@ int	DisplayImageWithAlgorithm::SetPropertyInDLL(struct	PropertyClass Data[] ,WOR
 	Data[ret+37].Type					=/**/"QImage";
 	Data[ret+37].VariableNameWithRoute	=/**/"IconItemImages.SeparateItemIcon";
 	Data[ret+37].Pointer				=&IconItemImages.SeparateItemIcon;
-	Data[ret+38].Type					=/**/"bool";
-	Data[ret+38].VariableNameWithRoute=/**/"IconItemImages.ItemMenuIcon";
-	Data[ret+38].Pointer				=&IconItemImages.ItemMenuIcon;
 
-	return ret+39;
+	return ret+38;
 }
 
 static	bool	MacroDrawRectItem(GUIFormBase *Instance ,QStringList &Args)
@@ -475,9 +472,10 @@ static	bool	MacroSaveTopPastedItems(GUIFormBase *Instance ,QStringList &Args)
 	IntList	RowList;
 	RowList.Add(0);
 	if(PForm->SaveLine(&F,RowList)==false){
+		PForm->deleteLater();
 		return false;
 	}
-	delete	PForm;
+	PForm->deleteLater();
 	return true;
 }
 static	bool	MacroLoadPastedItems(GUIFormBase *Instance ,QStringList &Args)

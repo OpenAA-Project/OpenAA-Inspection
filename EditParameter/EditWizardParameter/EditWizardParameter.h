@@ -138,6 +138,14 @@ private:
 	QString		GetPluginFileFilter() const;
 	void		PopulateComboBox(QComboBox *combo, const QStringList &items, const QString &currentValue);
 
+	static bool	HasExportedSymbol(const QString &filePath, const char *symbolName);
+	static bool	HasExportedSymbolPE(const QString &filePath, const char *symbolName);
+	static bool	HasExportedSymbolELF(const QString &filePath, const char *symbolName);
+	void		ScanPluginDLLsPair(const QString &searchDir,
+								   WORD targetType1, QStringList &outList1,
+								   WORD targetType2, QStringList &outList2,
+								   bool relativeToBase) const;
+
 	void		LoadInitialValues();
 	void		EnsureCameraEntriesSize(int count);
 	void		EnsurePageArraysSize(int pageCount);

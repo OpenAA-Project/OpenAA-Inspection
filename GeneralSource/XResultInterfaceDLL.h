@@ -138,7 +138,7 @@ public:
 								,int phase
 								,int localPage 
 								,EntryPointBase &entryPoint);
-	int64	OutputResultDirectly(int mode ,ResultInspection *RBase 
+	bool	OutputResultDirectly(int mode ,ResultInspection *RBase 
 								,GUIDirectMessage *packet
 								,EntryPointBase &entryPoint);
 	bool	RemoveResult(int32 MachineID ,const XDateTime &ResultTime ,int64 InspectionID);

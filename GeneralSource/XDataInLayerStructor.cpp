@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
-
 //---------------------------------------------------------------------------
 #include "XTypeDef.h"
 #include <QFile>
@@ -769,6 +767,11 @@ void    LayersBase::ReleaseAll(void)
 	}
 	DataOfShareMasterContainer = NULL;
 
+	if(LevelFolderContainerInst!=NULL){
+		delete	LevelFolderContainerInst;
+		LevelFolderContainerInst=NULL;
+	}
+
 	//delete	RootDBase;
 	if(ShadowNumber<0){
 		if (PasteListMatrixContainerBase != NULL) {
@@ -787,6 +790,11 @@ void    LayersBase::ReleaseAll(void)
 		}
 	}
 	FRegistry = NULL;
+
+	if(InstalledLibType!=NULL){
+		delete	InstalledLibType;
+		InstalledLibType=NULL;
+	}
 
 	/*
 	DirectCommBase is allocated in XGUIExe.cpp as global param, and released in global

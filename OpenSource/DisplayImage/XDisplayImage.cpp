@@ -3011,7 +3011,7 @@ void	DisplayImage::ToolMenuBtnDown()
 		Menu.addAction (LangDISolver.GetString(XDisplayImage_LS,LID_178)/*"Clear Master Image"*/	, this, SLOT(SlotClearMasterImage()));
 	}
 	if(GetParamGlobal()->AllocateBackGroundBuff==true){
-		Menu.addAction (LangDISolver.GetString(XDisplayImage_LS,LID_178)/*"Clear Master Image"*/	, this, SLOT(SlotClearBackGroundImage()));
+		Menu.addAction ("Clear BackGround Image"	, this, SLOT(SlotClearBackGroundImage()));
 	}
 	if(GetParamGlobal()->AllocateTargetBuff==true){
 		Menu.addAction (LangDISolver.GetString(XDisplayImage_LS,LID_179)/*"Clear Target Image"*/	, this, SLOT(SlotClearTargetImage()));
@@ -4222,7 +4222,7 @@ bool	DisplayImage::ExpandedPasteXY::Save(QIODevice *f)
 {
 	if(::Save(f,X)==false)
 		return false;
-	if(::Save(f,X)==false)
+	if(::Save(f,Y)==false)
 		return false;
 	return true;
 }
@@ -4230,7 +4230,7 @@ bool	DisplayImage::ExpandedPasteXY::Load(QIODevice *f)
 {
 	if(::Load(f,X)==false)
 		return false;
-	if(::Load(f,X)==false)
+	if(::Load(f,Y)==false)
 		return false;
 	return true;
 }
@@ -4606,7 +4606,7 @@ void	DisplayImage::SlotJustMouseRRelease(int UniversalDx,int UniversalDy)
 		MainCanvas->SetCancelClicked(b);
 		return;
 	}
-	emit	SignalJustMouseLRelease(UniversalDx,UniversalDy);
+	emit	SignalJustMouseRRelease(UniversalDx,UniversalDy);
 }
 void	DisplayImage::ExecuteReleaseAllSelection(void)
 {

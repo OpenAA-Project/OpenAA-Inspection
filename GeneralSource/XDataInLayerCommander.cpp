@@ -256,6 +256,18 @@ GUICmdReqAlgorithmGeneralData::GUICmdReqAlgorithmGeneralData(LayersBase *base ,c
 {
 	Data=NULL;
 }
+
+GUICmdReqAlgorithmGeneralData::~GUICmdReqAlgorithmGeneralData(void)
+{
+	if(Data!=NULL){
+		LogicDLL		*L=GetLayersBase()->GetAlgorithmDLL(AlgorithmRoot,AlgorithmName);
+		if(L!=NULL){
+			L->ReleaseGeneralAlgorithmData(ReqCommand,Data);
+		}
+		Data=NULL;
+	}
+}
+
 bool	GUICmdReqAlgorithmGeneralData::BuildData(QString algorithmRoot,QString	algorithmName ,int32 reqCommand ,int32 sendCommand)
 {
 	if(Data!=NULL){
@@ -265,8 +277,8 @@ bool	GUICmdReqAlgorithmGeneralData::BuildData(QString algorithmRoot,QString	algo
 		}
 	}
 
-	ReqCommand	=reqCommand;
-	SendCommand	=sendCommand;
+	ReqCommand		=reqCommand;
+	SendCommand		=sendCommand;
 	AlgorithmRoot	=algorithmRoot;
 	AlgorithmName	=algorithmName;
 
@@ -1534,15 +1546,20 @@ void	GUICmdReqPixWithAlgorithm::Receive(int32 localPage, int32 cmd ,QString &Emi
 			return;
 		}
 	}
-	int32	AlgoCount=GetLayersBase()->GetLogicDLLBase()->GetNumber();
+	int32	AlgoCount=0;
+	for(LogicDLL *p=GetLayersBase()->GetLogicDLLBase()->GetFirst();p!=NULL;p=p->GetNext()){
+		if(p->GetBlobName().isEmpty()==true){
+			continue;
+		}
+		AlgoCount++;
+	}
 	if(::Save(&FL,AlgoCount)==false){
 		return;
 	}
 
-	LogicDLL *p;
 	AlgorithmBase	*base;
 	int	Error=0;
-	for(p=GetLayersBase()->GetLogicDLLBase()->GetFirst();p!=NULL;p=p->GetNext()){
+	for(LogicDLL *p=GetLayersBase()->GetLogicDLLBase()->GetFirst();p!=NULL;p=p->GetNext()){
 		if(p->GetBlobName().isEmpty()==true){
 			continue;
 		}
@@ -2652,6 +2669,7 @@ void	GUICmdReflectThresholdInstanceAll::Receive(int32 localPage, int32 cmd ,QStr
 				if(Thr!=NULL){
 					Thr->Reflect(SrcThr,ChangedMapInThreshold);
 				}
+				delete	SrcThr;
 			}
 		}
 	}

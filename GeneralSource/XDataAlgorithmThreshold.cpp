@@ -16,8 +16,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
-
 #include <QFile>
 #include <QBitmap>
 #include <QImageReader>
@@ -353,6 +351,10 @@ bool	ThresholdMemberModifierContainer::Load(QIODevice *f)
 		if(::Load(f,ClassID)==false)
 			return false;		
 		ThresholdMemberModifierBase	*w=Create(ClassID);
+		if(w==NULL){
+			delete	w;
+			return false;
+		}
 		if(w->Load(f)==false){
 			delete	w;
 			return false;
@@ -926,9 +928,37 @@ void	AlgorithmThreshold::SetModifierMember(int MemberID, double *member)
 }
 
 
-bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,int &RetValueInt)	const
+bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,char &RetAddedValue)	const
 {
-	return MemberModifierContainer.GetModifierAdded(MemberID,RetValueInt);
+	return MemberModifierContainer.GetModifierAdded(MemberID,RetAddedValue);
+}
+bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,BYTE &RetAddedValue)	const
+{
+	return MemberModifierContainer.GetModifierAdded(MemberID,RetAddedValue);
+}
+bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,short &RetAddedValue)	const
+{
+	return MemberModifierContainer.GetModifierAdded(MemberID,RetAddedValue);
+}
+bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,int &RetAddedValue)	const
+{
+	return MemberModifierContainer.GetModifierAdded(MemberID,RetAddedValue);
+}
+bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,WORD &RetAddedValue)	const
+{
+	return MemberModifierContainer.GetModifierAdded(MemberID,RetAddedValue);
+}
+bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,DWORD &RetAddedValue)	const
+{
+	return MemberModifierContainer.GetModifierAdded(MemberID,RetAddedValue);
+}
+bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,float &RetAddedValue)	const
+{
+	return MemberModifierContainer.GetModifierAdded(MemberID,RetAddedValue);
+}
+bool	AlgorithmThreshold::GetModifierAdded(int MemberID ,double &RetAddedValue)	const
+{
+	return MemberModifierContainer.GetModifierAdded(MemberID,RetAddedValue);
 }
 
 void	AlgorithmThreshold::SetModifierAdded(int MemberID ,int addedvalue)
@@ -1188,8 +1218,9 @@ bool	AlgorithmThresholdContainer::SaveWithThreshold(QIODevice *f)
 
 bool	AlgorithmThresholdContainer::LoadWithThreshold(QIODevice *f,LayersBase *Base)
 {
-	if(Parent==NULL)
+	if(Parent==NULL){
 		return false;
+	}
 	RemoveAll();
 
 	WORD	n;
@@ -1200,9 +1231,11 @@ bool	AlgorithmThresholdContainer::LoadWithThreshold(QIODevice *f,LayersBase *Bas
 		AlgorithmThreshold *a=Parent->CreateThresholdInstance();
 		int	ThresholdLevelID=0;
 		if(::Load(f,ThresholdLevelID)==false){
+			delete	a;
 			return false;
 		}
 		if(a->Load(f)==false){
+			delete	a;
 			return false;
 		}
 		a->SetThresholdLevelID(ThresholdLevelID);

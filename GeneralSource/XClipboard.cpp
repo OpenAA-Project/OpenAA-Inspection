@@ -28,6 +28,31 @@ ClipboardAlgorithmItem::ClipboardAlgorithmItem(void)
 	Vector=NULL;	
 }
 
+ClipboardAlgorithmItem::ClipboardAlgorithmItem(const ClipboardAlgorithmItem &src)
+{
+	Area			=src.Area;
+	ItemData		=src.ItemData;
+	ItemClassType	=src.ItemClassType;
+	Page			=src.Page;
+	Layer			=src.Layer;
+
+	if(src.Vector!=NULL){
+		int	id=src.Vector->GetID();
+		Vector=VectorLineBase::Create(id);
+		*Vector=*src.Vector;
+	}
+	else{
+		Vector=NULL;
+	}
+}
+ClipboardAlgorithmItem::~ClipboardAlgorithmItem(void)
+{
+	if(Vector!=NULL){
+		delete	Vector;
+		Vector=NULL;
+	}
+}
+
 bool	ClipboardAlgorithmItem::Save(QIODevice *f)
 {
 	if(Area.Save(f)==false){
@@ -99,6 +124,8 @@ bool	ClipboardAlgorithmItem::Load(QIODevice *f)
 			return false;
 		}
 		if(Vector->Load(f)==false){
+			delete	Vector;
+			Vector=NULL;
 			return false;
 		}
 	}

@@ -117,7 +117,7 @@ void	DisplayImageWithAlgorithm::Prepare(void)
 						DrawBtn->setFaceImage(GetLayersBase()->GetListOfQImageStocker()->GetImage(/**/":Resources/WheelBarrow64.png"));
 					}
 					else{
-						DrawBtn->setFaceImage(GetLayersBase()->GetListOfQImageStocker()->GetImage(/**/":Resources/WheelBarrow100"));
+						DrawBtn->setFaceImage(GetLayersBase()->GetListOfQImageStocker()->GetImage(/**/":Resources/WheelBarrow100.png"));
 					}
 				}
 				else{

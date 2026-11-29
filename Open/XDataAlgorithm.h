@@ -171,6 +171,8 @@ public:
 	bool	Calculated;
 
 	AlignmentPacketBase(void){	Page=-1;	Layer=-1;	SourceID=-1;	LibType=-1;	LibID=-1;	Calculated=false;	Handle=NULL;	}
+	virtual	~AlignmentPacketBase(void){}
+
 	void	Set(AlgorithmItemRoot *src);
 	
 	AlignmentPacketBase	&operator=(const AlignmentPacketBase &src);
@@ -917,7 +919,7 @@ public:
 	virtual	bool	IsEqual(const AlgorithmThreshold &src)	const	override	{	return true;	}
 	virtual	bool	Save(QIODevice *f)	override			{	return true;	}
     virtual	bool	Load(QIODevice *f)	override			{	return true;	}
-	virtual	int		GetSize(void)const	override			{	return sizeof(this);	}
+	virtual	int		GetSize(void)const	override			{	return sizeof(*this);	}
 };
 
 
@@ -961,6 +963,7 @@ public:
 	int32	MapByte;
 
 	ChangedMap(void);
+	ChangedMap(const ChangedMap &src);
 	virtual	~ChangedMap(void);
 
 	void	AllocateByte(int n);
@@ -1000,7 +1003,7 @@ protected:
 
 public:
 	AlgorithmParentFromItem(void);
-	~AlgorithmParentFromItem(void);
+	virtual	~AlgorithmParentFromItem(void);
 
 	AnyDataContainer	*GetAnyData(void)	const	{	return AnyData;	}
 
@@ -2348,6 +2351,7 @@ public:
 	AlgorithmItemIndependent(const AlgorithmItemIndependent &src);
 	explicit	AlgorithmItemIndependent(LayersBase *base);
 	explicit	AlgorithmItemIndependent(LayersBase *base,const QString &algorithmRoot ,const QString &AlgorithmName);
+	virtual		~AlgorithmItemIndependent(void);
 
 	void	Set(AlgorithmItemRoot *SrcToBeCopied);
 	AlgorithmItemIndependent	&operator=(const AlgorithmItemIndependent &src);
@@ -2413,6 +2417,8 @@ public:
 	~ItemPointerList(void);
 
 	AlgorithmItemRoot	*GetItem(void)	const	{	return ItemPointer;	}
+
+	ItemPointerList	&operator=(const ItemPointerList &src);
 
 	bool	Save(QIODevice *f);
 	bool	Load(QIODevice *f ,AlgorithmItemRoot *CreatedItem,LayersBase *LBase);

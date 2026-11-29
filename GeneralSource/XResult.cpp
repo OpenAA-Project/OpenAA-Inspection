@@ -709,13 +709,27 @@ ResultInItemRoot::ResultInItemRoot(void)
 ResultInItemRoot::~ResultInItemRoot(void)
 {
 	PosList.RemoveAll();
-	if(AddedDataForRepair!=NULL){
-		delete	AddedDataForRepair;
+
+	LogicDLL	*Logic=GetLogicDLL();
+	if(Logic!=NULL){
+		if(AddedDataForRepair!=NULL){
+			Logic->RemoveAddedResultData(AddedDataForRepair);
+			AddedDataForRepair=NULL;
+		}
+		if(AddedData!=NULL){
+			Logic->RemoveAddedResultData(AddedData);
+			AddedData=NULL;
+		}
 	}
-	AddedDataForRepair=NULL;
-	
-	if(AddedData!=NULL){
-		delete	AddedData;
+	else{
+		if(AddedDataForRepair!=NULL){
+			delete	AddedDataForRepair;
+		}
+		AddedDataForRepair=NULL;
+		
+		if(AddedData!=NULL){
+			delete	AddedData;
+		}
 	}
 	if(AlgorithmItemPointer!=NULL){
 		if(AlgorithmItemPointer->GetCurrentResult()==this){
@@ -1073,6 +1087,7 @@ ResultInItemRoot  &ResultInItemRoot::operator=(const ResultInItemRoot &src)
 		AddedDataByte=src.AddedDataByte;
 		if(AddedData!=NULL){
 			Logic->RemoveAddedResultData(AddedData);
+			AddedData=NULL;
 		}
 		if(src.AddedData!=NULL){
 			QBuffer	buff;
@@ -1285,6 +1300,46 @@ NGImage::NGImage(LayersBase *base)
 	Mx=0;
 	My=0;
 	SuccessCompress=false;
+}
+NGImage::NGImage(const NGImage &src)
+	:ServiceForLayers(src.GetLayersBase())
+{
+	PtnByte		=src.PtnByte;
+	if(PtnByte!=0){
+		CompressedPtn=new BYTE[PtnByte];
+		memcpy(CompressedPtn,src.CompressedPtn,PtnByte);
+	}
+	else{
+		CompressedPtn=NULL;
+	}
+	
+	GlobalPage		=src.GlobalPage;
+	Number			=src.Number;
+    x1				=src.x1;
+	y1				=src.y1;
+	x2				=src.x2;
+	y2				=src.y2;
+	Mx				=src.Mx;
+	My				=src.My;
+	SuccessCompress	=src.SuccessCompress;
+
+	for(int i=0;i<3;i++){
+		if(IsNullPointer(src.SrcImage[i])==false){
+			SrcImage[i]=MakeMatrixBuff(src.SrcImageXLen ,src.SrcImageYLen);
+		}
+		else{
+			SrcImage[i]=NULL;
+		}
+	}
+	SrcImageXLen=src.SrcImageXLen;
+	SrcImageYLen=src.SrcImageYLen;
+	for(int i=0;i<3;i++){
+		if(SrcImage[i]==NULL){
+			SrcImage[i]=MakeMatrixBuff(SrcImageXLen ,SrcImageYLen);
+		}
+		MatrixBuffCopy	(SrcImage[i]					,SrcImageXLen ,SrcImageYLen
+						,(const BYTE **)src.SrcImage[i]	,SrcImageXLen ,SrcImageYLen);
+	}
 }
 NGImage::~NGImage(void)
 {
@@ -5289,6 +5344,11 @@ int		NGImageContainerInPage::GetNGImageDataCount(void)
 	NGImageAccessor.unlock();
 	return Ret;
 }
+int		NGImageContainerInPage::GetNGImageDataCountLockless(void)
+{
+	int	Ret=NGImageData.GetNumber();
+	return Ret;
+}
 NGImage		*NGImageContainerInPage::GetNGImageDataFirst(void)	const
 {	
 	return NGImageData.GetFirst();		
@@ -6029,6 +6089,67 @@ bool	ResultInspection::Initial(LogicDLLBaseClass *LBase)
 	StartTimeForInspection=XDateTime::currentDateTime();
 	CriticalError	=_NoError;
 	return true;
+}
+
+ResultInspection	&ResultInspection::operator=(const ResultInspection &src)
+{
+	PriorityCounter			=src.PriorityCounter		;
+	StartTimeForInspection	=src.StartTimeForInspection	;
+	NGFileName				=src.NGFileName				;
+	IndexForNGFileName		=src.IndexForNGFileName		;
+	InspectionTimeMilisec	=src.InspectionTimeMilisec	;
+	InspectionID			=src.InspectionID			;
+	InspectionNumber		=src.InspectionNumber		;
+	IDStr					=src.IDStr					;
+	TimeOutBreak			=src.TimeOutBreak			;
+	MaxErrorBreak			=src.MaxErrorBreak			;
+	OutputCode				=src.OutputCode				;
+	DeliveredInfo			=src.DeliveredInfo			;
+	InspectionBarcode		=src.InspectionBarcode		;
+	RemarkData				=src.RemarkData				;
+	CalcDoneByPhase			=src.CalcDoneByPhase		;
+	CriticalError			=src.CriticalError			;
+	AliveTillPush			=src.AliveTillPush			;
+	ExecTime				=src.ExecTime				;
+	LotID					=src.LotID					;
+	LotName					=src.LotName				;
+	MachineID				=src.MachineID				;
+	MasterCode				=src.MasterCode				;
+	MasterName				=src.MasterName				;
+	Message					=src.Message				;
+
+	if(ReceivedResultCounts!=NULL){
+		delete	[]ReceivedResultCounts;
+		ReceivedResultCounts=NULL;
+	}
+	ReceivedResultCountsAllocated=0;
+	ReceivedResultCounts=NULL;
+	if(GetLayersBase()!=NULL && GetLayersBase()->GetEntryPoint()!=NULL){
+		ReceivedResultCountsAllocated=GetLayersBase()->GetPageNumb();
+		ReceivedResultCounts=new ReceivedResultCountsParam[ReceivedResultCountsAllocated];
+		for(int page=0;page<ReceivedResultCountsAllocated;page++){
+			ReceivedResultCounts[page].Result=-1;
+			ReceivedResultCounts[page].MaxErrorBreak=false;
+			ReceivedResultCounts[page].TimeOutBreak =false;
+		}
+	}
+	SpecializedGroup		=NULL;
+	AllocatedSpecializedGroup=0;
+	TmpRect					=NULL;
+	AllocatedTmpRect		=0;
+	ResultBaseDim.RemoveAll();
+
+	for(ResultBaseForAlgorithmRoot *s=src.ResultBaseDim.GetFirst();s!=NULL;s=s->GetNext()){
+		ResultBaseForAlgorithmRoot	*d=s->CreateResultBaseForAlgorithm();
+		ResultBaseDim.AppendList(d);
+	}
+	NGImageInPhase.RemoveAll();
+	for(NGImageContainerInPhase *g=src.NGImageInPhase.GetFirst();g!=NULL;g=g->GetNext()){
+		NGImageContainerInPhase *e=new NGImageContainerInPhase(this,g->GetPhaseCode(),GetLayersBase());
+		*e=*g;
+		NGImageInPhase.AppendList(e);
+	}
+	return *this;
 }
 
 bool	ResultInspection::Reallocate(int newPhaseNumb , int newPageNumb ,int newLayerNumb)
@@ -7039,10 +7160,11 @@ void	NGImageContainerInPage::CompressImages(void)
 	ParamGlobal	*PGlobal=GetParamGlobal();
 	if(PGlobal->ModeCompressNGImage==true){
 		NGImage	**NGImageDimPointer;
-		int	N=GetNGImageDataCount();
 
-		NGImageDimPointer=new NGImage*[N];
 		NGImageAccessor.lockForRead();
+		int	N=GetNGImageDataCountLockless();
+		NGImageDimPointer=new NGImage*[N];
+
 		NGImage	*c=GetNGImageDataFirst();
 		for(int i=0;i<N && c!=NULL;i++,c=c->GetNext()){
 			NGImageDimPointer[i]=c;
@@ -7079,7 +7201,7 @@ void	NGImageContainerInPage::CopyImageFromTarget(DataInPage *PData)
 		NGImage	*NGImageDim[10000];
 		NGImage	**NGImageDimPointer=NGImageDim;
 		NGImageAccessor.lockForRead();
-		int	N=GetNGImageDataCount();
+		int	N=GetNGImageDataCountLockless();
 
 		if(N>sizeof(NGImageDim)/sizeof(NGImageDim[0])){
 			NGImageDimPointer=new NGImage*[N];
@@ -8222,7 +8344,7 @@ ResultHistryContainer	&ResultHistryContainer::operator=(const ResultHistryContai
 		AppendList(d);
 	}
 
-	for(ResultCounterList *c=ResultCounter.GetFirst();c!=NULL;c=c->GetNext()){
+	for(ResultCounterList *c=src.ResultCounter.GetFirst();c!=NULL;c=c->GetNext()){
 		ResultCounterList	*d=new ResultCounterList();
 		*d=*c;
 		ResultCounter.AppendList(d);

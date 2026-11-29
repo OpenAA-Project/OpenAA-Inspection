@@ -73,6 +73,7 @@ ResultInterfaceDLL::ResultInterfaceDLL(LayersBase *Base)
 	DLL_ExecuteScanning				=NULL;
 	DLL_ExecutePostScanning			=NULL;
 	DLL_ExecuteManageResult			=NULL;
+	
 }
 ResultInterfaceDLL::ResultInterfaceDLL(const ResultInterfaceDLL &src)
 	:ServiceForLayers((LayersBase *)src.GetLayersBase())
@@ -357,14 +358,14 @@ bool	ResultInterfaceDLL::OutputResultSlave (ResultInspectionForStockPointerConta
 	return false;
 }
 
-int64	ResultInterfaceDLL::OutputResultDirectly(int mode,ResultInspection *RBase 
+bool	ResultInterfaceDLL::OutputResultDirectly(int mode,ResultInspection *RBase 
 												,GUIDirectMessage *packet
 												,EntryPointBase &entryPoint)
 {
 	if(DLL_OutputResultDirectly!=NULL){
 		return DLL_OutputResultDirectly(DLLPoint,mode ,RBase ,packet,entryPoint);
 	}
-	return -1;
+	return false;
 }
 bool	ResultInterfaceDLL::RemoveResult(int32 MachineID ,const XDateTime &ResultTime ,int64 InspectionID)
 {
@@ -700,7 +701,7 @@ bool	ResultDLL::OutputResultSlave (ResultInspectionForStockPointerContainer &Sha
 							,localPage 
 							,entryPoint);
 }
-int64		ResultDLL::OutputResultDirectly(int mode ,ResultInspection *RBase 
+bool		ResultDLL::OutputResultDirectly(int mode ,ResultInspection *RBase 
 											,GUIDirectMessage *packet
 											,EntryPointBase &entryPoint)
 {
@@ -915,7 +916,7 @@ int	ResultDLLBaseClass::SearchAddDLL(const QString &path)
 	return(N);
 }
 
-int		ResultDLLBaseClass::LoadDLL(const QString &FileNames,bool ShowInWindow)
+int		ResultDLLBaseClass::LoadDLL(bool ShowInWindow)
 {
 	QStringList	DLLFiles=GetParamGlobal()->ResultDLLFileName.split(QChar(';'));
 	int	N=0;

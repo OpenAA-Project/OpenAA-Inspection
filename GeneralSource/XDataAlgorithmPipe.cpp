@@ -80,6 +80,7 @@ PipeShadowTree::PipeShadowTree(ShadowTree *own)
 }
 PipeShadowTree::PipeShadowTree(const PipeShadowTree &src)
 {
+	Own=src.Own;
 	TransformData=new TransformAffin;
 	*TransformData=*src.TransformData;
 }

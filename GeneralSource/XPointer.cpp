@@ -103,6 +103,9 @@ void	DeleteMatrixBuff(BYTE **p,BYTE Buff[],int y)
 
 void      MatrixBuffClear(BYTE **p ,BYTE d ,int x ,int y ,bool EnableThread)
 {
+	unsigned short	dd;
+	DWORD	dddd;
+	QWORD	dddddddd;
     if(p!=NULL){
 		if((y<8) || (x<64) || EnableThread==false){
 			switch(x){
@@ -110,130 +113,155 @@ void      MatrixBuffClear(BYTE **p ,BYTE d ,int x ,int y ,bool EnableThread)
 			case 1:
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*p[i]=0;
+						*p[i]=d;
 					}
 				}
 				return;
 			case 2:
+				dd=(((unsigned short)d)<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((unsigned short *)p[i])=0;
+						*((unsigned short *)p[i])=dd;
 					}
 				}
 				return;
 			case 3:
+				dd=(((unsigned short)d)<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((unsigned short *)p[i])=0;
-						*(p[i]+2)=0;
+						*((unsigned short *)p[i])=dd;
+						*(p[i]+2)=d;
 					}
 				}
 				return;
 			case 4:
+				dddd=(d<<24)+(d<<16)+(d<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((DWORD *)p[i])=0;
+						*((DWORD *)p[i])=dddd;
 					}
 				}
 				return;
 			case 5:
+				dddd=(d<<24)+(d<<16)+(d<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((DWORD *)p[i])=0;
-						*(p[i]+4)=0;
+						*((DWORD *)p[i])=dddd;
+						*(p[i]+4)=d;
 					}
 				}
 				return;
 			case 6:
+				dddd=(d<<24)+(d<<16)+(d<<8)+d;
+				dd=(((unsigned short)d)<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((DWORD *)p[i])=0;
-						*((unsigned short *)(p[i]+4))=0;
+						*((DWORD *)p[i])=dddd;
+						*((unsigned short *)(p[i]+4))=dd;
 					}
 				}
 				return;
 			case 7:
+				dddd=(d<<24)+(d<<16)+(d<<8)+d;
+				dd=(((unsigned short)d)<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((DWORD *)p[i])=0;
-						*((unsigned short *)(p[i]+4))=0;
-						*(p[i]+6)=0;
+						*((DWORD *)p[i])=dddd;
+						*((unsigned short *)(p[i]+4))=dd;
+						*(p[i]+6)=d;
 					}
 				}
 				return;
 			case 8:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
+						*((QWORD *)p[i])=dddddddd;
 					}
 				}
 				return;
 			case 9:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
-						*(p[i]+8)=0;
+						*((QWORD *)p[i])=dddddddd;
+						*(p[i]+8)=d;
 					}
 				}
 				return;
 			case 10:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
+				dd=(((unsigned short)d)<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
-						*((unsigned short *)(p[i]+8))=0;
+						*((QWORD *)p[i])=dddddddd;
+						*((unsigned short *)(p[i]+8))=dd;
 					}
 				}
 				return;
 			case 11:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
+				dd=(((unsigned short)d)<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
-						*((unsigned short *)(p[i]+8))=0;
-						*(p[i]+10)=0;
+						*((QWORD *)p[i])=dddddddd;
+						*((unsigned short *)(p[i]+8))=dd;
+						*(p[i]+10)=d;
 					}
 				}
 				return;
 			case 12:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
+				dddd=(d<<24)+(d<<16)+(d<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
-						*((DWORD *)(p[i]+8))=0;
+						*((QWORD *)p[i])=dddddddd;
+						*((DWORD *)(p[i]+8))=dddd;
 					}
 				}
 				return;
 			case 13:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
+				dddd=(d<<24)+(d<<16)+(d<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
-						*((DWORD *)(p[i]+8))=0;
-						*(p[i]+12)=0;
+						*((QWORD *)p[i])=dddddddd;
+						*((DWORD *)(p[i]+8))=dddd;
+						*(p[i]+12)=d;
 					}
 				}
 				return;
 			case 14:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
+				dddd=(d<<24)+(d<<16)+(d<<8)+d;
+				dd=(((unsigned short)d)<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
-						*((DWORD *)(p[i]+8))=0;
-						*((unsigned short *)(p[i]+12))=0;
+						*((QWORD *)p[i])=dddddddd;
+						*((DWORD *)(p[i]+8))=dddd;
+						*((unsigned short *)(p[i]+12))=dd;
 					}
 				}
 				return;
 			case 15:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
+				dddd=(d<<24)+(d<<16)+(d<<8)+d;
+				dd=(((unsigned short)d)<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
-						*((DWORD *)(p[i]+8))=0;
-						*((unsigned short *)(p[i]+12))=0;
-						*(p[i]+14)=0;
+						*((QWORD *)p[i])=dddddddd;
+						*((DWORD *)(p[i]+8))=dddd;
+						*((unsigned short *)(p[i]+12))=dd;
+						*(p[i]+14)=d;
 					}
 				}
 				return;
 			case 16:
+				dddddddd=(((QWORD)d)<<56)+(((QWORD)d)<<48)+(((QWORD)d)<<40)+(((QWORD)d)<<32)+(d<<24)+(d<<16)+(d<<8)+d;
 				for(int i=0;i<y;i++){
 					if(p[i]!=NULL){
-						*((QWORD *)p[i])=0;
-						*((QWORD *)(p[i]+8))=0;
+						*((QWORD *)p[i])=dddddddd;
+						*((QWORD *)(p[i]+8))=dddddddd;
 					}
 				}
 				return;
@@ -1384,17 +1412,17 @@ void	memBitcpy(QImage &DstImage ,BYTE **src , int XByte ,int YLen ,const QColor 
 				BYTE	*d=DstImage.scanLine(y);
 				for(int x=0;x<MXLen;x++){
 					if(GetBmpBitOnY(s,x)!=0){
-						d[x  ]=R;
-						d[x+1]=G;
-						d[x+2]=B;
+						d[0]=R;
+						d[1]=G;
+						d[2]=B;
 					}
 					else{
-						d[x  ]=0;
-						d[x+1]=0;
-						d[x+2]=0;
+						d[0]=0;
+						d[1]=0;
+						d[2]=0;
 					}
+					d+=3;
 				}
-				d+=3;
 			}
 		}
 	}

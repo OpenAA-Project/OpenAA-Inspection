@@ -284,6 +284,7 @@ class   NGImage final: public NPList<NGImage> , public ServiceForLayers
 public:
 
     NGImage(LayersBase *base);
+	NGImage(const NGImage &src);
     virtual	~NGImage(void);
 
 	bool    Save(QIODevice  *file ,int offsetX=0, int offsetY=0);
@@ -1099,6 +1100,7 @@ public:
 
 	NGImageContainerInPage	&operator=(const NGImageContainerInPage &src);
 	int		GetNGImageCount(void);
+
 	int		GetGlobalPage(void)		const	{	return GlobalPage;	}
 	void	SetGlobalPage(int page)			{	GlobalPage=page;	}
 
@@ -1109,6 +1111,7 @@ public:
 	void			AddNGImageData(NGImage *b);
 	void			SetErrorGroupID(void);
 	int				GetNGImageDataCount(void);
+	int				GetNGImageDataCountLockless(void);
 	NGImage			*GetNGImageDataFirst(void)	const;
 	void			ClearNGImageData(void);
 	void			CopyImageFromTarget(DataInPage *PData);
@@ -1275,6 +1278,8 @@ public:
 	bool	RemovePhase(int RemovedPhaseCode);
 	bool	InsertPage(int IndexPage);	//Create page before Indexed page
 	bool	RemovePage(int IndexPage);
+
+	ResultInspection	&operator=(const ResultInspection &src);
 
 	void	Release(void);
 	void	MoveResult(ResultInspection &CurrentRes);
