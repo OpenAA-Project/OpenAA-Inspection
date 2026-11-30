@@ -93,13 +93,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <QtRcc Include="TutrialExecuter.qrc" />
-    <QtUic Include="TutrialExecuter.ui" />
-    <QtMoc Include="TutrialExecuter.h" />
-    <ClCompile Include="TutrialExecuter.cpp" />
+    <QtRcc Include="TutorialExecuter.qrc" />
+    <QtUic Include="TutorialExecuter.ui" />
+    <QtMoc Include="TutorialExecuter.h" />
+    <ClCompile Include="TutorialExecuter.cpp" />
     <ClCompile Include="main.cpp" />
-    <None Include="TutrialExecuter.ico" />
-    <ResourceCompile Include="TutrialExecuter.rc" />
+    <None Include="TutorialExecuter.ico" />
+    <ResourceCompile Include="TutorialExecuter.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

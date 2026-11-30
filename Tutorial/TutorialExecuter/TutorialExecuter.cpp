@@ -1,4 +1,4 @@
-#include "TutrialExecuter.h"
+#include "TutorialExecuter.h"
 #include <QDir>
 #include <QFileInfo>
 #include <QCoreApplication>
@@ -6,7 +6,7 @@
 #include <QMessageBox>
 #include <QProcess>
 
-TutrialExecuter::TutrialExecuter(QWidget *parent)
+TutorialExecuter::TutorialExecuter(QWidget *parent)
     : QMainWindow(parent)
 {
     ui.setupUi(this);
@@ -23,14 +23,14 @@ TutrialExecuter::TutrialExecuter(QWidget *parent)
     populateGuiFiles();
     initDefaultConfigDir();
 
-    connect(ui.btnBrowseConfigDir, &QPushButton::clicked, this, &TutrialExecuter::onBrowseConfigDir);
-    connect(ui.btnStart, &QPushButton::clicked, this, &TutrialExecuter::onStart);
+    connect(ui.btnBrowseConfigDir, &QPushButton::clicked, this, &TutorialExecuter::onBrowseConfigDir);
+    connect(ui.btnStart, &QPushButton::clicked, this, &TutorialExecuter::onStart);
 }
 
-TutrialExecuter::~TutrialExecuter()
+TutorialExecuter::~TutorialExecuter()
 {}
 
-void TutrialExecuter::populateGuiFiles()
+void TutorialExecuter::populateGuiFiles()
 {
     ui.comboBoxGuiFile->clear();
 
@@ -43,7 +43,7 @@ void TutrialExecuter::populateGuiFiles()
     ui.comboBoxGuiFile->addItems(guiFiles);
 }
 
-void TutrialExecuter::initDefaultConfigDir()
+void TutorialExecuter::initDefaultConfigDir()
 {
 #ifdef Q_OS_WIN
     // Retrieve current username (fallback to home dir name if USERNAME env is empty)
@@ -61,7 +61,7 @@ void TutrialExecuter::initDefaultConfigDir()
     ui.lineEditConfigDir->setText(defaultPath);
 }
 
-void TutrialExecuter::onBrowseConfigDir()
+void TutorialExecuter::onBrowseConfigDir()
 {
 #ifdef Q_OS_WIN
     QString userName = qEnvironmentVariable("USERNAME");
@@ -95,7 +95,7 @@ void TutrialExecuter::onBrowseConfigDir()
     }
 }
 
-void TutrialExecuter::onStart()
+void TutorialExecuter::onStart()
 {
     QString program = ui.lineEditProgram->text().trimmed();
     if (program.isEmpty()) {

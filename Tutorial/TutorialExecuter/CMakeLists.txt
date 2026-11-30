@@ -1,4 +1,4 @@
-# CMakeLists.txt generated from TutrialExecuter.vcxproj
+# CMakeLists.txt generated from TutorialExecuter.vcxproj
 # WARNING: This is an automatically generated file. Manual edits may be overwritten.
 # VCXPROJ-to-CMAKE limitations:
 # - MSBuild macros (e.g., $(SolutionDir)) may not be translated correctly.
@@ -7,7 +7,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(TutrialExecuter LANGUAGES CXX)
+project(TutorialExecuter LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -33,31 +33,31 @@ if(UNIX)
 endif()
 
 # Find Qt6
-find_package(Qt6 REQUIRED COMPONENTS Widgets Network Gui Core)
+find_package(Qt6 REQUIRED COMPONENTS Network Core Gui Widgets)
 
 # Find OpenMP
 find_package(OpenMP REQUIRED)
 
 set(PROJECT_SOURCES
-    "TutrialExecuter.cpp"
+    "TutorialExecuter.cpp"
     "main.cpp"
 )
 
 set(PROJECT_HEADERS
-    "TutrialExecuter.h"
+    "TutorialExecuter.h"
 )
 
 set(PROJECT_FORMS
-    "TutrialExecuter.ui"
+    "TutorialExecuter.ui"
 )
 
 set(PROJECT_RESOURCES
-    "TutrialExecuter.qrc"
+    "TutorialExecuter.qrc"
 )
 
 # Other resource files (icons, images)
 set(PROJECT_OTHER_RESOURCES
-    "TutrialExecuter.rc"
+    "TutorialExecuter.rc"
 )
 
 # Define the target
@@ -110,10 +110,10 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../${PROJECT_NAME}" AND IS_DIRECTORY "
 endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    Qt6::Widgets
     Qt6::Network
-    Qt6::Gui
     Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
 )
 
 # === Additional Custom Settings ===
@@ -134,7 +134,6 @@ target_link_directories(${PROJECT_NAME} PRIVATE
 target_compile_options(${PROJECT_NAME} PRIVATE
     -ffunction-sections -fdata-sections
     -fsigned-char
-    -O3
 )
 
 target_link_options(${PROJECT_NAME} PRIVATE
