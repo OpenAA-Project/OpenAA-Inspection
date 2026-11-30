@@ -48,6 +48,8 @@ class  ResultInItemPLI : public ResultInItemRoot
 public:
 
 	ResultInItemPLI(void){	Parent=NULL;	}
+	virtual	~ResultInItemPLI(void);
+
 	void	SetParent(ResultInLayerPLI *parent){	Parent=parent;	}
 
 	virtual	ResultInItemRoot	*Clone(void)	override;

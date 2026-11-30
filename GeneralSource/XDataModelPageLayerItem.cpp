@@ -327,6 +327,12 @@ AlgorithmItemRoot	*ResultInItemPLI::GetAlgorithmItemRoot(void)	const
 }
 
 //===========================================================================================================
+
+ResultInItemPLI::~ResultInItemPLI(void)
+{
+	ReleaseBuffer();
+}
+
 ResultInItemRoot	*ResultInItemPLI::Clone(void)
 {
 	ResultInItemPLI	*r=new ResultInItemPLI();

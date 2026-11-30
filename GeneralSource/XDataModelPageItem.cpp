@@ -136,6 +136,12 @@ AlgorithmItemRoot	*ResultInItemPI::GetAlgorithmItemRoot(void)	const
 
 //===========================================================================================================
 
+ResultInItemPI::~ResultInItemPI(void)
+{
+	ReleaseBuffer();
+}
+
+
 ResultInItemRoot	*ResultInItemPI::Clone(void)
 {
 	ResultInItemPI	*r=new ResultInItemPI();

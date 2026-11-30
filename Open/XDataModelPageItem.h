@@ -46,6 +46,7 @@ class  ResultInItemPI : public NPList<ResultInItemPI> ,public ResultInItemRoot
   public:
 
 	ResultInItemPI(void){	Parent=NULL;	}
+	virtual	~ResultInItemPI(void);
 	
 	void	SetParent(ResultInPagePI *parent){	Parent=parent;	}
 

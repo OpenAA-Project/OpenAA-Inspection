@@ -374,6 +374,7 @@ public:
     virtual	~ResultInItemRoot(void);
 
 	virtual	ResultInItemRoot	*Clone(void)	=0;
+	void	ReleaseBuffer(void);
 
 	virtual	void	BuildNGImages(int ImageW ,int ImageH ,int Bevel ,NPListPack<TmpNGRectClass> &TmpRect,ErrorGroupPack &SpecializedGroup);
 	virtual	void	BuildNGImages(int ImageW ,int ImageH ,int Bevel ,TmpNGDim &TmpRectDim,ErrorGroupPack &SpecializedGroup);

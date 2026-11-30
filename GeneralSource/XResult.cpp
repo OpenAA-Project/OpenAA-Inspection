@@ -706,10 +706,8 @@ ResultInItemRoot::ResultInItemRoot(void)
 	ErrorGroupID			=-1;
 }
 
-ResultInItemRoot::~ResultInItemRoot(void)
+void	ResultInItemRoot::ReleaseBuffer(void)
 {
-	PosList.RemoveAll();
-
 	LogicDLL	*Logic=GetLogicDLL();
 	if(Logic!=NULL){
 		if(AddedDataForRepair!=NULL){
@@ -721,16 +719,21 @@ ResultInItemRoot::~ResultInItemRoot(void)
 			AddedData=NULL;
 		}
 	}
-	else{
-		if(AddedDataForRepair!=NULL){
-			delete	AddedDataForRepair;
-		}
-		AddedDataForRepair=NULL;
-		
-		if(AddedData!=NULL){
-			delete	AddedData;
-		}
+}
+
+ResultInItemRoot::~ResultInItemRoot(void)
+{
+	PosList.RemoveAll();
+
+	if(AddedDataForRepair!=NULL){
+		delete	AddedDataForRepair;
 	}
+	AddedDataForRepair=NULL;
+	
+	if(AddedData!=NULL){
+		delete	AddedData;
+	}
+
 	if(AlgorithmItemPointer!=NULL){
 		if(AlgorithmItemPointer->GetCurrentResult()==this){
 			AlgorithmItemPointer->SetCurrentResult(NULL);
