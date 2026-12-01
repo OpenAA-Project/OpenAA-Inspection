@@ -6,7 +6,7 @@ STAGE_DIR="$BASE_DIR/OpenAA-Installer"
 INSPECTION_DIR="$BASE_DIR/OpenAA-Inspection"
 INSTALLER_DIR="$INSPECTION_DIR/Installer"
 PKG_DATA_DIR="$INSTALLER_DIR/packages/com.opensource.openaa/data"
-QTIFW_DIR="$HOME/Tools/QtInstallerFramework/4.7"
+QTIFW_DIR="$HOME/Qt/Tools/QtInstallerFramework/4.11"
 COMPAT_LIB_DIR="$QTIFW_DIR/compat_lib"
 OUTPUT_INSTALLER="OpenAA_InstallerLinux64.run"
 
@@ -100,8 +100,7 @@ cd "$INSTALLER_DIR"
 
 # 16
 step 16 "Building offline installer $OUTPUT_INSTALLER"
-LD_LIBRARY_PATH="$COMPAT_LIB_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
-    "$QTIFW_DIR/bin/binarycreator" \
+"$QTIFW_DIR/bin/binarycreator" \
     --offline-only -c config/config.xml -p packages "$OUTPUT_INSTALLER"
 
 echo ""
