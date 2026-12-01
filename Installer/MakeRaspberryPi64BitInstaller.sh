@@ -96,9 +96,17 @@ cd "$INSTALLER_DIR"
 
 # 16
 step 16 "Building offline installer OpenAA_InstallerRaspberryPi64.run"
+IFW_TMP_DIR="$BASE_DIR/tmp_ifw"
+rm -rf "$IFW_TMP_DIR"
+mkdir -p "$IFW_TMP_DIR"
+trap 'rm -rf "$IFW_TMP_DIR"' EXIT
+
+TMPDIR="$IFW_TMP_DIR" \
 LD_LIBRARY_PATH="$COMPAT_LIB_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
     "$QTIFW_DIR/bin/binarycreator" \
-    --offline-only -c config/config.xml -p packages OpenAA_InstallerRaspberryPi64.run
+    --offline-only \
+    --af tar.gz --ac 3 \
+    -c config/config.xml -p packages OpenAA_InstallerRaspberryPi64.run
 
 echo ""
 echo "============================================================"
