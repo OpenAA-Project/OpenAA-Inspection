@@ -14478,23 +14478,6 @@ add_custom_target(MachineController_RobotInspection_GeneralStockerRobot_build
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
     VERBATIM
 )
-add_custom_target(Tutorial_TutrialExecuter_build
-    COMMAND ${CMAKE_COMMAND}
-        -DMODE=STEP
-        "-DMETA_SRC_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
-        "-DMETA_BIN_DIR=${CMAKE_BINARY_DIR}"
-        "-DPROJ_REL_DIR=Tutorial/TutrialExecuter"
-        "-DTOTAL_PROJECTS=${TOTAL_PROJECTS}"
-        "-DBUILD_TYPE=${CMAKE_BUILD_TYPE}"
-        "-DINNER_JOBS=${SLN_INNER_JOBS}"
-        "-DMETA_GENERATOR=${CMAKE_GENERATOR}"
-        "-DMETA_GEN_PLATFORM=${CMAKE_GENERATOR_PLATFORM}"
-        "-DMETA_GEN_TOOLSET=${CMAKE_GENERATOR_TOOLSET}"
-        "-DFORCE_RECONFIGURE=${FORCE_RECONFIGURE}"
-        -P "${META_HELPER_SCRIPT}"
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-    VERBATIM
-)
 add_custom_target(PluginDLL_PIO_Contec64DLL2_Contec64DLL_build
     COMMAND ${CMAKE_COMMAND}
         -DMODE=STEP
@@ -14603,6 +14586,23 @@ add_custom_target(EditParameter_EditWizardParameter_build
         "-DMETA_SRC_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
         "-DMETA_BIN_DIR=${CMAKE_BINARY_DIR}"
         "-DPROJ_REL_DIR=EditParameter/EditWizardParameter"
+        "-DTOTAL_PROJECTS=${TOTAL_PROJECTS}"
+        "-DBUILD_TYPE=${CMAKE_BUILD_TYPE}"
+        "-DINNER_JOBS=${SLN_INNER_JOBS}"
+        "-DMETA_GENERATOR=${CMAKE_GENERATOR}"
+        "-DMETA_GEN_PLATFORM=${CMAKE_GENERATOR_PLATFORM}"
+        "-DMETA_GEN_TOOLSET=${CMAKE_GENERATOR_TOOLSET}"
+        "-DFORCE_RECONFIGURE=${FORCE_RECONFIGURE}"
+        -P "${META_HELPER_SCRIPT}"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    VERBATIM
+)
+add_custom_target(Tutorial_TutorialExecuter_build
+    COMMAND ${CMAKE_COMMAND}
+        -DMODE=STEP
+        "-DMETA_SRC_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+        "-DMETA_BIN_DIR=${CMAKE_BINARY_DIR}"
+        "-DPROJ_REL_DIR=Tutorial/TutorialExecuter"
         "-DTOTAL_PROJECTS=${TOTAL_PROJECTS}"
         "-DBUILD_TYPE=${CMAKE_BUILD_TYPE}"
         "-DINNER_JOBS=${SLN_INNER_JOBS}"
@@ -15449,7 +15449,6 @@ add_dependencies(OtherProjects_all
     PluginDLL_Camera_CameraHIKRobotGigE_build
     MachineController_RobotInspection_GUIShowPoints_build
     MachineController_RobotInspection_GeneralStockerRobot_build
-    Tutorial_TutrialExecuter_build
     PluginDLL_PIO_Contec64DLL2_Contec64DLL_build
     DataManagement_DataManagement_build
     DataManagement_Maintainer_build
@@ -15457,6 +15456,7 @@ add_dependencies(OtherProjects_all
     GUI_EdgeMatchingImagePanel_build
     GUI_EdgeMatchingProperty_build
     EditParameter_EditWizardParameter_build
+    Tutorial_TutorialExecuter_build
 )
 
 # === Master Parallel Build Entrypoint ===
