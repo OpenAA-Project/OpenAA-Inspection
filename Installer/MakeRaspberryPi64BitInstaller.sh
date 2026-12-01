@@ -77,9 +77,14 @@ step 12 "Creating compatibility symlink for libwebp.so.6"
 ln -sf /usr/lib/aarch64-linux-gnu/libwebp.so.7 "$COMPAT_LIB_DIR/libwebp.so.6"
 
 # 13
-step 13 "Copying all collected files and subdirectories into data directory (overwrite)"
+step 13 "Moving all collected files and subdirectories into data directory (overwrite)"
 mkdir -p "$PKG_DATA_DIR"
-cp -af "$STAGE_DIR/." "$PKG_DATA_DIR/"
+(
+    cd "$STAGE_DIR"
+    find . -mindepth 1 -type d -exec sh -c 'dst="$1"; shift; for d in "$@"; do mkdir -p "$dst/$d"; done' _ "$PKG_DATA_DIR" {} +
+    find . -mindepth 1 ! -type d -exec sh -c 'dst="$1"; shift; for f in "$@"; do mv -f "$f" "$dst/$f"; done' _ "$PKG_DATA_DIR" {} +
+)
+find "$STAGE_DIR" -mindepth 1 -delete
 
 # 14
 step 14 "Removing data/Installer directory"
