@@ -105,7 +105,7 @@ TMPDIR="$IFW_TMP_DIR" \
 LD_LIBRARY_PATH="$COMPAT_LIB_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
     "$QTIFW_DIR/bin/binarycreator" \
     --offline-only \
-    --af tar.gz --ac 3 \
+    --af 7z --ac 5 \
     -c config/config.xml -p packages OpenAA_InstallerRaspberryPi64.run
 
 echo ""
