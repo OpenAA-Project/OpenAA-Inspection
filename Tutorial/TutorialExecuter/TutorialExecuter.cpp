@@ -1,13 +1,19 @@
-#include "TutorialExecuter.h"
+﻿#include "TutorialExecuter.h"
+#include "XFileRegistry.h"
+
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QCoreApplication>
 #include <QFileDialog>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QMessageBox>
 #include <QProcess>
 
-TutorialExecuter::TutorialExecuter(QWidget *parent)
+TutorialExecuter::TutorialExecuter(const QString &configDir, QWidget *parent)
     : QMainWindow(parent)
+    , CurrentLanguageIndex(0)
 {
     ui.setupUi(this);
 
@@ -21,7 +27,12 @@ TutorialExecuter::TutorialExecuter(QWidget *parent)
 #endif
 
     populateGuiFiles();
-    initDefaultConfigDir();
+
+    ConfigDir = configDir.trimmed().isEmpty() ? getDefaultConfigDir() : configDir.trimmed();
+    ui.lineEditConfigDir->setText(QDir::toNativeSeparators(ConfigDir));
+
+    loadLanguageFile();
+    applyLanguage(loadLanguageIndexFromMachineInfo());
 
     connect(ui.btnBrowseConfigDir, &QPushButton::clicked, this, &TutorialExecuter::onBrowseConfigDir);
     connect(ui.btnStart, &QPushButton::clicked, this, &TutorialExecuter::onStart);
@@ -29,6 +40,106 @@ TutorialExecuter::TutorialExecuter(QWidget *parent)
 
 TutorialExecuter::~TutorialExecuter()
 {}
+
+void TutorialExecuter::loadLanguageFile()
+{
+    LanguageTable.clear();
+
+    const QString fileName = QStringLiteral("TutorialExecuterLanguage.json");
+    const QStringList candidates = {
+        QDir(QCoreApplication::applicationDirPath()).filePath(fileName),
+        QDir(QDir::currentPath()).filePath(fileName),
+        QDir(ConfigDir).filePath(fileName)
+    };
+
+    QString foundPath;
+    for (const QString &path : candidates) {
+        if (QFile::exists(path)) {
+            foundPath = path;
+            break;
+        }
+    }
+    if (foundPath.isEmpty()) {
+        return;
+    }
+
+    QFile file(foundPath);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return;
+    }
+    const QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+    file.close();
+    if (!doc.isObject()) {
+        return;
+    }
+
+    const QJsonObject rootObj = doc.object();
+    const QJsonObject stringsObj = rootObj.value(QStringLiteral("strings")).toObject();
+    for (auto it = stringsObj.constBegin(); it != stringsObj.constEnd(); ++it) {
+        if (!it.value().isObject()) {
+            continue;
+        }
+        QHash<QString, QString> langMap;
+        const QJsonObject entryObj = it.value().toObject();
+        for (auto langIt = entryObj.constBegin(); langIt != entryObj.constEnd(); ++langIt) {
+            langMap.insert(langIt.key(), langIt.value().toString());
+        }
+        LanguageTable.insert(it.key(), langMap);
+    }
+}
+
+int TutorialExecuter::loadLanguageIndexFromMachineInfo() const
+{
+    const QString machineInfoPath = QDir(ConfigDir).filePath(QStringLiteral("MachineInfo.dat"));
+    if (!QFile::exists(machineInfoPath)) {
+        return 0;
+    }
+
+    FileRegistry registry(machineInfoPath);
+    const int lang = registry.LoadRegInt(QStringLiteral("Language"), 0);
+    return qBound(0, lang, 4);
+}
+
+QString TutorialExecuter::getCurrentLangCode() const
+{
+    switch (CurrentLanguageIndex) {
+    case 1:  return QStringLiteral("en");
+    case 2:  return QStringLiteral("zh_TW");
+    case 3:  return QStringLiteral("zh_CN");
+    case 4:  return QStringLiteral("ko");
+    default: return QStringLiteral("ja");
+    }
+}
+
+QString TutorialExecuter::trText(const QString &key, const QString &fallbackJa) const
+{
+    const auto it = LanguageTable.constFind(key);
+    if (it != LanguageTable.constEnd()) {
+        const QString langCode = getCurrentLangCode();
+        const auto langIt = it.value().constFind(langCode);
+        if (langIt != it.value().constEnd() && !langIt.value().isEmpty()) {
+            return langIt.value();
+        }
+        const auto jaIt = it.value().constFind(QStringLiteral("ja"));
+        if (jaIt != it.value().constEnd() && !jaIt.value().isEmpty()) {
+            return jaIt.value();
+        }
+    }
+    return fallbackJa;
+}
+
+void TutorialExecuter::applyLanguage(int langIndex)
+{
+    CurrentLanguageIndex = qBound(0, langIndex, 4);
+
+    setWindowTitle(trText(QStringLiteral("windowTitle"), QStringLiteral("TutorialExecuter")));
+    ui.labelProgram->setText(trText(QStringLiteral("labelProgram"), QStringLiteral("プログラム:")));
+    ui.labelGuiFile->setText(trText(QStringLiteral("labelGuiFile"), QStringLiteral("GUIファイル (.gui):")));
+    ui.labelConfigDir->setText(trText(QStringLiteral("labelConfigDir"), QStringLiteral("設定フォルダー:")));
+    ui.btnBrowseConfigDir->setText(trText(QStringLiteral("btnBrowseConfigDir"), QStringLiteral("参照...")));
+    ui.checkBoxUseCamera->setText(trText(QStringLiteral("checkBoxUseCamera"), QStringLiteral("カメラを使用する")));
+    ui.btnStart->setText(trText(QStringLiteral("btnStart"), QStringLiteral("開始")));
+}
 
 void TutorialExecuter::populateGuiFiles()
 {
@@ -43,7 +154,7 @@ void TutorialExecuter::populateGuiFiles()
     ui.comboBoxGuiFile->addItems(guiFiles);
 }
 
-void TutorialExecuter::initDefaultConfigDir()
+QString TutorialExecuter::getDefaultConfigDir() const
 {
 #ifdef Q_OS_WIN
     // Retrieve current username (fallback to home dir name if USERNAME env is empty)
@@ -53,12 +164,11 @@ void TutorialExecuter::initDefaultConfigDir()
     }
 
     // Default path: \Users\<CurrentUserName>\OpenAA
-    QString defaultPath = QString("\\Users\\%1\\OpenAA").arg(userName);
+    return QString("\\Users\\%1\\OpenAA").arg(userName);
 #else
     // Linux default path: $HOME/OpenAA
-    QString defaultPath = QDir::cleanPath(QDir::homePath() + "/OpenAA");
+    return QDir::cleanPath(QDir::homePath() + "/OpenAA");
 #endif
-    ui.lineEditConfigDir->setText(defaultPath);
 }
 
 void TutorialExecuter::onBrowseConfigDir()
@@ -85,7 +195,7 @@ void TutorialExecuter::onBrowseConfigDir()
 
     QString dir = QFileDialog::getExistingDirectory(
         this,
-        tr("Select Config Directory"),
+        trText(QStringLiteral("dlg_select_config_dir"), QStringLiteral("設定フォルダーの選択")),
         initialDir,
         QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks
     );
@@ -97,21 +207,26 @@ void TutorialExecuter::onBrowseConfigDir()
 
 void TutorialExecuter::onStart()
 {
+    const QString warnTitle = trText(QStringLiteral("dlg_warning"), QStringLiteral("警告"));
+
     QString program = ui.lineEditProgram->text().trimmed();
     if (program.isEmpty()) {
-        QMessageBox::warning(this, tr("Warning"), tr("Please specify an executable program."));
+        QMessageBox::warning(this, warnTitle,
+            trText(QStringLiteral("msg_no_program"), QStringLiteral("実行プログラムを指定してください。")));
         return;
     }
 
     QString guiFile = ui.comboBoxGuiFile->currentText().trimmed();
     if (guiFile.isEmpty()) {
-        QMessageBox::warning(this, tr("Warning"), tr("Please select a .gui file."));
+        QMessageBox::warning(this, warnTitle,
+            trText(QStringLiteral("msg_no_gui_file"), QStringLiteral(".gui ファイルを選択してください。")));
         return;
     }
 
     QString configDir = ui.lineEditConfigDir->text().trimmed();
     if (configDir.isEmpty()) {
-        QMessageBox::warning(this, tr("Warning"), tr("Please specify a config folder."));
+        QMessageBox::warning(this, warnTitle,
+            trText(QStringLiteral("msg_no_config_dir"), QStringLiteral("設定フォルダーを指定してください。")));
         return;
     }
 
@@ -154,6 +269,8 @@ void TutorialExecuter::onStart()
     // Launch the external process detached
     bool started = QProcess::startDetached(execPath, arguments, appDirPath);
     if (!started) {
-        QMessageBox::critical(this, tr("Error"), tr("Failed to start process:\n%1").arg(execPath));
+        QMessageBox::critical(this,
+            trText(QStringLiteral("dlg_error"), QStringLiteral("エラー")),
+            trText(QStringLiteral("msg_start_failed"), QStringLiteral("プロセスの起動に失敗しました:\n%1")).arg(execPath));
     }
 }

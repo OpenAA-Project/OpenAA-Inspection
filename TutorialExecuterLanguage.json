@@ -1,0 +1,102 @@
+{
+  "strings": {
+    "windowTitle": {
+      "ja": "TutorialExecuter",
+      "en": "TutorialExecuter",
+      "zh_TW": "TutorialExecuter",
+      "zh_CN": "TutorialExecuter",
+      "ko": "TutorialExecuter"
+    },
+    "labelProgram": {
+      "ja": "プログラム:",
+      "en": "Program:",
+      "zh_TW": "程式:",
+      "zh_CN": "程序:",
+      "ko": "프로그램:"
+    },
+    "labelGuiFile": {
+      "ja": "GUIファイル (.gui):",
+      "en": "GUI File (.gui):",
+      "zh_TW": "GUI 檔案 (.gui):",
+      "zh_CN": "GUI 文件 (.gui):",
+      "ko": "GUI 파일 (.gui):"
+    },
+    "labelConfigDir": {
+      "ja": "設定フォルダー:",
+      "en": "Config Folder:",
+      "zh_TW": "設定資料夾:",
+      "zh_CN": "配置文件夹:",
+      "ko": "설정 폴더:"
+    },
+    "btnBrowseConfigDir": {
+      "ja": "参照...",
+      "en": "Browse...",
+      "zh_TW": "瀏覽...",
+      "zh_CN": "浏览...",
+      "ko": "찾아보기..."
+    },
+    "checkBoxUseCamera": {
+      "ja": "カメラを使用する",
+      "en": "Use Camera",
+      "zh_TW": "使用相機",
+      "zh_CN": "使用相机",
+      "ko": "카메라 사용"
+    },
+    "btnStart": {
+      "ja": "開始",
+      "en": "Start",
+      "zh_TW": "開始",
+      "zh_CN": "开始",
+      "ko": "시작"
+    },
+    "dlg_select_config_dir": {
+      "ja": "設定フォルダーの選択",
+      "en": "Select Config Directory",
+      "zh_TW": "選擇設定資料夾",
+      "zh_CN": "选择配置文件夹",
+      "ko": "설정 폴더 선택"
+    },
+    "dlg_warning": {
+      "ja": "警告",
+      "en": "Warning",
+      "zh_TW": "警告",
+      "zh_CN": "警告",
+      "ko": "경고"
+    },
+    "msg_no_program": {
+      "ja": "実行プログラムを指定してください。",
+      "en": "Please specify an executable program.",
+      "zh_TW": "請指定執行程式。",
+      "zh_CN": "请指定可执行程序。",
+      "ko": "실행 프로그램을 지정해 주세요."
+    },
+    "msg_no_gui_file": {
+      "ja": ".gui ファイルを選択してください。",
+      "en": "Please select a .gui file.",
+      "zh_TW": "請選擇 .gui 檔案。",
+      "zh_CN": "请选择 .gui 文件。",
+      "ko": ".gui 파일을 선택해 주세요."
+    },
+    "msg_no_config_dir": {
+      "ja": "設定フォルダーを指定してください。",
+      "en": "Please specify a config folder.",
+      "zh_TW": "請指定設定資料夾。",
+      "zh_CN": "请指定配置文件夹。",
+      "ko": "설정 폴더를 지정해 주세요."
+    },
+    "dlg_error": {
+      "ja": "エラー",
+      "en": "Error",
+      "zh_TW": "錯誤",
+      "zh_CN": "错误",
+      "ko": "오류"
+    },
+    "msg_start_failed": {
+      "ja": "プロセスの起動に失敗しました:\n%1",
+      "en": "Failed to start process:\n%1",
+      "zh_TW": "無法啟動處理程序:\n%1",
+      "zh_CN": "启动进程失败:\n%1",
+      "ko": "프로세스를 시작하지 못했습니다:\n%1"
+    }
+  }
+}
