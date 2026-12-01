@@ -42,7 +42,8 @@ step 6 "Collecting built binaries and JSON files from OpenAA-Inspection"
 DEST="$PWD"
 (
     cd "$INSPECTION_DIR"
-    find . -type d -name "build" -prune \
+    find . -path "./Installer" -prune \
+        -o -type d -name "build" -prune \
         -o -xtype f -name "*.json" -exec cp -f -d --parents -t "$DEST" {} + \
         -o -xtype f ! -name "*.o" ! -name "*.a" -exec file -L {} + | \
         sed -n 's/:[[:space:]]*ELF .*\(executable\|shared object\).*//p' | \
