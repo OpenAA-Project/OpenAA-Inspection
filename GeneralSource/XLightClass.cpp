@@ -329,7 +329,10 @@ bool	LightClass::Save(QIODevice *str)
 bool	LightClass::ShowSetting(QWidget *parent)
 {
 	if(DLL_ShowSetting!=NULL){
-		return(DLL_ShowSetting(Handle,parent));
+		bool	Ret=DLL_ShowSetting(Handle,parent);
+		if(Ret==true && Handle!=NULL){
+			Handle->ReflectPhysical();
+		}
 	}
 	return(false);
 }

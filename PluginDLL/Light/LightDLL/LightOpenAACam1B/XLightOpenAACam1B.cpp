@@ -101,11 +101,10 @@ bool	XLightOpenAACam1B::InitialPhysical(const QString &Param)
 bool	XLightOpenAACam1B::ReflectPhysical(void)
 {
 	if(Socket!=NULL && Socket->isValid()==true){
-		for(int i=0;i<3;i++){
-			DataPacket.Command=1;
-			Socket->write((const char *)&DataPacket,sizeof(DataPacket));
-			Socket->flush();
-		}
+		DataPacket.Command=1;
+		Socket->write((const char *)&DataPacket,sizeof(DataPacket));
+		Socket->flush();
+		return true;
 	}
 	return false;
 }
@@ -137,14 +136,13 @@ void	XLightOpenAACam1B::GetFromDevice(void)
 bool	XLightOpenAACam1B::ReflectPhysicalTurnOn(bool LightOn)
 {
 	if(Socket!=NULL && Socket->isValid()==true){
-		for(int i=0;i<3;i++){
-			DataPacket.Command=1;
-			DataPacket.Data1.Light0Enable = LightOn;
-			DataPacket.Data1.Light1Enable = LightOn;
+		DataPacket.Command=1;
+		DataPacket.Data1.Light0Enable = LightOn;
+		DataPacket.Data1.Light1Enable = LightOn;
 
-			Socket->write((const char *)&DataPacket,sizeof(DataPacket));
-			Socket->flush();
-		}
+		Socket->write((const char *)&DataPacket,sizeof(DataPacket));
+		Socket->flush();
+		return true;
 	}
 	return false;
 }
