@@ -91,13 +91,16 @@ bool	ProjectLanguage::Execute(LanguagePack &LangPack ,QProgressBar *Bar ,QString
 	for(int i=0;i<ExcelFiles.count();i++){
 		if(i==DbgCount)
 			DbgC++;
-		LanguagePackage::LanguageComponent	*DestL=new LanguagePackage::LanguageComponent(&LPackage);
-		if(LoadExcel(ExcelFiles[i],LangPack,DestL)==true){
-			LPackage.AddComponent(DestL);
-		}
-		else{
-			ErrorMsg=ExcelFiles[i]+QString(/**/" : not loaded");
-			return false;
+		QString ExcelFileName=ExcelFiles[i];
+		if(QFile::exists(ExcelFileName)==true){
+			LanguagePackage::LanguageComponent	*DestL=new LanguagePackage::LanguageComponent(&LPackage);
+			if(LoadExcel(ExcelFileName,LangPack,DestL)==true){
+				LPackage.AddComponent(DestL);
+			}
+			else{
+				ErrorMsg=ExcelFiles[i]+QString(/**/" : not loaded");
+				return false;
+			}
 		}
 		Bar->setValue(i);
 	}
