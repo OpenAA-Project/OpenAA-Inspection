@@ -89,9 +89,21 @@ bool	XLightOpenAACam1B::InitialPhysical(const QString &Param)
 	if(Socket!=NULL && Socket->isValid()==false){
 		Socket->connectToHost(IPAddress,ServerPort);
 		if(Socket->waitForConnected (3000)==false){
-			Socket->deleteLater();
-			Socket=NULL;
-			return false;
+			QStringList	List=IPAddress.split("=");
+			if(List.count()==2){
+				IPAddress=List[1];
+				Socket->connectToHost(IPAddress,ServerPort);
+				if(Socket->waitForConnected (3000)==false){
+					Socket->deleteLater();
+					Socket=NULL;
+					return false;
+				}
+			}
+			else{
+				Socket->deleteLater();
+				Socket=NULL;
+				return false;
+			}
 		}
 		GetFromDevice();
 	}
