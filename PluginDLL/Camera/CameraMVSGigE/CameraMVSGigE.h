@@ -31,7 +31,7 @@
 #include <QLocalServer>
 #include <QLocalSocket>
 
-#define Version_CameraMVSGigE   4
+#define Version_CameraMVSGigE   5
 
 class ShowCameraDialog;
 
@@ -115,6 +115,7 @@ public:
     int     BalanceColorTemperatureMode ;
 
 	int			CurrentNumber;
+    bool        ModeLogOut;
 	CMvCamera	Cam;
 
 

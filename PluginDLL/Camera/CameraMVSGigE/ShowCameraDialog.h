@@ -72,6 +72,7 @@ public:
     int     BalanceRatioG               ;
     int     BalanceRatioB               ;
     int     BalanceColorTemperatureMode ;
+	bool	ModeLogOut;
 
     explicit ShowCameraDialog(CameraMVSGigE *p,QWidget *parent = nullptr);
     ~ShowCameraDialog();

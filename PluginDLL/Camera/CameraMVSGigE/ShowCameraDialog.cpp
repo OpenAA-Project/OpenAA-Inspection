@@ -52,6 +52,7 @@ ShowCameraDialog::ShowCameraDialog(CameraMVSGigE *Cam,QWidget *parent) :
 	BalanceRatioG               =Cam->BalanceRatioG               ;
 	BalanceRatioB               =Cam->BalanceRatioB               ;
 	BalanceColorTemperatureMode =Cam->BalanceColorTemperatureMode ;
+	ModeLogOut					=Cam->ModeLogOut					;
 
 	ui->lineEditDeviceName->setText(Cam->UserName);
 	ui->lineEditIPAddress->setText(Cam->IPAddress);
@@ -280,6 +281,7 @@ void	ShowCameraDialog::ShowData(void)
 			}
 		}
 	}
+	ui->checkBoxModeLogOut->setChecked(ModeLogOut);
 }
 
 ShowCameraDialog::~ShowCameraDialog()
@@ -341,6 +343,8 @@ void ShowCameraDialog::GetFromWindow(void)
 	AOIOffsetY	=ui->spinBoxAOIOffsetY	->value();
 	AOIWidth	=ui->spinBoxAOIWidth	->value();
 	AOIHeight	=ui->spinBoxAOIHeight	->value();
+
+	ModeLogOut	=ui->checkBoxModeLogOut->isChecked();
 }
 
 

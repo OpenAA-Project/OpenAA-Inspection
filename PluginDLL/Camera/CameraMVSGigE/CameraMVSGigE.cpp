@@ -123,11 +123,12 @@ CameraMVSGigE::CameraMVSGigE(int CamNo ,const QString &_ParamStr,LayersBase *bas
     XLen    =0;
     YLen    =0;
     LocalSocket=NULL;
+    ModeLogOut=false;
 
 	connect(&LocalServer,&QLocalServer::newConnection,this,&CameraMVSGigE::SlotNewConnection);
 	LocalServer.listen(QString("CameraMVSGigE%1").arg(CamNo));
 
-    Cam.SetLogMode(true);
+    //Cam.SetLogMode(true);
 }
 CameraMVSGigE::~CameraMVSGigE(void)
 {
@@ -463,6 +464,9 @@ bool    CameraMVSGigE::Set(ShowCameraDialog	&D)
     BalanceRatioG               =D.BalanceRatioG                ;
     BalanceRatioB               =D.BalanceRatioB                ;
     BalanceColorTemperatureMode =D.BalanceColorTemperatureMode  ;
+
+	ModeLogOut      = D.ModeLogOut;
+    Cam.SetLogMode(ModeLogOut);
     
     SetTriggerMode((TriggerMode==MV_TRIGGER_MODE_OFF)?false:true);
     SetTriggerSource();
@@ -658,6 +662,7 @@ bool	CameraMVSGigE::Save(QIODevice *f)
     if(::Save(f,BalanceRatioB               )==false)           return false;
     if(::Save(f,BalanceColorTemperatureMode )==false)           return false;
 
+    if(::Save(f,ModeLogOut  )==false)           return false;
 	return true;
 }
 bool	CameraMVSGigE::Load(QIODevice *f)
@@ -698,6 +703,13 @@ bool	CameraMVSGigE::Load(QIODevice *f)
         if(::Load(f,BalanceRatioB               )==false)           return false;
         if(::Load(f,BalanceColorTemperatureMode )==false)           return false;
     }
+    if(Ver>=5){
+        if(::Load(f,ModeLogOut  )==false)           return false;
+    }
+    else{
+        ModeLogOut=false;
+    }
+    Cam.SetLogMode(ModeLogOut);
 
     bool    IsGrabbing=Cam.IsGrabbing();
     //for(int i=0;i<3;i++){
