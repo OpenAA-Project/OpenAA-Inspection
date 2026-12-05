@@ -173,6 +173,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CheckPort", "..\ChangeServe
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CheckInstall", "CheckInstall\CheckInstall.vcxproj", "{E6FF3453-8A52-49A9-AD53-E0BD68A130BE}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SystemManagement", "..\DataManagement\SystemManagement\SystemManagement.vcxproj", "{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -1321,6 +1323,22 @@ Global
 		{E6FF3453-8A52-49A9-AD53-E0BD68A130BE}.Template|Win32.Build.0 = Debug|x64
 		{E6FF3453-8A52-49A9-AD53-E0BD68A130BE}.Template|x64.ActiveCfg = Debug|x64
 		{E6FF3453-8A52-49A9-AD53-E0BD68A130BE}.Template|x64.Build.0 = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Debug|Win32.ActiveCfg = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Debug|Win32.Build.0 = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Debug|x64.ActiveCfg = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Debug|x64.Build.0 = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Intel_SSA|Win32.ActiveCfg = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Intel_SSA|Win32.Build.0 = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Intel_SSA|x64.ActiveCfg = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Intel_SSA|x64.Build.0 = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Release|Win32.ActiveCfg = Release|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Release|Win32.Build.0 = Release|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Release|x64.ActiveCfg = Release|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Release|x64.Build.0 = Release|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Template|Win32.ActiveCfg = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Template|Win32.Build.0 = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Template|x64.ActiveCfg = Debug|x64
+		{79C16B09-4B37-4ECC-881C-2CEF6EFBD34F}.Template|x64.Build.0 = Debug|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

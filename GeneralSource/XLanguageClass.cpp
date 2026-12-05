@@ -26,6 +26,17 @@
 #include "XLanguageStockerLoader.h"
 #include <QMessageBox>
 
+static	QString	DecodeLangString(const char *Str, QTextCodec *codec)
+{
+	if(Str==NULL){
+		return QString();
+	}
+	if(codec!=NULL){
+		return codec->toUnicode(Str);
+	}
+	return QString::fromLocal8Bit(Str);
+}
+
 LangSolverNew::LangSolverNew(const char *_IDName)
 :IDName(_IDName)
 {
@@ -79,16 +90,17 @@ LangSolverClass::LangSolverClass(struct LSStringResource _LSStrDictionary[]
 	for(int i=0;i<MAXLANGUAGECOUNT;i++){
 		CodecList[i]=_CodecList[i];
 	}
-	LanguageCode=0;	
+	LanguageCode	=0;
+	FirstCodec		=NULL;
+	CurrentCodec	=NULL;
 	InitializedCodec=false;
 }
 
 bool	LangSolverClass::SetLanguage(int LangCode)
 {
-	LanguageCode=LangCode;
-	bool	Ret=InitialCodec();
-	InitializedCodec = false;
-	return Ret;
+	LanguageCode	=LangCode;
+	InitializedCodec=false;
+	return InitialCodec();
 }
 
 void	LangSolverClass::ErrorOut(void)
@@ -131,16 +143,16 @@ QString	LangSolverClass::GetString(int FileID ,int LID)
 						Str=LSStrDictionary[i].ListStrings10;break;
 				}
 				if(Str!=NULL){
-					if(((unsigned char)Str[0])<0x20){
+					if(Str[0]!=0 && ((unsigned char)Str[0])<0x20){
 						Str=Str+2;
 					}
 					if(Str[0]==0){
 						Str=LSStrDictionary[i].ListStrings1;
-						if(((unsigned char)Str[0])<0x20){
+						if(Str!=NULL && Str[0]!=0 && ((unsigned char)Str[0])<0x20){
 							Str=Str+2;
 						}
 					}
-					return QString::fromLocal8Bit(Str);
+					return DecodeLangString(Str, CurrentCodec);
 				}
 			}
 		}
@@ -181,18 +193,20 @@ void	LangSolverClass::SetUIInner(QWidget *W ,const QString &UIClassName)
 					case 6:		Str=LSUIDictionary[i].ListStrings7;	break;
 					case 7:		Str=LSUIDictionary[i].ListStrings8;	break;
 					case 8:		Str=LSUIDictionary[i].ListStrings9;	break;
-					case 9:		Str=LSUIDictionary[i].ListStrings10;	break;
+					case 9:		Str=LSUIDictionary[i].ListStrings10;break;
 				}
 				if(Str!=NULL){
-					if(((unsigned char)Str[0])<0x20){
+					if(Str[0]!=0 && ((unsigned char)Str[0])<0x20){
 						Str=Str+2;
 					}
 					if(Str[0]==0){
 						Str=LSUIDictionary[i].ListStrings1;
-						if(((unsigned char)Str[0])<0x20){
+						if(Str!=NULL && Str[0]!=0 && ((unsigned char)Str[0])<0x20){
 							Str=Str+2;
 						}
 					}
+					QString	DecodedStr=DecodeLangString(Str, CurrentCodec);
+
 					if(strlen(LSUIDictionary[i].PropertyName)!=0){
 						if(strcmp(LSUIDictionary[i].ClassTypeName,"QTableWidget")==0){
 							QTableWidget	*TableW=dynamic_cast<QTableWidget *>(W);
@@ -201,17 +215,9 @@ void	LangSolverClass::SetUIInner(QWidget *W ,const QString &UIClassName)
 									QTableWidgetItem	*f=TableW->horizontalHeaderItem(j);
 									if(f!=NULL){
 										QString	HLabel=f->text();
-#if	QT_VERSION<0x050000
-										QTextCodec::setCodecForTr (FirstCodec);
-										TableStr=QObject::tr(LSUIDictionary[i].ListStrings1);
-										QTextCodec::setCodecForTr (CurrentCodec);
-#else
-										QTextCodec::setCodecForLocale(FirstCodec);
-										TableStr = QObject::tr(LSUIDictionary[i].ListStrings1);
-										QTextCodec::setCodecForLocale(CurrentCodec);
-#endif
+										TableStr=DecodeLangString(LSUIDictionary[i].ListStrings1, FirstCodec);
 										if(HLabel==TableStr){
-											f->setText(Str);
+											f->setText(DecodedStr);
 										}
 									}
 								}
@@ -219,7 +225,7 @@ void	LangSolverClass::SetUIInner(QWidget *W ,const QString &UIClassName)
 
 						}
 						else{
-							W->setProperty(LSUIDictionary[i].PropertyName,QString(Str));
+							W->setProperty(LSUIDictionary[i].PropertyName, DecodedStr);
 						}
 					}
 					else{
@@ -229,8 +235,8 @@ void	LangSolverClass::SetUIInner(QWidget *W ,const QString &UIClassName)
 								for(int j=0;j<ETab->count();j++){
 									QWidget	*C=ETab->widget(j);
 									QString	TbName=C->objectName();
-									if(TbName==QString(LSUIDictionary[i].ControlName)){
-										ETab->setTabText(j,Str);
+									if(TbName==QString::fromLatin1(LSUIDictionary[i].ControlName)){
+										ETab->setTabText(j, DecodedStr);
 										break;
 									}
 								}
@@ -252,56 +258,52 @@ void	LangSolverClass::SetUIInner(QWidget *W ,const QString &UIClassName)
 
 bool	LangSolverClass::InitialCodec(void)
 {
-	bool	ret=true;
-	char	*c;
-	if(CodecList[LanguageCode]!=NULL || CodecList[0]!=NULL){
-		if(InitializedCodec==false){
-			if(CheckCodec()==false){
-				ret=false;
+	if(InitializedCodec==true){
+		return true;
+	}
+	if(LanguageCode<0 || LanguageCode>=MAXLANGUAGECOUNT){
+		return false;
+	}
+	if(CodecList[LanguageCode]==NULL && CodecList[0]==NULL){
+		InitializedCodec=true;
+		return true;
+	}
+
+	FirstCodec	=(CodecList[0]!=NULL) ? QTextCodec::codecForName(CodecList[0]) : NULL;
+	CurrentCodec=(CodecList[LanguageCode]!=NULL) ? QTextCodec::codecForName(CodecList[LanguageCode]) : NULL;
+
+	if(CurrentCodec==NULL && CodecList[LanguageCode]!=NULL){
+		QList<QByteArray> L=QTextCodec::availableCodecs();
+		for(int i=0;i<L.count();i++){
+			if(L.value(i).compare(CodecList[LanguageCode], Qt::CaseInsensitive)==0){
+				CurrentCodec=QTextCodec::codecForName(L.value(i));
+				break;
 			}
-			FirstCodec= QTextCodec::codecForName(CodecList[0]);
-			CurrentCodec = QTextCodec::codecForName(CodecList[LanguageCode]);
-			if(CurrentCodec!=NULL){
-#if	QT_VERSION<0x050000
-				QTextCodec::setCodecForCStrings(CurrentCodec);
-				QTextCodec::setCodecForLocale (CurrentCodec);
-				QTextCodec::setCodecForTr (CurrentCodec);
-#else
-				QTextCodec::setCodecForLocale(CurrentCodec);
-#endif
-			}
-			else{				
-				QList<QByteArray> L=QTextCodec::availableCodecs ();
-				for(int i=0;i<L.count();i++){
-					QByteArray	a=L.value(i);
-					c=a.data();
-					if(strcmp(c,CodecList[LanguageCode])==0){
-						c=a.data();
-						CurrentCodec = QTextCodec::codecForName(c);
-						if(CurrentCodec!=NULL){
-#if	QT_VERSION<0x050000
-							QTextCodec::setCodecForCStrings(CurrentCodec);
-							QTextCodec::setCodecForLocale (CurrentCodec);
-							QTextCodec::setCodecForTr (CurrentCodec);
-#else
-							QTextCodec::setCodecForLocale(CurrentCodec);
-#endif						
-						}
-					}
-				}
-			}
-			InitializedCodec=true;
 		}
 	}
-	return ret;
+
+	if(CurrentCodec!=NULL){
+#if	QT_VERSION<0x050000
+		QTextCodec::setCodecForCStrings(CurrentCodec);
+		QTextCodec::setCodecForLocale (CurrentCodec);
+		QTextCodec::setCodecForTr (CurrentCodec);
+#else
+		QTextCodec::setCodecForLocale(CurrentCodec);
+#endif
+		InitializedCodec=true;
+		return true;
+	}
+	return false;
 }
 
 bool	LangSolverClass::CheckCodec(void)
 {
+	if(LanguageCode<0 || LanguageCode>=MAXLANGUAGECOUNT || CodecList[LanguageCode]==NULL){
+		return false;
+	}
 	QTextCodec	*codec = QTextCodec::codecForName(CodecList[LanguageCode]);
 	if(codec==NULL){
 		return false;
-
 	}
 	bool	ret=true;
 #if	QT_VERSION<0x050000
