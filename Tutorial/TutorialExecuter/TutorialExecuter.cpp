@@ -10,6 +10,8 @@
 #include <QJsonObject>
 #include <QMessageBox>
 #include <QProcess>
+#include <QCollator>
+#include <algorithm>
 
 TutorialExecuter::TutorialExecuter(const QString &configDir, QWidget *parent)
     : QMainWindow(parent)
@@ -149,8 +151,14 @@ void TutorialExecuter::populateGuiFiles()
     QStringList filters;
     filters << "*.gui";
 
-    // Retrieve files sorted alphabetically (case-insensitive)
-    QStringList guiFiles = appDir.entryList(filters, QDir::Files, QDir::Name | QDir::IgnoreCase);
+    // Retrieve files and sort naturally (e.g., Scenario1, ..., Scenario9, Scenario10)
+    QStringList guiFiles = appDir.entryList(filters, QDir::Files);
+
+    QCollator collator;
+    collator.setNumericMode(true);
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    std::sort(guiFiles.begin(), guiFiles.end(), collator);
+
     ui.comboBoxGuiFile->addItems(guiFiles);
 }
 
