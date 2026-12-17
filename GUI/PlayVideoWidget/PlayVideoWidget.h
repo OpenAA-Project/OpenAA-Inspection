@@ -67,7 +67,7 @@ public:
 	virtual void	TransmitDirectly(GUIDirectMessage* packet)	override;
 
 signals:
-	void	SignalBlaybackFinished();
+	void	SignalPlaybackFinished();
 
 public slots:
 	void rewind();
@@ -79,7 +79,7 @@ public slots:
 	void pause();
 private slots:
 	void	ResizeAction();
-	void stateChanged(QMediaPlayer::PlaybackState);
+	void	stateChanged(QMediaPlayer::PlaybackState);
 	void	SlotPlaybackFinished();
 
 private:

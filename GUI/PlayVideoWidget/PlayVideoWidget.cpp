@@ -232,7 +232,7 @@ void	PlayVideoWidget::Prepare(void)
     if (!connect(this, SIGNAL(SignalResize()), this, SLOT(ResizeAction()))) {
         Error = 1;
     }
-	connect(glWidget,SIGNAL(SignalBlaybackFinished()),this,SLOT(SlotPlaybackFinished()));
+	connect(glWidget,SIGNAL(SignalPlaybackFinished()),this,SLOT(SlotPlaybackFinished()));
 }
 void	PlayVideoWidget::ReadyParam(void)
 {
@@ -286,7 +286,7 @@ void PlayVideoWidget::dragMoveEvent(QDragMoveEvent* e)
 
 void PlayVideoWidget::SlotPlaybackFinished()
 {
-	emit SignalBlaybackFinished();
+	emit SignalPlaybackFinished();
 }
 
 void PlayVideoWidget::playPause()

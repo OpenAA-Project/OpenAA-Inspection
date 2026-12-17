@@ -33,7 +33,7 @@ if(UNIX)
 endif()
 
 # Find Qt6
-find_package(Qt6 REQUIRED COMPONENTS Core Core5Compat Gui Widgets Network Sql)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Sql Core5Compat Gui Network Core)
 
 # Find OpenMP
 find_package(OpenMP REQUIRED)
@@ -138,21 +138,21 @@ endif()
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Debug>:
-        "../../EditGUI/EditGUILib/GeneratedFiles"
-        "../../OpenSource/DisplayImage/GeneratedFiles"
-        "./GeneratedFiles/"
-        "../../GeneralSource"
-        "../../EditGUI/EditGUI"
-        "../../ServiceLib/ServiceLib/GeneratedFiles"
-        "./GeneratedFiles"
-        "../../ServiceLib/ServiceLib"
-        "./"
-        "./GeneratedFiles/$(Configuration)"
-        "../../Open"
-        "../../Integrator/IntegrationLib"
         "../../OpenSource/DisplayImage"
+        "../../ServiceLib/ServiceLib"
+        "../../Open"
+        "../../ServiceLib/ServiceLib/GeneratedFiles"
+        "../../EditGUI/EditGUILib/GeneratedFiles"
+        "./GeneratedFiles/"
+        "./"
         "../../OpenSource/Component"
+        "../../Integrator/IntegrationLib"
+        "../../OpenSource/DisplayImage/GeneratedFiles"
+        "../../GeneralSource"
+        "./GeneratedFiles"
         "../../EditGUI/EditGUILib"
+        "./GeneratedFiles/$(Configuration)"
+        "../../EditGUI/EditGUI"
     >
 )
 
@@ -165,28 +165,38 @@ target_link_directories(${PROJECT_NAME} PRIVATE
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Debug>:
         "UNICODE"
-        "ModeEditGUI"
         "QT_THREAD_SUPPORT"
+        "ModeEditGUI"
     >
 )
 
 if(WIN32)
     target_link_libraries(${PROJECT_NAME} PRIVATE
-        $<$<CONFIG:Debug>:"DisplayImage.lib">
+        $<$<CONFIG:Debug>:"SeqLib.lib">
+        $<$<CONFIG:Debug>:"ServiceLib.lib">
         $<$<CONFIG:Debug>:"Component.lib">
         $<$<CONFIG:Debug>:"IntegrationLib.lib">
-        $<$<CONFIG:Debug>:"ServiceLib.lib">
-        $<$<CONFIG:Debug>:"SeqLib.lib">
+        $<$<CONFIG:Debug>:"DisplayImage.lib">
     )
 elseif(UNIX)
-    # --- Exact/Static Library Linking for DisplayImage (Debug) ---
+    # --- Exact/Static Library Linking for SeqLib (Debug) ---
     # 1. Search for the exact library or static library
-    find_library(DISPLAYIMAGE_STATIC_LIB_DEBUG NAMES "libDisplayImage.a" PATHS "../../Lib/Debug")
-    if(DISPLAYIMAGE_STATIC_LIB_DEBUG)
-        set(DISPLAYIMAGE_FINAL_LIB_DEBUG ${DISPLAYIMAGE_STATIC_LIB_DEBUG})
+    find_library(SEQLIB_STATIC_LIB_DEBUG NAMES "libSeqLib.a" PATHS "../../Lib/Debug")
+    if(SEQLIB_STATIC_LIB_DEBUG)
+        set(SEQLIB_FINAL_LIB_DEBUG ${SEQLIB_STATIC_LIB_DEBUG})
     else()
         # Fallback if not found (e.g. system library)
-        set(DISPLAYIMAGE_FINAL_LIB_DEBUG DisplayImage)
+        set(SEQLIB_FINAL_LIB_DEBUG SeqLib)
+    endif()
+
+    # --- Exact/Static Library Linking for ServiceLib (Debug) ---
+    # 1. Search for the exact library or static library
+    find_library(SERVICELIB_STATIC_LIB_DEBUG NAMES "libServiceLib.a" PATHS "../../Lib/Debug")
+    if(SERVICELIB_STATIC_LIB_DEBUG)
+        set(SERVICELIB_FINAL_LIB_DEBUG ${SERVICELIB_STATIC_LIB_DEBUG})
+    else()
+        # Fallback if not found (e.g. system library)
+        set(SERVICELIB_FINAL_LIB_DEBUG ServiceLib)
     endif()
 
     # --- Exact/Static Library Linking for Component (Debug) ---
@@ -209,33 +219,23 @@ elseif(UNIX)
         set(INTEGRATIONLIB_FINAL_LIB_DEBUG IntegrationLib)
     endif()
 
-    # --- Exact/Static Library Linking for ServiceLib (Debug) ---
+    # --- Exact/Static Library Linking for DisplayImage (Debug) ---
     # 1. Search for the exact library or static library
-    find_library(SERVICELIB_STATIC_LIB_DEBUG NAMES "libServiceLib.a" PATHS "../../Lib/Debug")
-    if(SERVICELIB_STATIC_LIB_DEBUG)
-        set(SERVICELIB_FINAL_LIB_DEBUG ${SERVICELIB_STATIC_LIB_DEBUG})
+    find_library(DISPLAYIMAGE_STATIC_LIB_DEBUG NAMES "libDisplayImage.a" PATHS "../../Lib/Debug")
+    if(DISPLAYIMAGE_STATIC_LIB_DEBUG)
+        set(DISPLAYIMAGE_FINAL_LIB_DEBUG ${DISPLAYIMAGE_STATIC_LIB_DEBUG})
     else()
         # Fallback if not found (e.g. system library)
-        set(SERVICELIB_FINAL_LIB_DEBUG ServiceLib)
-    endif()
-
-    # --- Exact/Static Library Linking for SeqLib (Debug) ---
-    # 1. Search for the exact library or static library
-    find_library(SEQLIB_STATIC_LIB_DEBUG NAMES "libSeqLib.a" PATHS "../../Lib/Debug")
-    if(SEQLIB_STATIC_LIB_DEBUG)
-        set(SEQLIB_FINAL_LIB_DEBUG ${SEQLIB_STATIC_LIB_DEBUG})
-    else()
-        # Fallback if not found (e.g. system library)
-        set(SEQLIB_FINAL_LIB_DEBUG SeqLib)
+        set(DISPLAYIMAGE_FINAL_LIB_DEBUG DisplayImage)
     endif()
 
     target_link_libraries(${PROJECT_NAME} PRIVATE
         $<$<CONFIG:Debug>:-Wl,--start-group>
-        $<$<CONFIG:Debug>:${DISPLAYIMAGE_FINAL_LIB_DEBUG}>
+        $<$<CONFIG:Debug>:${SEQLIB_FINAL_LIB_DEBUG}>
+        $<$<CONFIG:Debug>:${SERVICELIB_FINAL_LIB_DEBUG}>
         $<$<CONFIG:Debug>:${COMPONENT_FINAL_LIB_DEBUG}>
         $<$<CONFIG:Debug>:${INTEGRATIONLIB_FINAL_LIB_DEBUG}>
-        $<$<CONFIG:Debug>:${SERVICELIB_FINAL_LIB_DEBUG}>
-        $<$<CONFIG:Debug>:${SEQLIB_FINAL_LIB_DEBUG}>
+        $<$<CONFIG:Debug>:${DISPLAYIMAGE_FINAL_LIB_DEBUG}>
         $<$<CONFIG:Debug>:-Wl,--end-group>
     )
 endif()
@@ -261,20 +261,20 @@ endif()
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Intel_SSA>:
+        "../../OpenSource/DisplayImage"
+        "../../ServiceLib/ServiceLib"
+        "../../Open"
+        "../../ServiceLib/ServiceLib/GeneratedFiles"
         "../../EditGUI/EditGUILib/GeneratedFiles"
         "./GeneratedFiles/"
-        "../../GeneralSource"
-        "../../EditGUI/EditGUI"
-        "../../ServiceLib/ServiceLib/GeneratedFiles"
-        "C:../../GeneralSource"
-        "./GeneratedFiles"
-        "../../ServiceLib/ServiceLib"
         "./"
-        "./GeneratedFiles/$(Configuration)"
-        "../../Open"
-        "../../OpenSource/DisplayImage"
         "../../OpenSource/Component"
+        "../../GeneralSource"
+        "./GeneratedFiles"
         "../../EditGUI/EditGUILib"
+        "./GeneratedFiles/$(Configuration)"
+        "C:../../GeneralSource"
+        "../../EditGUI/EditGUI"
     >
 )
 
@@ -287,37 +287,27 @@ target_link_directories(${PROJECT_NAME} PRIVATE
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Intel_SSA>:
         "UNICODE"
-        "ModeEditGUI"
         "QT_THREAD_SUPPORT"
+        "ModeEditGUI"
     >
 )
 
 if(WIN32)
     target_link_libraries(${PROJECT_NAME} PRIVATE
-        $<$<CONFIG:Intel_SSA>:"DisplayImage.lib">
-        $<$<CONFIG:Intel_SSA>:"Component.lib">
-        $<$<CONFIG:Intel_SSA>:"ServiceLib.lib">
         $<$<CONFIG:Intel_SSA>:"SeqLib.lib">
+        $<$<CONFIG:Intel_SSA>:"ServiceLib.lib">
+        $<$<CONFIG:Intel_SSA>:"Component.lib">
+        $<$<CONFIG:Intel_SSA>:"DisplayImage.lib">
     )
 elseif(UNIX)
-    # --- Exact/Static Library Linking for DisplayImage (Intel_SSA) ---
+    # --- Exact/Static Library Linking for SeqLib (Intel_SSA) ---
     # 1. Search for the exact library or static library
-    find_library(DISPLAYIMAGE_STATIC_LIB_INTEL_SSA NAMES "libDisplayImage.a" PATHS "../../Lib/Debug")
-    if(DISPLAYIMAGE_STATIC_LIB_INTEL_SSA)
-        set(DISPLAYIMAGE_FINAL_LIB_INTEL_SSA ${DISPLAYIMAGE_STATIC_LIB_INTEL_SSA})
+    find_library(SEQLIB_STATIC_LIB_INTEL_SSA NAMES "libSeqLib.a" PATHS "../../Lib/Debug")
+    if(SEQLIB_STATIC_LIB_INTEL_SSA)
+        set(SEQLIB_FINAL_LIB_INTEL_SSA ${SEQLIB_STATIC_LIB_INTEL_SSA})
     else()
         # Fallback if not found (e.g. system library)
-        set(DISPLAYIMAGE_FINAL_LIB_INTEL_SSA DisplayImage)
-    endif()
-
-    # --- Exact/Static Library Linking for Component (Intel_SSA) ---
-    # 1. Search for the exact library or static library
-    find_library(COMPONENT_STATIC_LIB_INTEL_SSA NAMES "libComponent.a" PATHS "../../Lib/Debug")
-    if(COMPONENT_STATIC_LIB_INTEL_SSA)
-        set(COMPONENT_FINAL_LIB_INTEL_SSA ${COMPONENT_STATIC_LIB_INTEL_SSA})
-    else()
-        # Fallback if not found (e.g. system library)
-        set(COMPONENT_FINAL_LIB_INTEL_SSA Component)
+        set(SEQLIB_FINAL_LIB_INTEL_SSA SeqLib)
     endif()
 
     # --- Exact/Static Library Linking for ServiceLib (Intel_SSA) ---
@@ -330,22 +320,32 @@ elseif(UNIX)
         set(SERVICELIB_FINAL_LIB_INTEL_SSA ServiceLib)
     endif()
 
-    # --- Exact/Static Library Linking for SeqLib (Intel_SSA) ---
+    # --- Exact/Static Library Linking for Component (Intel_SSA) ---
     # 1. Search for the exact library or static library
-    find_library(SEQLIB_STATIC_LIB_INTEL_SSA NAMES "libSeqLib.a" PATHS "../../Lib/Debug")
-    if(SEQLIB_STATIC_LIB_INTEL_SSA)
-        set(SEQLIB_FINAL_LIB_INTEL_SSA ${SEQLIB_STATIC_LIB_INTEL_SSA})
+    find_library(COMPONENT_STATIC_LIB_INTEL_SSA NAMES "libComponent.a" PATHS "../../Lib/Debug")
+    if(COMPONENT_STATIC_LIB_INTEL_SSA)
+        set(COMPONENT_FINAL_LIB_INTEL_SSA ${COMPONENT_STATIC_LIB_INTEL_SSA})
     else()
         # Fallback if not found (e.g. system library)
-        set(SEQLIB_FINAL_LIB_INTEL_SSA SeqLib)
+        set(COMPONENT_FINAL_LIB_INTEL_SSA Component)
+    endif()
+
+    # --- Exact/Static Library Linking for DisplayImage (Intel_SSA) ---
+    # 1. Search for the exact library or static library
+    find_library(DISPLAYIMAGE_STATIC_LIB_INTEL_SSA NAMES "libDisplayImage.a" PATHS "../../Lib/Debug")
+    if(DISPLAYIMAGE_STATIC_LIB_INTEL_SSA)
+        set(DISPLAYIMAGE_FINAL_LIB_INTEL_SSA ${DISPLAYIMAGE_STATIC_LIB_INTEL_SSA})
+    else()
+        # Fallback if not found (e.g. system library)
+        set(DISPLAYIMAGE_FINAL_LIB_INTEL_SSA DisplayImage)
     endif()
 
     target_link_libraries(${PROJECT_NAME} PRIVATE
         $<$<CONFIG:Intel_SSA>:-Wl,--start-group>
-        $<$<CONFIG:Intel_SSA>:${DISPLAYIMAGE_FINAL_LIB_INTEL_SSA}>
-        $<$<CONFIG:Intel_SSA>:${COMPONENT_FINAL_LIB_INTEL_SSA}>
-        $<$<CONFIG:Intel_SSA>:${SERVICELIB_FINAL_LIB_INTEL_SSA}>
         $<$<CONFIG:Intel_SSA>:${SEQLIB_FINAL_LIB_INTEL_SSA}>
+        $<$<CONFIG:Intel_SSA>:${SERVICELIB_FINAL_LIB_INTEL_SSA}>
+        $<$<CONFIG:Intel_SSA>:${COMPONENT_FINAL_LIB_INTEL_SSA}>
+        $<$<CONFIG:Intel_SSA>:${DISPLAYIMAGE_FINAL_LIB_INTEL_SSA}>
         $<$<CONFIG:Intel_SSA>:-Wl,--end-group>
     )
 endif()
@@ -371,59 +371,79 @@ endif()
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:
-        "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/include"
-        "./GeneratedFiles/"
-        "../../GeneralSource"
-        "../../EditGUI/EditGUI"
         "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/include/OpenXLSX"
-        "./GeneratedFiles"
-        "../../ServiceLib/ServiceLib"
-        "./"
-        "../../ServiceLib/LanguageManager"
-        "../../Open"
-        "./GeneratedFiles/$(Configuration)"
-        "../../Integrator/IntegrationLib"
         "../../OpenSource/DisplayImage"
+        "../../ServiceLib/ServiceLib"
+        "../../Open"
+        "../../ServiceLib/LanguageManager"
+        "./GeneratedFiles/"
+        "./"
         "../../OpenSource/Component"
+        "../../Integrator/IntegrationLib"
+        "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/include"
+        "../../GeneralSource"
+        "./GeneratedFiles"
         "../../EditGUI/EditGUILib"
+        "./GeneratedFiles/$(Configuration)"
+        "../../EditGUI/EditGUI"
     >
 )
 
 target_link_directories(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:
         "../../Lib/Release"
-        "../"
-        "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib"
         "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib"
+        "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib"
+        "../"
     >
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:
-        "UNICODE"
-        "ModeEditGUI"
         "NDEBUG"
-        "QT_NO_DEBUG"
+        "UNICODE"
         "QT_THREAD_SUPPORT"
+        "ModeEditGUI"
+        "QT_NO_DEBUG"
     >
 )
 
 if(WIN32)
     target_link_libraries(${PROJECT_NAME} PRIVATE
+        $<$<CONFIG:Release>:"ServiceLib.lib">
+        $<$<CONFIG:Release>:"CommonGUIDLL.lib">
         $<$<CONFIG:Release>:"xlsxwriter.lib">
-        $<$<CONFIG:Release>:"ServiceExecutionEditor.lib">
-        $<$<CONFIG:Release>:"DisplayImage.lib">
-        $<$<CONFIG:Release>:"OpenXLSX.lib">
         $<$<CONFIG:Release>:"EditGUILib.lib">
+        $<$<CONFIG:Release>:"OpenXLSX.lib">
+        $<$<CONFIG:Release>:"ServiceExecutionEditor.lib">
         $<$<CONFIG:Release>:"Component.lib">
         $<$<CONFIG:Release>:"IntegrationLib.lib">
-        $<$<CONFIG:Release>:"CommonGUIDLL.lib">
-        $<$<CONFIG:Release>:"ServiceLib.lib">
+        $<$<CONFIG:Release>:"DisplayImage.lib">
     )
 elseif(UNIX)
+    # --- Exact/Static Library Linking for ServiceLib (Release) ---
+    # 1. Search for the exact library or static library
+    find_library(SERVICELIB_STATIC_LIB_RELEASE NAMES "libServiceLib.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
+    if(SERVICELIB_STATIC_LIB_RELEASE)
+        set(SERVICELIB_FINAL_LIB_RELEASE ${SERVICELIB_STATIC_LIB_RELEASE})
+    else()
+        # Fallback if not found (e.g. system library)
+        set(SERVICELIB_FINAL_LIB_RELEASE ServiceLib)
+    endif()
+
+    # --- Exact/Static Library Linking for CommonGUIDLL (Release) ---
+    # 1. Search for the exact library or static library
+    find_library(COMMONGUIDLL_STATIC_LIB_RELEASE NAMES "libCommonGUIDLL.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
+    if(COMMONGUIDLL_STATIC_LIB_RELEASE)
+        set(COMMONGUIDLL_FINAL_LIB_RELEASE ${COMMONGUIDLL_STATIC_LIB_RELEASE})
+    else()
+        # Fallback if not found (e.g. system library)
+        set(COMMONGUIDLL_FINAL_LIB_RELEASE CommonGUIDLL)
+    endif()
+
     # --- Exact/Static Library Linking for xlsxwriter (Release) ---
     # 1. Search for the exact library or static library
-    find_library(XLSXWRITER_STATIC_LIB_RELEASE NAMES "libxlsxwriter.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
+    find_library(XLSXWRITER_STATIC_LIB_RELEASE NAMES "libxlsxwriter.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
     if(XLSXWRITER_STATIC_LIB_RELEASE)
         set(XLSXWRITER_FINAL_LIB_RELEASE ${XLSXWRITER_STATIC_LIB_RELEASE})
     else()
@@ -431,39 +451,9 @@ elseif(UNIX)
         set(XLSXWRITER_FINAL_LIB_RELEASE xlsxwriter)
     endif()
 
-    # --- Exact/Static Library Linking for ServiceExecutionEditor (Release) ---
-    # 1. Search for the exact library or static library
-    find_library(SERVICEEXECUTIONEDITOR_STATIC_LIB_RELEASE NAMES "libServiceExecutionEditor.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
-    if(SERVICEEXECUTIONEDITOR_STATIC_LIB_RELEASE)
-        set(SERVICEEXECUTIONEDITOR_FINAL_LIB_RELEASE ${SERVICEEXECUTIONEDITOR_STATIC_LIB_RELEASE})
-    else()
-        # Fallback if not found (e.g. system library)
-        set(SERVICEEXECUTIONEDITOR_FINAL_LIB_RELEASE ServiceExecutionEditor)
-    endif()
-
-    # --- Exact/Static Library Linking for DisplayImage (Release) ---
-    # 1. Search for the exact library or static library
-    find_library(DISPLAYIMAGE_STATIC_LIB_RELEASE NAMES "libDisplayImage.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
-    if(DISPLAYIMAGE_STATIC_LIB_RELEASE)
-        set(DISPLAYIMAGE_FINAL_LIB_RELEASE ${DISPLAYIMAGE_STATIC_LIB_RELEASE})
-    else()
-        # Fallback if not found (e.g. system library)
-        set(DISPLAYIMAGE_FINAL_LIB_RELEASE DisplayImage)
-    endif()
-
-    # --- Exact/Static Library Linking for OpenXLSX (Release) ---
-    # 1. Search for the exact library or static library
-    find_library(OPENXLSX_STATIC_LIB_RELEASE NAMES "libOpenXLSX.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
-    if(OPENXLSX_STATIC_LIB_RELEASE)
-        set(OPENXLSX_FINAL_LIB_RELEASE ${OPENXLSX_STATIC_LIB_RELEASE})
-    else()
-        # Fallback if not found (e.g. system library)
-        set(OPENXLSX_FINAL_LIB_RELEASE OpenXLSX)
-    endif()
-
     # --- Exact/Static Library Linking for EditGUILib (Release) ---
     # 1. Search for the exact library or static library
-    find_library(EDITGUILIB_STATIC_LIB_RELEASE NAMES "libEditGUILib.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
+    find_library(EDITGUILIB_STATIC_LIB_RELEASE NAMES "libEditGUILib.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
     if(EDITGUILIB_STATIC_LIB_RELEASE)
         set(EDITGUILIB_FINAL_LIB_RELEASE ${EDITGUILIB_STATIC_LIB_RELEASE})
     else()
@@ -471,9 +461,29 @@ elseif(UNIX)
         set(EDITGUILIB_FINAL_LIB_RELEASE EditGUILib)
     endif()
 
+    # --- Exact/Static Library Linking for OpenXLSX (Release) ---
+    # 1. Search for the exact library or static library
+    find_library(OPENXLSX_STATIC_LIB_RELEASE NAMES "libOpenXLSX.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
+    if(OPENXLSX_STATIC_LIB_RELEASE)
+        set(OPENXLSX_FINAL_LIB_RELEASE ${OPENXLSX_STATIC_LIB_RELEASE})
+    else()
+        # Fallback if not found (e.g. system library)
+        set(OPENXLSX_FINAL_LIB_RELEASE OpenXLSX)
+    endif()
+
+    # --- Exact/Static Library Linking for ServiceExecutionEditor (Release) ---
+    # 1. Search for the exact library or static library
+    find_library(SERVICEEXECUTIONEDITOR_STATIC_LIB_RELEASE NAMES "libServiceExecutionEditor.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
+    if(SERVICEEXECUTIONEDITOR_STATIC_LIB_RELEASE)
+        set(SERVICEEXECUTIONEDITOR_FINAL_LIB_RELEASE ${SERVICEEXECUTIONEDITOR_STATIC_LIB_RELEASE})
+    else()
+        # Fallback if not found (e.g. system library)
+        set(SERVICEEXECUTIONEDITOR_FINAL_LIB_RELEASE ServiceExecutionEditor)
+    endif()
+
     # --- Exact/Static Library Linking for Component (Release) ---
     # 1. Search for the exact library or static library
-    find_library(COMPONENT_STATIC_LIB_RELEASE NAMES "libComponent.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
+    find_library(COMPONENT_STATIC_LIB_RELEASE NAMES "libComponent.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
     if(COMPONENT_STATIC_LIB_RELEASE)
         set(COMPONENT_FINAL_LIB_RELEASE ${COMPONENT_STATIC_LIB_RELEASE})
     else()
@@ -483,7 +493,7 @@ elseif(UNIX)
 
     # --- Exact/Static Library Linking for IntegrationLib (Release) ---
     # 1. Search for the exact library or static library
-    find_library(INTEGRATIONLIB_STATIC_LIB_RELEASE NAMES "libIntegrationLib.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
+    find_library(INTEGRATIONLIB_STATIC_LIB_RELEASE NAMES "libIntegrationLib.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
     if(INTEGRATIONLIB_STATIC_LIB_RELEASE)
         set(INTEGRATIONLIB_FINAL_LIB_RELEASE ${INTEGRATIONLIB_STATIC_LIB_RELEASE})
     else()
@@ -491,37 +501,27 @@ elseif(UNIX)
         set(INTEGRATIONLIB_FINAL_LIB_RELEASE IntegrationLib)
     endif()
 
-    # --- Exact/Static Library Linking for CommonGUIDLL (Release) ---
+    # --- Exact/Static Library Linking for DisplayImage (Release) ---
     # 1. Search for the exact library or static library
-    find_library(COMMONGUIDLL_STATIC_LIB_RELEASE NAMES "libCommonGUIDLL.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
-    if(COMMONGUIDLL_STATIC_LIB_RELEASE)
-        set(COMMONGUIDLL_FINAL_LIB_RELEASE ${COMMONGUIDLL_STATIC_LIB_RELEASE})
+    find_library(DISPLAYIMAGE_STATIC_LIB_RELEASE NAMES "libDisplayImage.a" PATHS "../../Lib/Release" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "../")
+    if(DISPLAYIMAGE_STATIC_LIB_RELEASE)
+        set(DISPLAYIMAGE_FINAL_LIB_RELEASE ${DISPLAYIMAGE_STATIC_LIB_RELEASE})
     else()
         # Fallback if not found (e.g. system library)
-        set(COMMONGUIDLL_FINAL_LIB_RELEASE CommonGUIDLL)
-    endif()
-
-    # --- Exact/Static Library Linking for ServiceLib (Release) ---
-    # 1. Search for the exact library or static library
-    find_library(SERVICELIB_STATIC_LIB_RELEASE NAMES "libServiceLib.a" PATHS "../../Lib/Release" "../" "$ENV{HOME}/OpenAA-OtherLibrary/OpenXLSX/OpenXLSX/lib" "$ENV{HOME}/OpenAA-OtherLibrary/LibXLSXWriter/libxlsxwriter/lib")
-    if(SERVICELIB_STATIC_LIB_RELEASE)
-        set(SERVICELIB_FINAL_LIB_RELEASE ${SERVICELIB_STATIC_LIB_RELEASE})
-    else()
-        # Fallback if not found (e.g. system library)
-        set(SERVICELIB_FINAL_LIB_RELEASE ServiceLib)
+        set(DISPLAYIMAGE_FINAL_LIB_RELEASE DisplayImage)
     endif()
 
     target_link_libraries(${PROJECT_NAME} PRIVATE
         $<$<CONFIG:Release>:-Wl,--start-group>
+        $<$<CONFIG:Release>:${SERVICELIB_FINAL_LIB_RELEASE}>
+        $<$<CONFIG:Release>:${COMMONGUIDLL_FINAL_LIB_RELEASE}>
         $<$<CONFIG:Release>:${XLSXWRITER_FINAL_LIB_RELEASE}>
-        $<$<CONFIG:Release>:${SERVICEEXECUTIONEDITOR_FINAL_LIB_RELEASE}>
-        $<$<CONFIG:Release>:${DISPLAYIMAGE_FINAL_LIB_RELEASE}>
-        $<$<CONFIG:Release>:${OPENXLSX_FINAL_LIB_RELEASE}>
         $<$<CONFIG:Release>:${EDITGUILIB_FINAL_LIB_RELEASE}>
+        $<$<CONFIG:Release>:${OPENXLSX_FINAL_LIB_RELEASE}>
+        $<$<CONFIG:Release>:${SERVICEEXECUTIONEDITOR_FINAL_LIB_RELEASE}>
         $<$<CONFIG:Release>:${COMPONENT_FINAL_LIB_RELEASE}>
         $<$<CONFIG:Release>:${INTEGRATIONLIB_FINAL_LIB_RELEASE}>
-        $<$<CONFIG:Release>:${COMMONGUIDLL_FINAL_LIB_RELEASE}>
-        $<$<CONFIG:Release>:${SERVICELIB_FINAL_LIB_RELEASE}>
+        $<$<CONFIG:Release>:${DISPLAYIMAGE_FINAL_LIB_RELEASE}>
         $<$<CONFIG:Release>:-Wl,--end-group>
     )
 endif()
@@ -550,12 +550,12 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../${PROJECT_NAME}" AND IS_DIRECTORY "
 endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    Qt6::Core
+    Qt6::Widgets
+    Qt6::Sql
     Qt6::Core5Compat
     Qt6::Gui
-    Qt6::Widgets
     Qt6::Network
-    Qt6::Sql
+    Qt6::Core
 )
 
 # === Additional Custom Settings ===
@@ -575,10 +575,15 @@ target_link_directories(${PROJECT_NAME} PRIVATE
 
 target_compile_options(${PROJECT_NAME} PRIVATE
     -fsigned-char
+    -O0
+    -g
+    -fsanitize=address
+    -fno-omit-frame-pointer
 )
 
 target_link_options(${PROJECT_NAME} PRIVATE
     "-Wl,--no-undefined"
+    "-fsanitize=address"
 )
 
     # --- Exact/Static Library Linking for ForWindows ---
