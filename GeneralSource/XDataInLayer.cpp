@@ -5306,20 +5306,42 @@ void	LayersBase::BroadcastInspectionNumber(void)
 
 bool	LayersBase::IsDoneCompressed(void)
 {
-	if(GetParamGlobal()->GetMaxStrategyCount()<=1){
-		for(int page=0;page<GetPageNumb();page++){
-			if(GetPageData(page)->IsDoneCompressed()==false){
-				return false;
-			}
+	IntList	PhaseCodes;
+	int	ModePhase=GetParamGlobal()->ModePhaseOutputResult;
+	if(ModePhase==-3 || ModePhase==-2){
+		for(int phase=0;phase<GetPhaseNumb();phase++){
+			PhaseCodes.Add(phase);
 		}
 	}
-	else{
-		IntList PageList;
-		GetParamGlobal()->GetStrategyPage(GetCurrentStrategicNumber(),PageList);
-		for(IntClass *s=PageList.GetFirst();s!=NULL;s=s->GetNext()){
-			int	page=s->GetValue();
-			if(GetPageData(page)->IsDoneCompressed()==false){
-				return false;
+	else if(ModePhase==-1){
+		GetCurrentPhaseFromScanPhase(PhaseCodes);
+	}
+	else if(0<=ModePhase && ModePhase<GetPhaseNumb()){
+		PhaseCodes.Add(ModePhase);
+	}
+
+	for(IntClass *ph=PhaseCodes.GetFirst();ph!=NULL;ph=ph->GetNext()){
+		PageDataInOnePhase	*Ph=GetPageDataPhase(ph->GetValue());
+		if(Ph==NULL){
+			continue;
+		}
+		if(GetParamGlobal()->GetMaxStrategyCount()<=1){
+			for(int page=0;page<GetPageNumb();page++){
+				DataInPage	*Pg=Ph->GetPageData(page);
+				if(Pg!=NULL && Pg->IsDoneCompressed()==false){
+					return false;
+				}
+			}
+		}
+		else{
+			IntList PageList;
+			GetParamGlobal()->GetStrategyPage(GetCurrentStrategicNumber(),PageList);
+			for(IntClass *s=PageList.GetFirst();s!=NULL;s=s->GetNext()){
+				int	page=s->GetValue();
+				DataInPage	*Pg=Ph->GetPageData(page);
+				if(Pg!=NULL && Pg->IsDoneCompressed()==false){
+					return false;
+				}
 			}
 		}
 	}

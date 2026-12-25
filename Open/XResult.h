@@ -310,6 +310,7 @@ public:
 	void	CopyImageFromTarget(DataInPage *PData);
 	//void	CaptureRawImage(void);
 	bool	CompressImage(DataInPage *PData,int quality);
+	void	ClearCompressedData(void);
 	bool	IsOverlapped(const FlexArea &Area)	const;
 	void	MoveTo(int dx,int dy);
 
@@ -1085,7 +1086,7 @@ class	NGImageContainerInPage final : public NPList<NGImageContainerInPage> , pub
 	ErrorGroupPack			ErrorGroupData;
 	NPListPack<NGImage>		NGImageStockker;
 	int		GlobalPage;
-	bool	Compressed;
+	volatile	bool	Compressed;
 	NGImageContainerInPhase	*Parent;
 public:
 	QReadWriteLock	NGImageAccessor;
@@ -1095,7 +1096,7 @@ public:
 	explicit	NGImageContainerInPage(NGImageContainerInPhase *parent 
 										,int globalPage,LayersBase *base)
 							:ServiceForLayers(base),Parent(parent)
-							{	GlobalPage=globalPage;	Compressed=false;	}
+							{	GlobalPage=globalPage;	Compressed=true;	}
 	NGImageContainerInPage(const NGImageContainerInPage &src);
 	~NGImageContainerInPage(void);
 
@@ -1155,7 +1156,8 @@ public:
 	void	ClearAll(void);
 	virtual	ExeResult	ExecuteInitialAfterEdit	(int ExeID);
 	bool	IsResultOK(int page)			const;
-	ResultInspection	*GetParent(void)	const	{	return Parent;	}
+	ResultInspection	*GetParent(void)	const		{	return Parent;	}
+	void				SetParent(ResultInspection *p)	{	Parent=p;		}
 
 	bool	SaveNGImage(QIODevice *f ,int localPage);
 	bool	SaveNGImage(const FlexArea &OverlappedArea

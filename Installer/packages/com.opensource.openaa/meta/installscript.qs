@@ -52,6 +52,62 @@ function toUtf16LeBase64(str) {
     return base64FromBytes(bytes);
 }
 
+function fromUtf8Base64(b64) {
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var clean = String(b64 || "").replace(/[^A-Za-z0-9+/]/g, "");
+    var bytes = [];
+    for (var i = 0; i < clean.length; i += 4) {
+        var c0 = chars.indexOf(clean.charAt(i));
+        var c1 = chars.indexOf(clean.charAt(i + 1));
+        var c2 = (i + 2 < clean.length) ? chars.indexOf(clean.charAt(i + 2)) : -1;
+        var c3 = (i + 3 < clean.length) ? chars.indexOf(clean.charAt(i + 3)) : -1;
+        if (c0 < 0 || c1 < 0) break;
+        bytes.push((c0 << 2) | (c1 >> 4));
+        if (c2 >= 0) bytes.push(((c1 & 15) << 4) | (c2 >> 2));
+        if (c3 >= 0) bytes.push(((c2 & 3) << 6) | c3);
+    }
+    var out = "";
+    for (var j = 0; j < bytes.length; ) {
+        var b0 = bytes[j++];
+        if (b0 < 0x80) {
+            out += String.fromCharCode(b0);
+        } else if ((b0 & 0xe0) === 0xc0 && j < bytes.length) {
+            var b1 = bytes[j++];
+            out += String.fromCharCode(((b0 & 0x1f) << 6) | (b1 & 0x3f));
+        } else if ((b0 & 0xf0) === 0xe0 && j + 1 < bytes.length) {
+            var b1 = bytes[j++];
+            var b2 = bytes[j++];
+            out += String.fromCharCode(((b0 & 0x0f) << 12) | ((b1 & 0x3f) << 6) | (b2 & 0x3f));
+        } else if ((b0 & 0xf8) === 0xf0 && j + 2 < bytes.length) {
+            var b1 = bytes[j++];
+            var b2 = bytes[j++];
+            var b3 = bytes[j++];
+            var cp = ((b0 & 0x07) << 18) | ((b1 & 0x3f) << 12) | ((b2 & 0x3f) << 6) | (b3 & 0x3f);
+            cp -= 0x10000;
+            out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff));
+        }
+    }
+    return out;
+}
+
+var _cachedHomeDir = null;
+function getSafeHomeDir() {
+    if (_cachedHomeDir !== null) return _cachedHomeDir;
+    if (isWindows()) {
+        var psCmd = "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes([Environment]::GetFolderPath('UserProfile')))";
+        var res = installer.execute("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", psCmd]);
+        if (res && res[1] === 0 && res[0]) {
+            var decoded = normalizePath(fromUtf8Base64(res[0].trim()));
+            if (decoded !== "") {
+                _cachedHomeDir = decoded;
+                return _cachedHomeDir;
+            }
+        }
+    }
+    _cachedHomeDir = normalizePath(installer.value("HomeDir"));
+    return _cachedHomeDir;
+}
+
 function psQuote(s) {
     return "'" + String(s || "").replace(/'/g, "''") + "'";
 }
@@ -112,7 +168,7 @@ function cleanupOldInstallMetadata(dirPath) {
 Component.prototype.installerLoaded = function() {
     if (!installer.isInstaller()) return;
 
-    var homeDir = normalizePath(installer.value("HomeDir"));
+    var homeDir = getSafeHomeDir();
     var sep = isWindows() ? "\\" : "/";
 
     var defaultTargetDir = isWindows() ? "C:\\OpenAA" : (homeDir + "/OpenAA");
@@ -334,7 +390,7 @@ function buildWindowsFinalizeScript(targetDir, dbDir, setDir, overwriteDB, homeD
     s += "    $Shortcut.IconLocation = $resolvedIcon\r\n";
     s += "    $Shortcut.Save()\r\n";
     s += "}\r\n";
-    s += "$qParam = 'Q' + $SettingDir\r\n";
+    s += "$qParam = '\"Q' + $SettingDir + '\"'\r\n";
     s += "$senarioFiles = Get-ChildItem -Path $InstallDir -Filter 'Senario*.gui' -File\r\n";
     s += "foreach ($sFile in $senarioFiles) {\r\n";
     s += "    $num = if ($sFile.BaseName -match '^Senario(\\d+)') { $matches[1] } else { $sFile.BaseName.Substring(7) }\r\n";
@@ -935,7 +991,7 @@ function buildLinuxRootSetupScript() {
 Component.prototype.createOperations = function() {
     cleanupOldInstallMetadata(installer.value("TargetDir"));
 
-    var homeDir = normalizePath(installer.value("HomeDir"));
+    var homeDir = getSafeHomeDir();
     var sep = isWindows() ? "\\" : "/";
 
     var dbDir = isWindows() ? "C:\\Data" : (homeDir + "/Data");
@@ -1050,7 +1106,7 @@ Component.prototype.onInstallationFinished = function() {
     if (!installer.isInstaller()) return;
 
     var targetDir = normalizePath(installer.value("TargetDir"));
-    var homeDir = normalizePath(installer.value("HomeDir"));
+    var homeDir = getSafeHomeDir();
     var sep = isWindows() ? "\\" : "/";
 
     var dbDir = installer.value("OpenAA_DbDir", isWindows() ? "C:\\Data" : (homeDir + "/Data"));

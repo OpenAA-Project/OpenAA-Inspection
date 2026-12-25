@@ -18,6 +18,9 @@
 
 #include "XTypeDef.h"
 #include <time.h>
+#include <QHash>
+#include <QList>
+#include <QMetaObject>
 #include "XWriteResultThread.h"
 #include "XDataInLayer.h"
 #include "XResultDLLManager.h"
@@ -27,6 +30,198 @@
 #include "XDateTime.h"
 #include "XGUIFormBase.h"
 #include "XLogOut.h"
+
+namespace {
+
+struct WriteStateRegistry
+{
+	QMutex	Mutex;
+	QHash<ResultInspection *,int>	CommonBusyCount;
+	QHash<SlaveOutputResultQueueLeaf *,ResultInspection *>	ActiveSlaveLeaves;
+};
+
+static WriteStateRegistry &GetWriteStateRegistry(void)
+{
+	static WriteStateRegistry	Registry;
+	return Registry;
+}
+
+static void SetCommonWriteBusy(ResultInspection *res,bool busy)
+{
+	if(res==NULL){
+		return;
+	}
+	WriteStateRegistry	&reg=GetWriteStateRegistry();
+	reg.Mutex.lock();
+	if(busy==true){
+		reg.CommonBusyCount[res]+=1;
+	}
+	else{
+		QHash<ResultInspection *,int>::iterator	it=reg.CommonBusyCount.find(res);
+		if(it!=reg.CommonBusyCount.end()){
+			it.value()-=1;
+			if(it.value()<=0){
+				reg.CommonBusyCount.erase(it);
+			}
+		}
+	}
+	reg.Mutex.unlock();
+}
+
+static void RegisterSlaveWriteLeaf(SlaveOutputResultQueueLeaf *leaf)
+{
+	if(leaf==NULL || leaf->RBase==NULL){
+		return;
+	}
+	WriteStateRegistry	&reg=GetWriteStateRegistry();
+	reg.Mutex.lock();
+	reg.ActiveSlaveLeaves.insert(leaf,leaf->RBase);
+	reg.Mutex.unlock();
+}
+
+static bool UnregisterSlaveWriteLeaf(SlaveOutputResultQueueLeaf *leaf)
+{
+	if(leaf==NULL){
+		return false;
+	}
+	WriteStateRegistry	&reg=GetWriteStateRegistry();
+	reg.Mutex.lock();
+	QHash<SlaveOutputResultQueueLeaf *,ResultInspection *>::iterator	it=reg.ActiveSlaveLeaves.find(leaf);
+	if(it==reg.ActiveSlaveLeaves.end()){
+		reg.Mutex.unlock();
+		return false;
+	}
+	ResultInspection	*res=it.value();
+	reg.ActiveSlaveLeaves.erase(it);
+	bool	hasRemaining=false;
+	if(res!=NULL){
+		for(QHash<SlaveOutputResultQueueLeaf *,ResultInspection *>::const_iterator	cit=reg.ActiveSlaveLeaves.constBegin()
+			;cit!=reg.ActiveSlaveLeaves.constEnd()
+			;++cit){
+			if(cit.value()==res){
+				hasRemaining=true;
+				break;
+			}
+		}
+	}
+	reg.Mutex.unlock();
+	return (res!=NULL && hasRemaining==false);
+}
+
+static bool IsResultWriteBusy(ResultInspection *res)
+{
+	if(res==NULL){
+		return false;
+	}
+	WriteStateRegistry	&reg=GetWriteStateRegistry();
+	reg.Mutex.lock();
+	bool	busy=(reg.CommonBusyCount.value(res,0)>0);
+	if(busy==false){
+		for(QHash<SlaveOutputResultQueueLeaf *,ResultInspection *>::const_iterator	cit=reg.ActiveSlaveLeaves.constBegin()
+			;cit!=reg.ActiveSlaveLeaves.constEnd()
+			;++cit){
+			if(cit.value()==res){
+				busy=true;
+				break;
+			}
+		}
+	}
+	reg.Mutex.unlock();
+	return busy;
+}
+
+class CommonWriteBusyGuard
+{
+	QList<ResultInspection *>	Items;
+public:
+	void Add(ResultInspection *res)
+	{
+		if(res!=NULL){
+			SetCommonWriteBusy(res,true);
+			Items.append(res);
+		}
+	}
+	~CommonWriteBusyGuard(void)
+	{
+		for(int i=0;i<Items.count();i++){
+			SetCommonWriteBusy(Items[i],false);
+		}
+	}
+};
+
+static bool ShouldWaitForCompression(LayersBase *base)
+{
+	if(base==NULL || base->GetParamGlobal()==NULL || base->GetParamComm()==NULL){
+		return false;
+	}
+	if(base->GetParamGlobal()->ModeCompressNGImage==false){
+		return false;
+	}
+	if(base->GetParamComm()->Mastered==true){
+		return (base->GetParamComm()->ConnectedPCNumb==0);
+	}
+	return (base->GetParamComm()->GetLocalCameraNumb(base->GetParamComm()->ThisComputerID)!=0);
+}
+
+static bool WaitForResultCompressed(LayersBase *mainBase
+									,ResultInspection *res
+									,const volatile bool *cmdFinish
+									,volatile bool *slaveCmdFinish=NULL)
+{
+	if(mainBase==NULL || res==NULL || res->GetLayersBase()==NULL){
+		return true;
+	}
+	if(ShouldWaitForCompression(res->GetLayersBase())==false){
+		return true;
+	}
+	if(res->GetNGImageCount()==0){
+		return true;
+	}
+
+	const DWORD	startMs=GetComputerMiliSec();
+	bool	loggedWarning=false;
+	while(res->IsDoneCompressed()==false){
+		if(mainBase->GetOnTerminating()==true
+		|| res->GetLayersBase()->GetOnTerminating()==true
+		|| (cmdFinish!=NULL && *cmdFinish==true)){
+			if(slaveCmdFinish!=NULL){
+				*slaveCmdFinish=true;
+			}
+			return false;
+		}
+		if(loggedWarning==false && (GetComputerMiliSec()-startMs)>=60000){
+			loggedWarning=true;
+			if(mainBase->GetLogCreater()!=NULL){
+				mainBase->GetLogCreater()->PutLogA1(__LINE__
+					,"WaitForResultCompressed timeout(ms)",(int)res->GetInspectionID());
+			}
+		}
+		QThread::msleep(5);
+	}
+	return true;
+}
+
+static bool WaitForAllCompressed(LayersBase *mainBase
+								,ResultInspection *mainRes
+								,ResultInspectionForStockPointerContainer &shadowResStocks
+								,const volatile bool *cmdFinish
+								,volatile bool *slaveCmdFinish=NULL)
+{
+	if(WaitForResultCompressed(mainBase,mainRes,cmdFinish,slaveCmdFinish)==false){
+		return false;
+	}
+	for(ResultInspectionForStockPointer *sp=shadowResStocks.GetFirst();sp!=NULL;sp=sp->GetNext()){
+		ResultInspection	*sRes=sp->GetResult();
+		if(sRes!=NULL){
+			if(WaitForResultCompressed(mainBase,sRes,cmdFinish,slaveCmdFinish)==false){
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+} // namespace
 
 //=============================================================================================
 ResultStock::ResultStock(LayersBase *base) : ServiceForLayers(base)
@@ -125,12 +320,14 @@ ResultInspection *ResultStock::NeedDeleteResultOnCurrent(void)
 {
 	FlagMutex.lock();
 	ResultInspectionForStock *r=ResultBaseDim.GetItem(CurrentWPoint);
-	bool	enabled,onWrite;
-	GetFlag(r,enabled,onWrite);
-	if(enabled==true || onWrite==true){
-		SetFlag(r ,false,false);
-		FlagMutex.unlock();
-		return r;
+	if(r!=NULL){
+		bool	enabled,onWrite;
+		GetFlag(r,enabled,onWrite);
+		if((enabled==true || onWrite==true) && IsResultWriteBusy(r)==false){
+			SetFlag(r ,false,false);
+			FlagMutex.unlock();
+			return r;
+		}
 	}
 	FlagMutex.unlock();
 	return NULL;
@@ -141,12 +338,14 @@ ResultInspection *ResultStock::NeedDeleteResult(void)
 	FlagMutex.lock();
 	for(int i=0;i<AllocatedNumb;i++){
 		ResultInspectionForStock *r=ResultBaseDim.GetItem(i);
-		bool	enabled,onWrite;
-		GetFlag(r,enabled,onWrite);
-		if(enabled==true || onWrite==true){
-			SetFlag(r ,false,false);
-			FlagMutex.unlock();
-			return r;
+		if(r!=NULL){
+			bool	enabled,onWrite;
+			GetFlag(r,enabled,onWrite);
+			if((enabled==true || onWrite==true) && IsResultWriteBusy(r)==false){
+				SetFlag(r ,false,false);
+				FlagMutex.unlock();
+				return r;
+			}
 		}
 	}
 	FlagMutex.unlock();
@@ -187,8 +386,12 @@ bool	ResultStock::SetWriteMode(LayersBase *Base ,ResultInspection &CurrentRes)
 	bool	enabled,onWrite;
 	GetFlag(r,enabled,onWrite);
 	r->SetCriticalError(CurrentRes.GetCriticalError());
-	if(onWrite==true){
+	if(onWrite==true || IsResultWriteBusy(r)==true){
 		r->SetCriticalError(ResultInspection::_ErrorOverflowBuffer);
+		if(GetLayersBase()!=NULL && GetLayersBase()->GetLogCreater()!=NULL){
+			GetLayersBase()->GetLogCreater()->PutLogA1(__LINE__
+				,"ResultStock::SetWriteMode overflow(busy)",(int)r->GetInspectionID());
+		}
 	}
 	SetFlag(r ,true,false);
 
@@ -217,8 +420,12 @@ bool	ResultStock::SetWriteModeForce(LayersBase *Base ,ResultInspection &CurrentR
 	bool	enabled,onWrite;
 	GetFlag(r,enabled,onWrite);
 	r->SetCriticalError(CurrentRes.GetCriticalError());
-	if(onWrite==true){
+	if(onWrite==true || IsResultWriteBusy(r)==true){
 		r->SetCriticalError(ResultInspection::_ErrorOverflowBuffer);
+		if(GetLayersBase()!=NULL && GetLayersBase()->GetLogCreater()!=NULL){
+			GetLayersBase()->GetLogCreater()->PutLogA1(__LINE__
+				,"ResultStock::SetWriteModeForce overflow(busy)",(int)r->GetInspectionID());
+		}
 	}
 	SetFlag(r ,true,false);
 	r->SetShouldWriteResult(true);
@@ -512,7 +719,7 @@ int		ResultStock::GetStockedCountToWrite(void)
 	for(ResultInspectionForStock *e=ResultBaseDim.GetFirst();e!=NULL;e=e->GetNext()){
 		bool	enabled,onWrite;
 		GetFlag(e,enabled,onWrite);
-		if(onWrite==true){
+		if(onWrite==true || IsResultWriteBusy(e)==true){
 			N++;
 		}
 	}
@@ -774,14 +981,34 @@ void	SlaveWriteThread::WriteLoop(void)
 {
 	SlaveWriteQueueMutex.lock();
 	SlaveOutputResultQueueLeaf	*WSlave=SlaveWriteQueue.GetFirst();
-	SlaveWriteQueue.RemoveList(WSlave);
+	if(WSlave!=NULL){
+		SlaveWriteQueue.RemoveList(WSlave);
+	}
 	SlaveWriteQueueMutex.unlock();
 
 	if(WSlave!=NULL){
+		if(ShouldWaitForCompression(GetLayersBase())==true){
+			if(WaitForResultCompressed(GetLayersBase(),WSlave->RBase,&CmdFinish)==false){
+				UnregisterSlaveWriteLeaf(WSlave);
+				delete	WSlave;
+				return;
+			}
+		}
 		if(GetParamGlobal()->StandardWriteResult==true){
 			WSlave->OutputResultSlave();
 		}
+		const XDateTime	inspectedTime=WSlave->GetInspectedTime();
+		const bool	isLastLeaf=UnregisterSlaveWriteLeaf(WSlave);
 		delete	WSlave;
+		if(isLastLeaf==true){
+			WriteResultThread	*rThread=GetLayersBase()->GetResultThread();
+			if(rThread!=NULL){
+				QMetaObject::invokeMethod(rThread
+										 ,"SignalWroteSlave"
+										 ,Qt::QueuedConnection
+										 ,Q_ARG(XDateTime,inspectedTime));
+			}
+		}
 	}
 	if(GetLayersBase()->GetOnTerminating()==true){
 		return;
@@ -789,6 +1016,10 @@ void	SlaveWriteThread::WriteLoop(void)
 }
 void	SlaveWriteThread::Push(SlaveOutputResultQueueLeaf  *W)
 {
+	if(W==NULL){
+		return;
+	}
+	RegisterSlaveWriteLeaf(W);
 	SlaveWriteQueueMutex.lock();
 	SlaveWriteQueue.AppendList(W);
 	SlaveWriteQueueMutex.unlock();
@@ -817,10 +1048,23 @@ WriteResultThread::WriteResultThread(LayersBase *base ,bool StartThreadWriteMode
 }
 WriteResultThread::~WriteResultThread(void)
 {
+	SlaveOutputResultQueueMutex.lock();
+	for(SlaveOutputResultQueueLeaf *w=SlaveOutputResultQueue.GetFirst();w!=NULL;w=w->GetNext()){
+		UnregisterSlaveWriteLeaf(w);
+	}
+	SlaveOutputResultQueueMutex.unlock();
+
 	if(SlaveWriteThreadInst!=NULL){
 		SlaveWriteThreadInst->CmdFinish=true;
-		SlaveWriteThreadInst->wait(2000);
-		SlaveWriteThreadInst->terminate();
+		if(SlaveWriteThreadInst->wait(2000)==false){
+			SlaveWriteThreadInst->terminate();
+			SlaveWriteThreadInst->wait(500);
+		}
+		SlaveWriteThreadInst->SlaveWriteQueueMutex.lock();
+		for(SlaveOutputResultQueueLeaf *w=SlaveWriteThreadInst->SlaveWriteQueue.GetFirst();w!=NULL;w=w->GetNext()){
+			UnregisterSlaveWriteLeaf(w);
+		}
+		SlaveWriteThreadInst->SlaveWriteQueueMutex.unlock();
 		SlaveWriteThreadInst->deleteLater();
 		SlaveWriteThreadInst=NULL;
 	}
@@ -988,23 +1232,22 @@ void WriteResultThread::run()
 			if(Mastered==true && GetParamGlobal()->StandardWriteResult==true){
 				if(EnabledStockedWrite==false || ForceWriteFlag==true){
 					W=ResultCache->GetOldestAndClear();
-					if(W!=NULL && W->GetLayersBase()->GetResultDLLBase()->UnSavedResult()==false && W->GetShouldWriteResult()==true){
-						if(IsLocalCamera()==true){
-							if(GetParamGlobal()->ModeCompressNGImage==true){
-								while(GetLayersBase()->NeedWaitingForCompress()==true){
-									if(GetLayersBase()->GetOnTerminating()==true){
-										SlaveWriteThreadInst	->CmdFinish=true;
-										return;
-									}
-									msleep(10);
-								}
-							}
-						}
-						//if(GetParamComm()->ConnectedPCNumb==0){
-						//	ResultCache->SetFlag(W ,true,true);
-						//}
+					if(W!=NULL
+					&& W->GetLayersBase()->GetResultDLLBase()!=NULL
+					&& W->GetLayersBase()->GetResultDLLBase()->UnSavedResult()==false
+					&& W->GetShouldWriteResult()==true){
+						CommonWriteBusyGuard	busyGuard;
+						busyGuard.Add(W);
 						ResultInspectionForStockPointerContainer	ShadowResStocks;
 						GetLayersBase()->WriteResultShadowForceWriteCommon(ShadowResStocks);
+						for(ResultInspectionForStockPointer *sp=ShadowResStocks.GetFirst();sp!=NULL;sp=sp->GetNext()){
+							busyGuard.Add(sp->GetResult());
+						}
+						if(ShouldWaitForCompression(GetLayersBase())==true){
+							if(WaitForAllCompressed(GetLayersBase(),W,ShadowResStocks,&CmdFinish,&SlaveWriteThreadInst->CmdFinish)==false){
+								return;
+							}
+						}
 						if(W->GetLayersBase()->GetResultDLLBase()->OutputResultCommon(W,ShadowResStocks)==false){
 							W->SetCriticalError(ResultInspection::_ErrorCantWrite);
 						}
@@ -1016,20 +1259,22 @@ void WriteResultThread::run()
 				else if(EnabledStockedWrite==true){
 					//W=ResultCache->SearchOnMask(IDMaskMode10Base,IDMaskBit,IDtoWriteOut);
 					W=ResultCache->SearchOnWrite();	//Find oldest Result(Enable==true && OnWrite==true)	, and set false 
-					if(W!=NULL && W->GetLayersBase()->GetResultDLLBase()->UnSavedResult()==false && W->GetShouldWriteResult()==true){
-						if(IsLocalCamera()==true){
-							if(GetParamGlobal()->ModeCompressNGImage==true){
-								while(GetLayersBase()->NeedWaitingForCompress()==true){
-									if(GetLayersBase()->GetOnTerminating()==true){
-										SlaveWriteThreadInst	->CmdFinish=true;
-										return;
-									}
-									msleep(10);
-								}
-							}
-						}
+					if(W!=NULL
+					&& W->GetLayersBase()->GetResultDLLBase()!=NULL
+					&& W->GetLayersBase()->GetResultDLLBase()->UnSavedResult()==false
+					&& W->GetShouldWriteResult()==true){
+						CommonWriteBusyGuard	busyGuard;
+						busyGuard.Add(W);
 						ResultInspectionForStockPointerContainer	ShadowResStocks;
 						GetLayersBase()->WriteResultShadowStockedWriteCommon(ShadowResStocks);
+						for(ResultInspectionForStockPointer *sp=ShadowResStocks.GetFirst();sp!=NULL;sp=sp->GetNext()){
+							busyGuard.Add(sp->GetResult());
+						}
+						if(ShouldWaitForCompression(GetLayersBase())==true){
+							if(WaitForAllCompressed(GetLayersBase(),W,ShadowResStocks,&CmdFinish,&SlaveWriteThreadInst->CmdFinish)==false){
+								return;
+							}
+						}
 						if(W->GetLayersBase()->GetResultDLLBase()->OutputResultCommon(W,ShadowResStocks)==false){
 							W->SetCriticalError(ResultInspection::_ErrorCantWrite);
 						}
@@ -1061,16 +1306,15 @@ void WriteResultThread::run()
 								W->SetDeliveredInfo(a->DeliveredInfo);
 							}
 							delete	a;
-							if(W!=NULL && W->GetLayersBase()->GetResultDLLBase()->UnSavedResult()==false && W->GetShouldWriteResult()==true){
-								if(IsLocalCamera()==true){
-									if(GetParamGlobal()->ModeCompressNGImage==true){
-										while(GetLayersBase()->NeedWaitingForCompress()==true){
-											if(GetLayersBase()->GetOnTerminating()==true){
-												SlaveWriteThreadInst	->CmdFinish=true;
-												return;
-											}
-											msleep(10);
-										}
+							if(W!=NULL
+							&& W->GetLayersBase()->GetResultDLLBase()!=NULL
+							&& W->GetLayersBase()->GetResultDLLBase()->UnSavedResult()==false
+							&& W->GetShouldWriteResult()==true){
+								CommonWriteBusyGuard	busyGuard;
+								busyGuard.Add(W);
+								if(ShouldWaitForCompression(GetLayersBase())==true){
+									if(WaitForResultCompressed(GetLayersBase(),W,&CmdFinish,&SlaveWriteThreadInst->CmdFinish)==false){
+										return;
 									}
 								}
 								ResultInspectionForStockPointerContainer	ShadowResStocks;
@@ -1087,20 +1331,6 @@ void WriteResultThread::run()
 			}
 			SlaveOutputResultQueueLeaf	*WSlave;
 			while((WSlave=PopSlaveOutputResultQueueLeaf())!=NULL){
-				if(IsLocalCamera()==true){
-					if(GetParamGlobal()->ModeCompressNGImage==true){
-						while(GetLayersBase()->NeedWaitingForCompress()==true){
-							if(GetLayersBase()->GetOnTerminating()==true){
-								SlaveWriteThreadInst	->CmdFinish=true;
-								return;
-							}
-							msleep(10);
-						}
-					}
-				}
-				//WSlave->OutputResultSlave();
-				emit	SignalWroteSlave(WSlave->GetInspectedTime());
-				//emit	SignalOutputResultSlave(WSlave);
 				SlaveWriteThreadInst	->Push(WSlave);
 			}
 
@@ -1127,7 +1357,10 @@ void WriteResultThread::run()
 }
 void	WriteResultThread::PushSlaveWriteThread(SlaveOutputResultQueueLeaf	*WSlave)
 {
-	SlaveWriteThreadInst->Push(WSlave);
+	if(WSlave!=NULL){
+		RegisterSlaveWriteLeaf(WSlave);
+		SlaveWriteThreadInst->Push(WSlave);
+	}
 }
 
 
@@ -1142,10 +1375,10 @@ void	WriteResultThread::FlushWaitForWrite(void)
 		if(GetParamGlobal()->StandardWriteResult==true){
 			time_t	St=time(NULL);
 			if(EnabledStockedWrite==false || ForceWriteFlag==true){
-				while(GetStockedCount()!=0){
-					int	N=GetStockedCount();
+				while(GetStockedCount()!=0 || GetStockedCountToWrite()!=0){
+					int	N=GetStockedCount()+GetStockedCountToWrite();
 					for(time_t	t=time(NULL);time(NULL)-t<3;){
-						if(N!=GetStockedCount()){
+						if(N!=(GetStockedCount()+GetStockedCountToWrite())){
 							break;
 						}
 						msleep(100);
@@ -1177,10 +1410,10 @@ void	WriteResultThread::FlushWaitForWrite(void)
 		if(GetParamGlobal()->StandardWriteResult==true){
 			time_t	St=time(NULL);
 			if(EnabledStockedWrite==false || ForceWriteFlag==true){
-				while(GetStockedCount()!=0){
-					int	N=GetStockedCount();
+				while(GetStockedCount()!=0 || GetStockedCountToWrite()!=0){
+					int	N=GetStockedCount()+GetStockedCountToWrite();
 					for(time_t	t=time(NULL);time(NULL)-t<3;){
-						if(N!=GetStockedCount()){
+						if(N!=(GetStockedCount()+GetStockedCountToWrite())){
 							break;
 						}
 						msleep(100);
@@ -1266,6 +1499,10 @@ int		WriteResultThread::GetStockedCountToWrite(void)
 
 void	WriteResultThread::PushSlaveCommand(SlaveOutputResultQueueLeaf *W)
 {
+	if(W==NULL){
+		return;
+	}
+	RegisterSlaveWriteLeaf(W);
 	SlaveOutputResultQueueMutex.lock();
 	SlaveOutputResultQueue.AppendList(W);
 	SlaveOutputResultQueueMutex.unlock();
@@ -1274,7 +1511,9 @@ SlaveOutputResultQueueLeaf	*WriteResultThread::PopSlaveOutputResultQueueLeaf(voi
 {
 	SlaveOutputResultQueueMutex.lock();
 	SlaveOutputResultQueueLeaf	*W=SlaveOutputResultQueue.GetFirst();
-	SlaveOutputResultQueue.RemoveList(W);
+	if(W!=NULL){
+		SlaveOutputResultQueue.RemoveList(W);
+	}
 	SlaveOutputResultQueueMutex.unlock();
 	return W;
 }

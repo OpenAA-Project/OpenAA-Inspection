@@ -17,7 +17,6 @@
  */
 
 
-
 //---------------------------------------------------------------------------
 
 #include "XDataInLayer.h"
@@ -752,9 +751,7 @@ ExeResult	DataInExecuter::ExecuteProcessingRevived(int ExeID)
 				}
 			}while(RetryMode==true);
 			
-			for(int page=0;page<iPageNumb;page++){
-				CurrentResultForCalc->CalcNGCounterAgain();
-			}
+			CurrentResultForCalc->CalcNGCounterAgain();
 		}
 		if(LBase->GetGeneralStocker()!=NULL){
 			LBase->GetGeneralStocker()->ExecuteProcessingRevivedPost(ExeID,CurrentResultForCalc);
@@ -793,13 +790,22 @@ ExeResult	DataInExecuter::ExecutePostProcessing	(int ExeID)
 
 		//if(GetEntryPoint()->IsMasterPC()==false && GetParamComm()->GetConnectedPCNumb()==0){
 		if(GetEntryPoint()->IsMasterPC()==false || GetParamComm()->GetConnectedPCNumb()==0){
-			if(CurrentResultForCalc->GetNGCount()>=LBase->GetParamGlobal()->MaxNGCountsPerCam){
-				CurrentResultForCalc->SetMaxErrorBreak(true);
+			bool	bMaxError=(CurrentResultForCalc->GetNGCount()>=LBase->GetParamGlobal()->MaxNGCountsPerCam);
+			if(bMaxError==false){
+				for(int Page=0;Page<GetPageNumb();Page++){
+					if(LBase->GetPageData(Page)->GetNGCounter()>LBase->GetParamGlobal()->MaxNGCountsPerCam){
+						bMaxError=true;
+						break;
+					}
+				}
 			}
-			else{
-				CurrentResultForCalc->SetMaxErrorBreak(false);
-			}
-			if(GetComputerMiliSec()-StartInspectionTimeMilisec>=LBase->GetParamGlobal()->MaxInspectMilisec){
+			CurrentResultForCalc->SetMaxErrorBreak(bMaxError);
+
+			// ExecuteProcessing 側と同一の基準時刻（LayersBase::StartInspectionTimeMilisec）でもチェックする
+			DWORD	NowMilisec=GetComputerMiliSec();
+			DWORD	BaseStartMilisec=LBase->GetStartInspectionTimeMilisec();
+			if((NowMilisec-StartInspectionTimeMilisec>=LBase->GetParamGlobal()->MaxInspectMilisec)
+			|| (BaseStartMilisec!=0 && (NowMilisec-BaseStartMilisec>=LBase->GetParamGlobal()->MaxInspectMilisec))){
 				CurrentResultForCalc->SetTimeOutBreak(true);
 			}
 			else{

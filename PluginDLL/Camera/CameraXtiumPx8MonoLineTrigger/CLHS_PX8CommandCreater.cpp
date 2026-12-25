@@ -210,8 +210,9 @@ bool	CLHS_PX8Setting::StoreToCam(featureCtrl *f)
 	if(f->setFeatureValue(featureCtrl::EN_SensorScanDirection, TDIDirection)==false)
 		return false;
 
-	//if(f->setFeatureValue(featureCtrl::EN_GainExtended, "Enable")==false)
-	//	return false;
+	if(f->setFeatureValue("gainExtended", true)==false)
+		return false;
+	::GSleep(200);
 
 	if(f->setFeatureValue(featureCtrl::EN_Gain, GainRed)==false)
 		return false;

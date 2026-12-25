@@ -99,69 +99,38 @@ bool	NGImage::CompressImage(DataInPage *PData ,int quality)
 	png.format = PNG_FORMAT_RGB;
 	uint32_t stride = PNG_IMAGE_ROW_STRIDE(png);
 
-	png_alloc_size_t	memory_bytes;
-
-
-	//int	Res1=png_image_write_to_file(&png, "kaga.png", 0, Buffer, stride, NULL);
-	memory_bytes=AllocatedLinearBuffSize;
+	png_alloc_size_t	memory_bytes=AllocatedLinearBuffSize;
 
 	int	Res2=png_image_write_to_memory(&png, CompressedPtn,
 										&memory_bytes, 0
 										,TmpLinearBuff, stride, NULL);
 
-	PtnByte=memory_bytes;
+	if(Res2==0 && memory_bytes>(png_alloc_size_t)AllocatedLinearBuffSize){
+		// バッファ不足で失敗した場合は必要サイズで再確保してリトライ
+		delete	[]CompressedPtn;
+		CompressedPtn=new BYTE[memory_bytes];
+		memset(&png, 0, sizeof(png));
+		png.version = PNG_IMAGE_VERSION;
+		png.width   = GetWidth();
+		png.height  = GetHeight();
+		png.format  = PNG_FORMAT_RGB;
+		Res2=png_image_write_to_memory(&png, CompressedPtn,
+										&memory_bytes, 0
+										,TmpLinearBuff, stride, NULL);
+	}
 
-
-	/*
-	QImage	Image(GetWidth(),GetHeight(),QImage::Format_RGB32);
-	if(PData->GetLayerNumb()==1 && SrcImage[0]!=NULL){
-		for(int y=0;y<GetHeight();y++){
-			BYTE	*src=SrcImage[0][y];
-			QRgb	*dst=(QRgb *)Image.scanLine(y);
-			for(int x=0;x<GetWidth();x++ ,src++,dst++){
-				*dst=qRgb(*src ,*src ,*src);
-			}
-		}
+	if(Res2!=0){
+		PtnByte=(int32)memory_bytes;
+		SuccessCompress=true;
 	}
-	else if(PData->GetLayerNumb()==2 && SrcImage[0]!=NULL && SrcImage[1]!=NULL){
-		for(int y=0;y<GetHeight();y++){
-			BYTE	*src0=SrcImage[0][y];
-			BYTE	*src1=SrcImage[1][y];
-			QRgb	*dst=(QRgb *)Image.scanLine(y);
-			for(int x=0;x<GetWidth();x++ ,src0++,src1++,dst++){
-				*dst=qRgb(*src0 ,*src0 ,*src1);
-			}
-		}
+	else{
+		PtnByte=0;
+		SuccessCompress=false;
 	}
-	else if(PData->GetLayerNumb()>=3 && SrcImage[0]!=NULL && SrcImage[1]!=NULL && SrcImage[2]!=NULL){
-		for(int y=0;y<GetHeight();y++){
-			BYTE	*src0=SrcImage[0][y];
-			BYTE	*src1=SrcImage[1][y];
-			BYTE	*src2=SrcImage[2][y];
-			QRgb	*dst=(QRgb *)Image.scanLine(y);
-			for(int x=0;x<GetWidth();x++ ,src0++,src1++,src2++,dst++){
-				*dst=qRgb(*src0 ,*src1 ,*src2);
-			}
-		}
-	}
-	else
-		return false;
-	*/
-//	QBuffer	Buff;
-//	Buff.open(QIODevice::ReadWrite);
-//	Image.save(&Buff,/**/"PNG",quality);
-//	PtnByte=Buff.size();
-//	if(CompressedPtn!=NULL){
-//		delete	[]CompressedPtn;
-//	}
-//	CompressedPtn=new BYTE[PtnByte];
-//	Buff.seek(0);
-//	Buff.read((char *)CompressedPtn,PtnByte);
 
 	if(TmpLinearBuff!=TmpLinearBuffDim){
 		delete	[]TmpLinearBuff;
 	}
 
-	SuccessCompress=true;
-	return true;
+	return SuccessCompress;
 }

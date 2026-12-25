@@ -1359,6 +1359,16 @@ NGImage::~NGImage(void)
 	}
 }
 
+void	NGImage::ClearCompressedData(void)
+{
+	if(CompressedPtn!=NULL){
+		delete	[]CompressedPtn;
+		CompressedPtn=NULL;
+	}
+	PtnByte			=0;
+	SuccessCompress	=false;
+}
+
 int		AlarmNGImage=0;
 bool    NGImage::SaveJDT(QIODevice *f,int offsetX, int offsetY)
 {
@@ -2451,6 +2461,18 @@ void	ResultInPageRoot::CalcNGCounterAgain(void)
 }
 DataInPage		*ResultInPageRoot::GetDataInPage(void)	const
 {
+	if(PhaseParent!=NULL && GetLayersBase()!=NULL){
+		PageDataInOnePhase	*Ph=GetLayersBase()->GetPageDataPhase(PhaseParent->GetPhaseCode());
+		if(Ph!=NULL){
+			DataInPage	*Pg=Ph->GetPageData(GetPage());
+			if(Pg!=NULL){
+				return Pg;
+			}
+		}
+	}
+	if(PDataInPage!=NULL){
+		return PDataInPage;
+	}
 	return GetLayersBase()->GetPageData(GetPage());
 }
 
@@ -5362,9 +5384,10 @@ void		NGImageContainerInPage::ClearNGImageData(void)
 	NGImage	*a;
 	while((a=NGImageData.GetFirst())!=NULL){
 		NGImageData.RemoveList(a);
+		a->ClearCompressedData();
 		NGImageStockker.AppendList(a);
 	}
-	Compressed=false;
+	Compressed=true;
 	NGImageAccessor.unlock();
 }
 
@@ -5430,6 +5453,12 @@ NGImageContainerInPage	&NGImageContainerInPage::operator=(const NGImageContainer
 
 bool    NGImageContainerInPage::Save(QIODevice *file)
 {
+	if(GetParamGlobal()!=NULL && GetParamGlobal()->ModeCompressNGImage==true){
+		while(IsDoneCompressed()==false
+		&& (GetLayersBase()==NULL || GetLayersBase()->GetOnTerminating()==false)){
+			GSleep(1);
+		}
+	}
 	NGImageAccessor.lockForRead();
 	int32	N=NGImageData.GetNumber();
 	if(::Save(file,N)==false){
@@ -5454,6 +5483,12 @@ bool    NGImageContainerInPage::Save(QIODevice *file)
 
 bool    NGImageContainerInPage::Save(FileThread *file)
 {
+	if(GetParamGlobal()!=NULL && GetParamGlobal()->ModeCompressNGImage==true){
+		while(IsDoneCompressed()==false
+		&& (GetLayersBase()==NULL || GetLayersBase()->GetOnTerminating()==false)){
+			GSleep(1);
+		}
+	}
 	NGImageAccessor.lockForRead();
 	int32	N=NGImageData.GetNumber();
 	if(file->Save(N)==false){
@@ -5675,11 +5710,17 @@ bool	NGImageContainerInPhase::SaveNGImage(QIODevice *OStr ,int localPage)
 	}
 	NGImageContainerInPage	*s=NGImageInPage.GetItem(localPage);
 	if(s!=NULL){
-		int32	N=s->GetNGImageDataCount();
-		if(::Save(OStr,N)==false){
-			return false;
+		if(GetParamGlobal()->ModeCompressNGImage==true){
+			while(s->IsDoneCompressed()==false){
+				GSleep(1);
+			}
 		}
 		s->NGImageAccessor.lockForRead();
+		int32	N=s->GetNGImageDataCountLockless();
+		if(::Save(OStr,N)==false){
+			s->NGImageAccessor.unlock();
+			return false;
+		}
 		for(NGImage *c=s->GetNGImageDataFirst();c!=NULL;c=c->GetNext()){
 			if(GetParamGlobal()->ModeCompressNGImage==true){
 				if(c->SaveJDT(OStr)==false){
@@ -5719,6 +5760,12 @@ bool	NGImageContainerInPhase::SaveNGImage(const FlexArea &OverlappedArea
 	}
 	NGImageContainerInPage	*s=NGImageInPage.GetItem(localPage);
 	if(s!=NULL){
+		if(PGlobal->ModeCompressNGImage==true){
+			while(s->IsDoneCompressed()==false && GetLayersBase()->GetOnTerminating()==false){
+				GSleep(1);
+			}
+		}
+		s->NGImageAccessor.lockForRead();
 		int32	N=0;
 		for(NGImage *c=s->GetNGImageDataFirst();c!=NULL;c=c->GetNext()){
 			if(c->IsOverlapped(OverlappedArea)==true){
@@ -5726,9 +5773,9 @@ bool	NGImageContainerInPhase::SaveNGImage(const FlexArea &OverlappedArea
 			}
 		}
 		if(::Save(OStr,N)==false){
+			s->NGImageAccessor.unlock();
 			return false;
 		}
-		s->NGImageAccessor.lockForRead();
 		for(NGImage *c=s->GetNGImageDataFirst();c!=NULL;c=c->GetNext()){
 			if(c->IsOverlapped(OverlappedArea)==true){
 				if(PGlobal->ModeCompressNGImage==true){
@@ -5809,11 +5856,17 @@ bool	NGImageContainerInPhase::SaveNGImage(FileThread *OStr ,int localPage)
 	}
 	NGImageContainerInPage	*s=NGImageInPage.GetItem(localPage);
 	if(s!=NULL){
-		int32	N=s->GetNGImageDataCount();
-		if(OStr->Save(N)==false){
-			return false;
+		if(PGlobal->ModeCompressNGImage==true){
+			while(s->IsDoneCompressed()==false){
+				GSleep(1);
+			}
 		}
 		s->NGImageAccessor.lockForRead();
+		int32	N=s->GetNGImageDataCountLockless();
+		if(OStr->Save(N)==false){
+			s->NGImageAccessor.unlock();
+			return false;
+		}
 		for(NGImage *c=s->GetNGImageDataFirst();c!=NULL;c=c->GetNext()){
 			if(PGlobal->ModeCompressNGImage==true){
 				if(c->SaveJDT(OStr)==false){
@@ -5853,11 +5906,22 @@ bool	NGImageContainerInPhase::SaveNGImage(const FlexArea &OverlappedArea
 	}
 	NGImageContainerInPage	*s=NGImageInPage.GetItem(localPage);
 	if(s!=NULL){
-		int32	N=s->GetNGImageDataCount();
-		if(OStr->Save(N)==false){
-			return false;
+		if(PGlobal->ModeCompressNGImage==true){
+			while(s->IsDoneCompressed()==false){
+				GSleep(1);
+			}
 		}
 		s->NGImageAccessor.lockForRead();
+		int32	N=0;
+		for(NGImage *c=s->GetNGImageDataFirst();c!=NULL;c=c->GetNext()){
+			if(c->IsOverlapped(OverlappedArea)==true){
+				N++;
+			}
+		}
+		if(OStr->Save(N)==false){
+			s->NGImageAccessor.unlock();
+			return false;
+		}
 		for(NGImage *c=s->GetNGImageDataFirst();c!=NULL;c=c->GetNext()){
 			if(c->IsOverlapped(OverlappedArea)==true){
 				if(PGlobal->ModeCompressNGImage==true){
@@ -6316,13 +6380,25 @@ void	ResultInspection::InitialForInspection(void)
 	for(IntClass *v=PhaseCodes.GetFirst();v!=NULL;v=v->GetNext()){
 		int	Phase = v->GetValue();
 		NGImageContainerInPhase *ph=NGImageInPhase[Phase];
-		ph->ClearAll();
+		if(ph!=NULL){
+			ph->ClearAll();
+		}
 		ClearTmpRect(Phase);
 	}
 }
 
 void	ResultInspection::MoveResult(ResultInspection &CurrentRes)
 {
+
+	if(GetParamGlobal()!=NULL && GetParamGlobal()->ModeCompressNGImage==true){
+		for(NGImageContainerInPhase *ph=NGImageInPhase.GetFirst();ph!=NULL;ph=ph->GetNext()){
+			while(ph->IsDoneCompressed()==false
+			&& (GetLayersBase()==NULL || GetLayersBase()->GetOnTerminating()==false)){
+				GSleep(1);
+			}
+		}
+	}
+
 	ResultBaseForAlgorithmRoot *RDim[1000];
 	ResultBaseForAlgorithmRoot *EDim[1000];
 	int	N=0;
@@ -6346,6 +6422,9 @@ void	ResultInspection::MoveResult(ResultInspection &CurrentRes)
 
 	NGImageInPhase.RemoveAll();
 	NGImageInPhase.Move(CurrentRes.NGImageInPhase);
+	for(NGImageContainerInPhase *ph=NGImageInPhase.GetFirst();ph!=NULL;ph=ph->GetNext()){
+		ph->SetParent(this);
+	}
 	CurrentRes.AliveTillPush=false;
 	AliveTillPush=true;
 }
@@ -6919,7 +6998,9 @@ void	ResultInItemRoot::BuildNGImages(int ImageW ,int ImageH ,int Bevel ,TmpNGDim
 ExeResult	ResultInspection::StartByInspection(int ExeID)
 {
 	for(int phase=0;phase<GetPhaseNumb() && phase<AllocatedTmpRect;phase++){
-		TmpRect[phase]->RemoveAll();
+		for(int page=0;page<GetPageNumb();page++){
+			TmpRect[phase][page].RemoveAll();
+		}
 	}
 	return _ER_true;
 }
@@ -7099,7 +7180,14 @@ bool	ResultInspection::BuildNGImages(void)
 					NGImageContainerInPage	*s=Ph->GetNGImageInPage(localPage);
 					int32	N=0;
 					(TmpRect[phase])[localPage].Sort();
-					for(TmpNGRectClass *c=(TmpRect[phase])[localPage].GetFirst();c!=NULL && N<PGlobal->MaxNGCountsPerCam && N<PGlobal->MaxNGImageNumbPerPage;c=c->GetNext(),N++){
+					bool	LimitNGImages=(GetMaxErrorBreak()==true || GetTimeOutBreak()==true);
+					s->SetCompressedFlag(false);
+					for(TmpNGRectClass *c=(TmpRect[phase])[localPage].GetFirst();c!=NULL;c=c->GetNext(),N++){
+						if(LimitNGImages==true
+						&& (N>=PGlobal->MaxNGCountsPerCam || N>=PGlobal->MaxNGImageNumbPerPage)){
+							break;
+						}
+
 						int	Cx,Cy;
 						c->GetCenter(Cx,Cy);
 						NGImage	*d=s->GetNGImageFromStockker();
@@ -7121,10 +7209,16 @@ bool	ResultInspection::BuildNGImages(void)
 						if(gx2>=Dp->GetDotPerLine()){
 							gx2=Dp->GetDotPerLine()-1;
 							gx1=gx2-ImageW;
+							if(gx1<0){
+								gx1=0;
+							}
 						}
 						if(gy2>=Dp->GetMaxLines()){
 							gy2=Dp->GetMaxLines()-1;
 							gy1=gy2-ImageH;
+							if(gy1<0){
+								gy1=0;
+							}
 						}
 						d->SetRectangle(gx1,gy1, gx2,gy2);
 						d->SetMxy(c->GetMx(),c->GetMy());
@@ -7190,11 +7284,15 @@ void	NGImageContainerInPage::CompressImages(void)
 				NGImageDimPointer[i]->CompressImage(P,quality);
 			}
 		}
-		
+		Compressed=true;
 		NGImageAccessor.unlock();
 		delete	[]NGImageDimPointer;
 	}
-	Compressed=true;
+	else{
+		NGImageAccessor.lockForWrite();
+		Compressed=true;
+		NGImageAccessor.unlock();
+	}
 }
 
 void	NGImageContainerInPage::CopyImageFromTarget(DataInPage *PData)
@@ -7203,7 +7301,8 @@ void	NGImageContainerInPage::CopyImageFromTarget(DataInPage *PData)
 	if(PGlobal->OutputResult==true){
 		NGImage	*NGImageDim[10000];
 		NGImage	**NGImageDimPointer=NGImageDim;
-		NGImageAccessor.lockForRead();
+		//NGImageAccessor.lockForRead();
+		NGImageAccessor.lockForWrite();
 		int	N=GetNGImageDataCountLockless();
 
 		if(N>sizeof(NGImageDim)/sizeof(NGImageDim[0])){
@@ -7713,21 +7812,14 @@ void	ResultInspection::ReviveResult(LearningImage *c)
 
 bool	ResultInspection::IsDoneCompressed(void)	const
 {
-	if(GetParamGlobal()->ModePhaseOutputResult==-3){
-		for(NGImageContainerInPhase *h=NGImageInPhase.GetFirst();h!=NULL;h=h->GetNext()){
-			if(h->IsDoneCompressed()==true){
-				return true;
-			}
-		}
-		return false;
-	}
-	else
-	if(GetParamGlobal()->ModePhaseOutputResult==-2){
+	if(GetParamGlobal()->ModePhaseOutputResult==-3
+	|| GetParamGlobal()->ModePhaseOutputResult==-2){
 		for(NGImageContainerInPhase *h=NGImageInPhase.GetFirst();h!=NULL;h=h->GetNext()){
 			if(h->IsDoneCompressed()==false){
 				return false;
 			}
 		}
+		return true;
 	}
 	else
 	if(GetParamGlobal()->ModePhaseOutputResult==-1){

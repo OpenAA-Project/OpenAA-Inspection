@@ -149,6 +149,10 @@ bool	ResultWriteCSVBarcodeLine::OutputResult(ResultInspectionForStockPointerCont
 
 
 	QString	LockFileName=MakeLockFile(MachineID ,GetLayersBase()->GetMasterCode(),localPage);
+	QFileInfo	FLockInfo(LockFileName);
+	QString	PathLock = FLockInfo.absolutePath();
+	::ForceDirectories(PathLock);
+
 	QFile	LockFile(LockFileName);
 	LoopAgain:;
 	while(LockFile.exists()==true){
@@ -164,7 +168,12 @@ bool	ResultWriteCSVBarcodeLine::OutputResult(ResultInspectionForStockPointerCont
 		LockFile.write("0");
 	}
 	LockFile.close();
+
 	QString	CSVFileName=MakeCSVFile(MachineID ,GetLayersBase()->GetMasterCode(),localPage);
+	QFileInfo	FCSVInfo(CSVFileName);
+	QString	PathCSV = FCSVInfo.absolutePath();
+	::ForceDirectories(PathCSV);
+
 	QFile	CSVFile(CSVFileName);
 	if(CSVFile.open(QIODevice::ReadWrite)==false){
 		LockFile.remove();

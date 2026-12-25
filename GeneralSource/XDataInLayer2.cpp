@@ -111,6 +111,72 @@
 
 //====================================================================================================
 
+#include <QHash>
+
+namespace {
+
+struct CompressInFlightRegistry
+{
+	QMutex	Mutex;
+	QHash<const ThreadImageCompresserInPage *,int>	Count;
+};
+
+static CompressInFlightRegistry &GetCompressInFlightRegistry(void)
+{
+	static CompressInFlightRegistry	Registry;
+	return Registry;
+}
+
+static void AdjustCompressInFlight(const ThreadImageCompresserInPage *inst,int delta)
+{
+	if(inst==NULL){
+		return;
+	}
+	CompressInFlightRegistry	&reg=GetCompressInFlightRegistry();
+	reg.Mutex.lock();
+	int	next=reg.Count.value(inst,0)+delta;
+	if(next<=0){
+		reg.Count.remove(inst);
+	}
+	else{
+		reg.Count.insert(inst,next);
+	}
+	reg.Mutex.unlock();
+}
+
+static int GetCompressInFlight(const ThreadImageCompresserInPage *inst)
+{
+	if(inst==NULL){
+		return 0;
+	}
+	CompressInFlightRegistry	&reg=GetCompressInFlightRegistry();
+	reg.Mutex.lock();
+	int	ret=reg.Count.value(inst,0);
+	reg.Mutex.unlock();
+	return ret;
+}
+
+static void ClearCompressInFlight(const ThreadImageCompresserInPage *inst)
+{
+	if(inst==NULL){
+		return;
+	}
+	CompressInFlightRegistry	&reg=GetCompressInFlightRegistry();
+	reg.Mutex.lock();
+	reg.Count.remove(inst);
+	reg.Mutex.unlock();
+}
+
+class CompressInFlightGuard
+{
+	const ThreadImageCompresserInPage	*Inst;
+public:
+	explicit CompressInFlightGuard(const ThreadImageCompresserInPage *inst):Inst(inst){}
+	~CompressInFlightGuard(void){	AdjustCompressInFlight(Inst,-1);	}
+};
+
+} // namespace
+
 ThreadImageCompresserInPage::ThreadImageCompresserInPage(LayersBase *base,DataInPage *p)
 :ServiceForLayers(base),ParentPage(p)
 {	
@@ -118,10 +184,11 @@ ThreadImageCompresserInPage::ThreadImageCompresserInPage(LayersBase *base,DataIn
 }
 ThreadImageCompresserInPage::~ThreadImageCompresserInPage(void)
 {
+	CloseMode=true;
 	if(isRunning()==true){
-		CloseMode=true;
-		wait(300);
+		wait(5000);
 	}
+	ClearCompressInFlight(this);
 }
 void	ThreadImageCompresserInPage::Set(NGImageContainerInPage *point)
 {
@@ -134,17 +201,17 @@ bool	ThreadImageCompresserInPage::IsDone(void)
 {
 	Accessor.lock();
 	int	n=NGImageContainerInPageContainer.GetCount();
+	int	inFlight=GetCompressInFlight(this);
 	Accessor.unlock();
-	if(n==0)
-		return true;
-	return false;
+	return (n==0 && inFlight==0);
 }
 int		ThreadImageCompresserInPage::GetCountOfCompressing(void)
 {
 	Accessor.lock();
 	int	n=NGImageContainerInPageContainer.GetCount();
+	int	inFlight=GetCompressInFlight(this);
 	Accessor.unlock();
-	return n;
+	return n+inFlight;
 }
 void ThreadImageCompresserInPage::run()
 {
@@ -152,24 +219,32 @@ void ThreadImageCompresserInPage::run()
 		if((GetLayersBase()->GetOnTerminating()==true) || (CloseMode==true)){
 			return;
 		}
-		msleep(10);
-			
+
 		Accessor.lock();
 		NGImageContainerInPagePointerList	*r=NGImageContainerInPageContainer.GetFirst();
 		if(r!=NULL){
 			NGImageContainerInPageContainer.RemoveList(r);
+			AdjustCompressInFlight(this,+1);
 		}
 		Accessor.unlock();
 		if(r!=NULL){
-			ResultInspection	*R=r->GetPoint()->GetParent()->GetParent();
-
-			if(R->GetTimeOutBreak()==false){
-				r->GetPoint()->CompressImages();
-			}
-			else{
-				r->GetPoint()->SetCompressedFlag(true);
+			CompressInFlightGuard	guard(this);
+			NGImageContainerInPage	*container=r->GetPoint();
+			if(container!=NULL){
+				NGImageContainerInPhase	*phaseContainer=container->GetParent();
+				ResultInspection	*R=(phaseContainer!=NULL)?phaseContainer->GetParent():NULL;
+				if(R==NULL || R->GetTimeOutBreak()==false){
+					container->CompressImages();
+				}
+				else{
+					QWriteLocker	locker(&container->NGImageAccessor);
+					container->SetCompressedFlag(true);
+				}
 			}
 			delete	r;
+		}
+		else{
+			msleep(10);
 		}
 	}
 }
@@ -1728,11 +1803,11 @@ ImageBuffer	*DataInLayer::GetRawTargetBuffPointer(void)	const
 	return RawTargetBuff;
 }
 ImageBuffer	*DataInLayer::GetDelayedViewBuffPointer(void)	const
-{
+{	
 	return TargetBuffDim[TargetRPoint];
 }
 ImageBuffer	*DataInLayer::GetLastDelayedViewBuffPointer(void)	const
-{
+{	
 	if(TargetBuffDim[1]!=NULL){
 		if(TargetRPoint==0)
 			return TargetBuffDim[1];
@@ -1742,15 +1817,15 @@ ImageBuffer	*DataInLayer::GetLastDelayedViewBuffPointer(void)	const
 	return TargetBuffDim[TargetRPoint];
 }
 ImageBuffer	*DataInLayer::GetCamTargetBuffPointer(void)	const
-{
+{	
 	return CamTargetBuff;
 }
 ImageBuffer	*DataInLayer::GetBitBuffPointer(void)	const
-{
+{	
 	return BitBuff;
 }
 ImageBuffer	*DataInLayer::GetTrialTargetBuffPointer(void)	const
-{
+{	
 	return TrialTargetBuff;
 }
 
@@ -2307,7 +2382,7 @@ void    DataInPage::Initial(bool EnabledImageMemoryAllocation)
 		LayerData[Ly]->Initial(EnabledImageMemoryAllocation);
 		connect(LayerData[Ly],SIGNAL(SignalChangedMasterImage(int)),this,SLOT(SlotChangedMasterImage(int)));
 	}
-	if(GetParamGlobal()->ModeCompressNGImage==true && GetParamGlobal()->OutputResult==true && GetParamGlobal()->OMPResultCompress==true){
+	if(GetParamGlobal()->ModeCompressNGImage==true && GetParamGlobal()->OutputResult==true){
 		ThreadImageCompresser.start();
 	}
 
@@ -3413,8 +3488,24 @@ void	DataInPage::CopyTargetToTrial(void)
 
 void	DataInPage::SetCompressedContainer(NGImageContainerInPage *point)
 {
-	ThreadImageCompresser.Set(point);
+	if(point==NULL){
+		return;
+	}
+	// Reset flag BEFORE enqueueing so fast completion cannot be overwritten by false
 	point->SetCompressedFlag(false);
+	if(GetParamGlobal()->ModeCompressNGImage==true
+	&& GetParamGlobal()->OutputResult==true){
+		if(ThreadImageCompresser.isRunning()==false
+		&& ThreadImageCompresser.CloseMode==false
+		&& GetLayersBase()->GetOnTerminating()==false){
+			ThreadImageCompresser.start();
+		}
+		if(ThreadImageCompresser.isRunning()==true){
+			ThreadImageCompresser.Set(point);
+			return;
+		}
+	}
+	point->CompressImages();
 }
 
 void	DataInPage::MakeUncoveredMap(void)
@@ -5153,10 +5244,13 @@ bool	PageDataInOnePhase::GetRealMatrixFromGlobal(int globalX ,int globalY
 int		PageDataInOnePhase::GetCountOfCompressing(void)
 {
 	int	MaxN=0;
-	for(int page=0;page<Parent->GetGlobalPageNumb();page++){
-		int	N=GetPageData(page)->GetCountOfCompressing();
-		if(N>MaxN){
-			MaxN=N;
+	for(int page=0;page<AllocatedPageNumb;page++){
+		DataInPage	*Dp=GetPageData(page);
+		if(Dp!=NULL){
+			int	N=Dp->GetCountOfCompressing();
+			if(N>MaxN){
+				MaxN=N;
+			}
 		}
 	}
 	return MaxN;
