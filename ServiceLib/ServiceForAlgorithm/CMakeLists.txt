@@ -33,7 +33,7 @@ if(UNIX)
 endif()
 
 # Find Qt6
-find_package(Qt6 REQUIRED COMPONENTS Sql Widgets Network Gui Core)
+find_package(Qt6 REQUIRED COMPONENTS Sql Network Widgets Core Gui)
 
 # Find OpenMP
 find_package(OpenMP REQUIRED)
@@ -85,25 +85,25 @@ endif()
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Debug>:
-        "../../GeneralSource"
-        "../../EditGUI/EditGUI"
-        "../../OpenSource/DisplayImage/GeneratedFiles"
-        "../../OpenSource/Component"
-        "../../EditGUI/EditGUI/GeneratedFiles"
-        "../../GUI/ImageControlTools/GeneratedFiles"
-        "./GeneratedFiles"
-        "../../GUI/ImageControlTools"
-        "../../GUI/ImagePanelTools/GeneratedFiles"
-        "../../ServiceLib/ServiceLib"
-        "../../GUI/ImagePanelTools"
         "../../Open"
+        "./GeneratedFiles"
+        "../../OpenSource/DisplayImage/GeneratedFiles"
+        "../../EditGUI/EditGUI"
         "../../EditGUI/EditGUILib/GeneratedFiles"
-        "../../OpenSource/eigen"
         "../../OpenSource/DisplayImage"
-        "../../Integrator/IntegrationLib"
-        "."
         "../../OpenSource/LibPNG"
+        "../../GUI/ImageControlTools"
+        "../../GUI/ImagePanelTools"
         "./GeneratedFiles/"
+        "../../OpenSource/Component"
+        "../../GeneralSource"
+        "../../Integrator/IntegrationLib"
+        "../../GUI/ImageControlTools/GeneratedFiles"
+        "../../OpenSource/eigen"
+        "../../ServiceLib/ServiceLib"
+        "."
+        "../../EditGUI/EditGUI/GeneratedFiles"
+        "../../GUI/ImagePanelTools/GeneratedFiles"
     >
 )
 
@@ -135,32 +135,32 @@ endif()
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:
-        "../../GeneralSource"
-        "../../EditGUI/EditGUI"
-        "../../OpenSource/DisplayImage/GeneratedFiles"
-        "../../OpenSource/Component"
-        "../../EditGUI/EditGUI/GeneratedFiles"
-        "../../GUI/ImageControlTools/GeneratedFiles"
-        "./GeneratedFiles"
-        "../../GUI/ImageControlTools"
-        "../../GUI/ImagePanelTools/GeneratedFiles"
-        "../../ServiceLib/ServiceLib"
-        "../../GUI/ImagePanelTools"
         "../../Open"
+        "./GeneratedFiles"
+        "../../OpenSource/DisplayImage/GeneratedFiles"
+        "../../EditGUI/EditGUI"
         "../../EditGUI/EditGUILib/GeneratedFiles"
-        "../../OpenSource/eigen"
         "../../OpenSource/DisplayImage"
-        "../../Integrator/IntegrationLib"
-        "."
         "../../OpenSource/LibPNG"
+        "../../GUI/ImageControlTools"
+        "../../GUI/ImagePanelTools"
         "./GeneratedFiles/"
+        "../../OpenSource/Component"
+        "../../GeneralSource"
+        "../../Integrator/IntegrationLib"
+        "../../GUI/ImageControlTools/GeneratedFiles"
+        "../../OpenSource/eigen"
+        "../../ServiceLib/ServiceLib"
+        "."
+        "../../EditGUI/EditGUI/GeneratedFiles"
+        "../../GUI/ImagePanelTools/GeneratedFiles"
     >
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:
-        "SERVICEFORALGORITHM_LIB"
         "QT_NO_DEBUG"
+        "SERVICEFORALGORITHM_LIB"
         "UNICODE"
         "NDEBUG"
     >
@@ -173,10 +173,10 @@ endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Sql
-    Qt6::Widgets
     Qt6::Network
-    Qt6::Gui
+    Qt6::Widgets
     Qt6::Core
+    Qt6::Gui
 )
 
 # === Additional Custom Settings ===

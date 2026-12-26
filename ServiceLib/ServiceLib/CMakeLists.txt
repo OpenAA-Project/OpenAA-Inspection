@@ -33,7 +33,7 @@ if(UNIX)
 endif()
 
 # Find Qt6
-find_package(Qt6 REQUIRED COMPONENTS Core Widgets Network Sql Core5Compat Gui)
+find_package(Qt6 REQUIRED COMPONENTS Sql Network Widgets Core5Compat Core Gui)
 
 # Find OpenMP
 find_package(OpenMP REQUIRED)
@@ -503,26 +503,26 @@ endif()
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Debug>:
-        "../../Integrator/IntegrationLib"
-        "../../OpenSource/Component"
-        "../../GUI/ImageControlTools"
-        "../../GUI/ImageControlTools/GeneratedFiles"
-        "../../EditGUI/EditGUI/GeneratedFiles"
-        "../../OpenSource/DisplayImage"
-        "../../GUI/ImagePanelTools/GeneratedFiles"
-        "./"
-        "../../ServiceLib/ServiceLib"
-        "../../OpenSource/LibPNG"
         "../../Open"
         "./GeneratedFiles"
+        "./"
         "../../OpenSource/DisplayImage/GeneratedFiles"
         "../../EditGUI/EditGUI"
         "../../EditGUI/EditGUILib/GeneratedFiles"
-        "../../GeneralSource"
-        "../../OpenSource/eigen"
-        "./GeneratedFiles/$(Configuration)"
+        "../../OpenSource/DisplayImage"
+        "../../OpenSource/LibPNG"
+        "../../GUI/ImageControlTools"
         "../../GUI/ImagePanelTools"
         "./GeneratedFiles/"
+        "../../OpenSource/Component"
+        "../../GeneralSource"
+        "../../Integrator/IntegrationLib"
+        "./GeneratedFiles/$(Configuration)"
+        "../../GUI/ImageControlTools/GeneratedFiles"
+        "../../OpenSource/eigen"
+        "../../ServiceLib/ServiceLib"
+        "../../EditGUI/EditGUI/GeneratedFiles"
+        "../../GUI/ImagePanelTools/GeneratedFiles"
     >
 )
 
@@ -555,31 +555,31 @@ endif()
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:
-        "../../Integrator/IntegrationLib"
-        "../../OpenSource/Component"
-        "../../../OpenAA-OtherLibrary/LibPNG/lpng1653"
-        "../../../OpenAA-OtherLibrary/eigen/eigen-5.0.0/Eigen"
-        "../../OpenSource/DisplayImage"
-        "./"
-        "../../ServiceLib/ServiceLib"
         "../../Open"
         "./GeneratedFiles"
+        "./"
+        "../../../OpenAA-OtherLibrary/eigen/eigen-5.0.0/Eigen"
         "../../EditGUI/EditGUI"
-        "../ServiceForAlgorithm"
-        "../../GeneralSource"
-        "./GeneratedFiles/$(Configuration)"
+        "../../OpenSource/DisplayImage"
         "./GeneratedFiles/"
+        "../../OpenSource/Component"
+        "../../GeneralSource"
+        "../ServiceForAlgorithm"
+        "../../Integrator/IntegrationLib"
+        "./GeneratedFiles/$(Configuration)"
+        "../../ServiceLib/ServiceLib"
+        "../../../OpenAA-OtherLibrary/LibPNG/lpng1653"
     >
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     $<$<CONFIG:Release>:
-        "NO_INLINE_ASSEMBLER"
-        "SERVICELIB_LIB"
-        "NDEBUG"
-        "QT_THREAD_SUPPORT"
         "QT_NO_DEBUG"
+        "SERVICELIB_LIB"
+        "NO_INLINE_ASSEMBLER"
+        "QT_THREAD_SUPPORT"
         "UNICODE"
+        "NDEBUG"
     >
 )
 
@@ -601,11 +601,11 @@ endif()
 # --- End of Template ---
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    Qt6::Core
-    Qt6::Widgets
-    Qt6::Network
     Qt6::Sql
+    Qt6::Network
+    Qt6::Widgets
     Qt6::Core5Compat
+    Qt6::Core
     Qt6::Gui
 )
 
@@ -625,15 +625,14 @@ target_link_directories(${PROJECT_NAME} PRIVATE
 )
 
 target_compile_options(${PROJECT_NAME} PRIVATE
-    -O0
-    -g
-    -fsanitize=address
-    -fno-omit-frame-pointer
+    -ffunction-sections -fdata-sections
     -fsigned-char
+    -O3
 )
 
 target_link_options(${PROJECT_NAME} PRIVATE
-    "-fsanitize=address"
+    "-Wl,--no-undefined"
+    "-Wl,--gc-sections"
 )
 
     # --- Dynamic Library Linking for ForWindows ---
