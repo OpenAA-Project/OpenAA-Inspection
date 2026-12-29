@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ShowTrialInformation
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Displays trial information (text) for the operator to view current trial data.
+@END_OPENAA_CATALOG */
 
 #include "ShowTrialInformation.h"
 #include <QFile>

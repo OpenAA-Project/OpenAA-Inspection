@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: UpdateMasterData
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, UpdateGeneralSetting:bool
+@role: Operator button to open the Update Master Data dialog for modifying master data records.
+@END_OPENAA_CATALOG */
 
 #include "ButtonUpdateMasterDataResource.h"
 #include "ButtonUpdateMasterData.h"

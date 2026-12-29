@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyFlatInspection
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Property panel for FlatInspection inspection, used by operators to adjust parameters.
+@END_OPENAA_CATALOG */
+
 //#include "PropertyFlatInspectionResource.h"
 #include "PropertyFlatInspection.h"
 #include "PropertyFlatInspectionForm.h"

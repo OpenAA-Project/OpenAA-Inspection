@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: ShowPartialImagingPanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays partial image data for operator analysis of specific inspection regions.
+@END_OPENAA_CATALOG */
+
 #include "ShowPartialImagingPanelResource.h"
 #include "PropertyPartialImagingFormResource.h"
 #include "ShowPartialImagingPanel.h"

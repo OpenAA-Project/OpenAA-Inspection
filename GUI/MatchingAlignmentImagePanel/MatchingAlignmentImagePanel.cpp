@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: MatchingAlignmentImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays matching alignment image for operator verification during inspection.
+@END_OPENAA_CATALOG */
+
 #include "MatchingAlignmentImagePanelResource.h"
 
 #include "MatchingAlignmentImagePanel.h"

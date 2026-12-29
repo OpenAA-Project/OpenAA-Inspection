@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyTrueColorBlockForm
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Property panel for True Color Block inspection parameters. Used by operators to adjust settings.
+@END_OPENAA_CATALOG */
 
 #include "TrueColorFormResource.h"
 #include "PropertyTrueColorBlock.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: SaveImageMasterButton
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileNameForSaving:QString, UseLayer:int32
+@role: Operator button to save the master image to a specified file path.
+@END_OPENAA_CATALOG */
+
 #include "SaveImageMasterButtonResource.h"
 #include "SaveImageMasterButton.h"
 #include <QFileDialog>

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ArrangePage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ArrangeMethod:ArrangeVertical,ArrangeHorizontal,ArrangeTile
+@role: Operator button to initialize system state or reset parameters.
+@END_OPENAA_CATALOG */
 
 #include "ButtonArrangePage.h"
 #include "ThreadSequence.h"

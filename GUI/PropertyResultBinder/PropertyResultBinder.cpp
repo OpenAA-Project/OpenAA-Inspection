@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyResultBinder
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Displays properties of the ResultBinder algorithm for operator configuration and monitoring.
+@END_OPENAA_CATALOG */
+
 //#include "PropertyResultBinderFormResource.h"
 #include "PropertyResultBinder.h"
 #include "PropertyResultBinderForm.h"

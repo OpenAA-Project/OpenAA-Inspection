@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: LinePatternImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@role: Image panel for LinePattern inspection. Used by operators to view master and result images.
+@END_OPENAA_CATALOG */
 
 #include "LinePatternImagePanel.h"
 #include "XAlgorithmDLL.h"

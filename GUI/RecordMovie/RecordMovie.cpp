@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: RecordMovie
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileNameFormat:QString, FPS:int32, MovieQuality:int32, UsePage:int32, AVFormatStr:MotionJPEG,MPEG1,MPEG2,MPEG4, DefaultSettingFileName:QString
+@role: Operator button to start/stop recording video of the inspection process.
+@END_OPENAA_CATALOG */
 
 #include "RecordMovie.h"
 #include "XGeneralDialog.h"

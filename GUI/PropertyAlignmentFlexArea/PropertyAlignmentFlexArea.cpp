@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAlignmentFlexAreaForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator configuration panel for AlignmentFlexArea properties. Used by engineers for system setup.
+@END_OPENAA_CATALOG */
+
 #include "EditLibraryDialogResource.h"
 #include "PropertyAlignmentFlexArea.h"
 #include "PropertyAlignmentFlexAreaForm.h"

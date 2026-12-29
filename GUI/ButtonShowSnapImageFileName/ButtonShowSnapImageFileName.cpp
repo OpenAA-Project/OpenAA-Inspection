@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShowSnapImageFileName
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: CharColor:QColor, CFont:QFont
+@role: Operator button to display the current snap image file name.
+@END_OPENAA_CATALOG */
+
 #include "ButtonShowSnapImageFileName.h"
 #include "XGeneralDialog.h"
 #include "XGeneralFunc.h"

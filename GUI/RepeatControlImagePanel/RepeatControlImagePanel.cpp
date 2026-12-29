@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: RepeatControlImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Image panel for repeat control inspection, used by the operator to view master and result images.
+@END_OPENAA_CATALOG */
+
 #include "RepeatControlImagePanel.h"
 #include "XCrossObj.h"
 #include "XGUI.h"

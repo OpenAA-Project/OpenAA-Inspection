@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SwapOut
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CFont:QFont, ButtonColor:QColor, MasterImage:bool
+@role: Operator button for swapping images (Swap-IN) with configurable text and appearance.
+@END_OPENAA_CATALOG */
+
 //#include "ButtonSwapOutResource.h"
 
 #include "ButtonSwapOut.h"

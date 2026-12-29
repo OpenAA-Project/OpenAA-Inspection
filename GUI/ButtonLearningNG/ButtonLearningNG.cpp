@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: LearningNG
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: RelatedImagePanel, NGListInst
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, RelatedImagePanel:QString, NGListInst:QString
+@role: Operator button to add NG samples for learning algorithm training.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLearningNGResource.h"
 #include "ButtonLearningNG.h"
 #include "XGeneralDialog.h"

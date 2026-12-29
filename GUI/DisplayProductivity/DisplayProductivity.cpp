@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DisplayProductivity
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: CountType:PerMinute,PerHour,PerDay
+@role: Displays productivity metrics (counts per minute/hour/day) for operator monitoring production throughput.
+@END_OPENAA_CATALOG */
 
 #include "DisplayProductivity.h"
 #include "displayproductivityform.h"

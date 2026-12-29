@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAlignmentProjectionForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for AlignmentProjection algorithm. Used by operators to adjust alignment parameters and by engineers for configuration.
+@END_OPENAA_CATALOG */
+
 //#include "AlignmentProjectionFormResource.h"
 #include "PropertyAlignmentProjection.h"
 #include "PropertyAlignmentProjectionForm.h"

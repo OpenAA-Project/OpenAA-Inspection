@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: OutlineOffsetWindow
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to open the OutlineOffset window for adjusting outline offset parameters.
+@END_OPENAA_CATALOG */
 
 #include "ButtonOutlineOffsetWindow.h"
 #include "XDataInLayer.h"

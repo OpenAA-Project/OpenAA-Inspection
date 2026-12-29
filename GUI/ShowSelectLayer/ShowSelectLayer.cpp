@@ -16,6 +16,17 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowSelectLayer
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@link_fields: DisplayImageInst
+@properties: DisplayImageInst:QStringList
+@role: Operator panel for selecting and displaying multiple image layers in the main view.
+@END_OPENAA_CATALOG */
+
 #include "ShowSelectLayer.h"
 #include "XGUIDLL.h"
 #include "XDLLOnly.h"

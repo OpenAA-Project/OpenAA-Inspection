@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveOutlineOffsetInMaster
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Saves OutlineOffset to master data. Used by operator to store current settings.
+@END_OPENAA_CATALOG */
+
 #include "EditOutlineOffsetDialogResource.h"
 #include "SaveOutlineOffsetInMaster.h"
 #include "EditOutlineOffsetDialog.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: DistinguishPix
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: NG1Str:QString, NG2Str:QString, NG3Str:QString, NG4Str:QString, PhaseToLoad:int32
+@role: List of NG categories (NG1-NG4) and phase for DistinguishPix. Operator uses to monitor inspection results.
+@END_OPENAA_CATALOG */
 
 #include "DistinguishPixFormResource.h"
 #include "DistinguishPix.h"

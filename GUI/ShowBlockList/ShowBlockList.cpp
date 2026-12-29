@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowBlockList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: EasyMode:bool
+@role: Displays a list of detected blocks (NG items) for the operator to review and manage.
+@END_OPENAA_CATALOG */
+
 #include "ShowBlockListResource.h"
 
 #include "ShowBlockListForm.h"

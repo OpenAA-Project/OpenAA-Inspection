@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CheckEverydayResultHistory
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to view historical results of the CheckEveryday inspection.
+@END_OPENAA_CATALOG */
+
 #include "CheckEverydayResultHistoryResource.h"
 
 #include "CheckEverydayResultHistory.h"

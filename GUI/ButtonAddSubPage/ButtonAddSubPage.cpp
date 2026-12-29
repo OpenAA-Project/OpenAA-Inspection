@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: AddSubPage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: CopyAllAlgorithm:bool, CopyAllFilters:bool
+@role: Operator button to add or subtract pages in the inspection sequence.
+@END_OPENAA_CATALOG */
 
 #include "ButtonAddSubForm.h"
 #include "XGeneralDialog.h"

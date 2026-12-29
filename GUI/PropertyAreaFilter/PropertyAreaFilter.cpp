@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAreaFilter
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for AreaFilter algorithm, used by operators to adjust filter parameters.
+@END_OPENAA_CATALOG */
+
 #include "PropertyAreaFilterResource.h"
 
 #include "PropertyAreaFilter.h"

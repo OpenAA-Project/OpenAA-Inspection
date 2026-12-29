@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyCheckDataValidation
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator panel to configure CheckDataValidation parameters and view validation results.
+@END_OPENAA_CATALOG */
+
 //#include "CheckDataValidationResource.h"
 #include "PropertyCheckDataValidation.h"
 #include "PropertyCheckDataValidationForm.h"

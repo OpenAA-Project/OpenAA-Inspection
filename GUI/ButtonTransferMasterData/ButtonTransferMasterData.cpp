@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonTransferMasterData
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, IPAddress:QString, SenderPort:int32
+@role: Operator button to trigger master data transfer via specified IP and port.
+@END_OPENAA_CATALOG */
+
 #include "ButtonTransferMasterDataResource.h"
 
 #include "ButtonTransferMasterData.h"

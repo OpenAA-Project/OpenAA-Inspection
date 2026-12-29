@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CopyImage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, CopyMode:MasterToTarget,TargetToMaster,Swap
+@role: Operator button to copy image between master and target views. Click to trigger image copy operation.
+@END_OPENAA_CATALOG */
+
 #include "ButtonCopyImageResource.h"
 #include "ButtonCopyImage.h"
 #include "XGeneralFunc.h"

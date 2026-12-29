@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ShowCurrentOpinion
+@default_zone: RIGHT_TOP
+@container_type: none
+@role: Displays the current opinion message for the operator.
+@END_OPENAA_CATALOG */
+
 #include "ShowCurrentOpinionResource.h"
 
 #include "ShowCurrentOpinionForm.h"

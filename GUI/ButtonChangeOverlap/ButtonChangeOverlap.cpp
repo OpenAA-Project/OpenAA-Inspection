@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonChangeOverlap
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator toggle button to switch between default and non-default arrangement modes (overlap setting).
+@END_OPENAA_CATALOG */
+
 #include "ButtonChangeOverlapResource.h"
 
 #include "ButtonChangeOverlap.h"

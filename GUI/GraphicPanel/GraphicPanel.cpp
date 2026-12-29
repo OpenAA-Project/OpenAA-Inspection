@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: GraphicPanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: FileName:FileName, Scaling:bool
+@role: Displays image from file (BMP/JPG/PNG) with optional scaling. Used by operator to view reference images.
+@END_OPENAA_CATALOG */
+
 #include "GraphicPanelResource.h"
 
 #include <QDir>

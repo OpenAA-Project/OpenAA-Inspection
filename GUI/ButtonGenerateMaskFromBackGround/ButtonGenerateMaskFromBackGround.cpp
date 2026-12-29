@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: GenerateMaskFromBackGround
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, DiffBrightness:int32, MinObjectDotCount:int32, BoundaryWidth:int32, CombineArea:bool, SearchDot:int32
+@role: Operator button to generate mask from background using specified parameters.
+@END_OPENAA_CATALOG */
 
 #include "ButtonGenerateMaskFromBackGround.h"
 #include "XGeneralFunc.h"

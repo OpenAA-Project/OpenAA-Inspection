@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: GeneralGroup
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: GroupTitle:QString, InitialCheckState:bool, SelfPassword:QString
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "GeneralGroupResource.h"
 
 #include "GeneralGroup.h"

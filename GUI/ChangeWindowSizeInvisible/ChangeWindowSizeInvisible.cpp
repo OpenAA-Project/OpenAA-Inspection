@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ChangeWindowSize
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: MaximizeWindowOnStartPage:bool, ReturnWindowSizewOnStartPage:bool, MaximizeWindowOnLeavePage:bool, ReturnWindowSizewOnLeavePage:bool
+@role: Configures window size behavior (maximize/restore) on page transitions; used by operator.
+@END_OPENAA_CATALOG */
+
 #include "ChangeWindowSizeInvisibleResource.h"
 
 #include "ChangeWindowSizeInvisible.h"

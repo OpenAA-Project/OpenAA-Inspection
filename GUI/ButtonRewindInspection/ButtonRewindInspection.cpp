@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: RewindInspection
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, NormalColor:QColor, PushedColor:QColor, CFont:QFont
+@role: Operator button to rewind the current inspection sequence to the previous step.
+@END_OPENAA_CATALOG */
+
 #include "ButtonRewindInspectionResource.h"
 
 #include "ButtonRewindInspection.h"

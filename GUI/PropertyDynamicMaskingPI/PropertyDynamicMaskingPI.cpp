@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyDynamicMaskingPI
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator configuration panel for Dynamic MaskingPI algorithm parameters.
+@END_OPENAA_CATALOG */
+
 #include "AddManualItemFormResource.h"
 
 #include "PropertyDynamicMaskingPI.h"

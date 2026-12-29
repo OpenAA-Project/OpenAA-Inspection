@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: StepLineEnhancerLImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Displays the enhanced step line image for visual inspection. Used by the operator to verify the result.
+@END_OPENAA_CATALOG */
+
 #include "StepLineEnhancerLImagePanel.h"
 
 StepLineEnhancerLImagePanel::StepLineEnhancerLImagePanel()

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: SetSpetialValue
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator panel for setting special sequence values (e.g., sequence parameters).
+@END_OPENAA_CATALOG */
+
 #include "SetSpetialValueResource.h"
 
 #include "SetSpetialValue.h"

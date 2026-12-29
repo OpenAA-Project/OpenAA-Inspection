@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyWorld3D
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for World3D algorithm parameters. Used by operator to adjust 3D inspection settings.
+@END_OPENAA_CATALOG */
 
 #include "PropertyWorld3D.h"
 #include "PropertyWorld3DForm.h"

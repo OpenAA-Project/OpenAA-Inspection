@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Result
+@dll_name: ShowResultFrame
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Displays the inspection result for a small lot. Used by the operator to view the result.
+@END_OPENAA_CATALOG */
+
 //#include "ShowResultFrameFormResource.h"
 #include "ShowResultFrame.h"
 #include "ShowResultFrameForm.h"

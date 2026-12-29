@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: EdgeMatchingImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays edge matching results on the main image viewer for operator inspection.
+@END_OPENAA_CATALOG */
+
 #include "EdgeMatchingImagePanel.h"
 #include "XCrossObj.h"
 #include "XGUIDLL.h"

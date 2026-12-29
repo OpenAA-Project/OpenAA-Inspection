@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Filter
+@dll_name: EnableFilter
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator toggle button to enable/disable the filter algorithm. Used by the operator to control the filter state during inspection.
+@END_OPENAA_CATALOG */
 
 #include "ButtonEnableFilter.h"
 #include "XGeneralFunc.h"

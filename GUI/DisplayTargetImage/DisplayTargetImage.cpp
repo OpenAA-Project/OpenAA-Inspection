@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DisplayTargetImage
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays the target image for visual inspection. Operator uses it to view the image under inspection.
+@END_OPENAA_CATALOG */
 
 #include "DisplayTargetImage.h"
 #include "XAlgorithmBase.h"

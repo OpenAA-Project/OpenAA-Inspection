@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: BindNGNamingList
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Bound list of NG item names for inspection operators to review and manage non-conforming items.
+@END_OPENAA_CATALOG */
 
 #include "ShowBindNGNamingList.h"
 #include "XGUIDLL.h"

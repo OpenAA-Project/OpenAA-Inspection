@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowTotalCount
+@default_zone: RIGHT_TOP
+@container_type: none
+@role: Displays the total inspection count for the operator to monitor.
+@END_OPENAA_CATALOG */
 
 #include "ShowTotalCount.h"
 #include "XGeneralDialog.h"

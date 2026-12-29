@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: RealtimeGraph
+@dll_name: DisplayRealtimeGraph
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Displays real-time graphs of brightness and focus values during visual inspection. Used by operators to monitor parameter stability.
+@END_OPENAA_CATALOG */
 
 #include "DisplayRealtimeGraph.h"
 #include "XGUIDLL.h"

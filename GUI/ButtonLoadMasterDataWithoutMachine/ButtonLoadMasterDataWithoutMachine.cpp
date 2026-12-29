@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: LoadMasterDataWithoutMachine
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ShowLoadedInfo:bool, EnableManyTimes:bool, SelectLotSRoot:QString, SelectLotSName:QString, InitializeAfterEdit:bool, ShowSelectToLoadImage:bool, IncludedMachines:QStringList, ReleaseAutoMode:bool
+@role: Operator button to open a dialog for loading master data without machine selection.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLoadMasterDataWithoutMachineResource.h"
 
 #include "ButtonLoadMasterDataWithoutMachine.h"

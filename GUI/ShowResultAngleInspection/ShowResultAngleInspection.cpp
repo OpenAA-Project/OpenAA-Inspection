@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowResultAngleInspection
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: Page:int32
+@role: Displays angle inspection result image and measurements for operator review.
+@END_OPENAA_CATALOG */
 
 #include "ShowResultAngleInspectionForm.h"
 #include <QIcon>

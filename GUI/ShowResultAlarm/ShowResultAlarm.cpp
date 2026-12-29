@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ResultAlarm
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: MessageSize:QFont, ColorOK:QColor, ColorNG:QColor, MsgOK:QString, MsgNG:QString, AlarmNGCountInOneResult:int32, AlarmNGContinuous:int32, SystemRegisterNo:int32
+@role: Operator-facing panel showing alarm messages and NG count statistics.
+@END_OPENAA_CATALOG */
+
 #include "ShowResultAlarmResource.h"
 
 #include "ShowResultAlarm.h"

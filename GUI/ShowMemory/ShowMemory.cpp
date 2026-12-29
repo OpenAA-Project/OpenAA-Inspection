@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ShowMemory
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: CFont:QFont
+@role: Displays memory data in a table format for operator monitoring.
+@END_OPENAA_CATALOG */
 
 #include "ShowMemoryForm.h"
 #include <QFile>

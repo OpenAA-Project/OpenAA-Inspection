@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ARArrange
+@default_zone: MAIN_LEFT
+@container_type: panel
+@role: Displays and arranges multiple images for augmented reality inspection. Used by operators to align and verify images.
+@END_OPENAA_CATALOG */
+
 #include "ARArrangeImagePanelResource.h"
 
 #include "ARArrangeImagePanel.h"

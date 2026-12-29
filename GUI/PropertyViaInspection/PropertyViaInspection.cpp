@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyVIAInspection
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for VIA inspection algorithm, used by operators to adjust parameters and view settings.
+@END_OPENAA_CATALOG */
 
 #include "PropertyViaInspection.h"
 #include "PropertyVIAInspectionForm.h"

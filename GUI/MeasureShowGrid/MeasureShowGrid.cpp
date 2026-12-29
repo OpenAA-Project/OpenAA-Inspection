@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Measure
+@dll_name: ShowGrid
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays measurement grid table for operator to view.
+@END_OPENAA_CATALOG */
+
 #include "MeasureShowGridResource.h"
 #include "MeasureShowGrid.h"
 #include "MeasureShowGridForm.h"

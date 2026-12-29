@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: ProcessTime
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays a list of process times for monitoring by the operator.
+@END_OPENAA_CATALOG */
+
 #include "ListboxProcessTimeResource.h"
 
 #include "ListboxProcessTime.h"

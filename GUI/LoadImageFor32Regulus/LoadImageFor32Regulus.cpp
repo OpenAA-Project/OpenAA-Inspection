@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: LoadImageFor32Regulus
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to load 32-bit regulus image files.
+@END_OPENAA_CATALOG */
+
 #include "LoadImageFor32RegulusResource.h"
 
 #include "LoadImageFor32Regulus.h"

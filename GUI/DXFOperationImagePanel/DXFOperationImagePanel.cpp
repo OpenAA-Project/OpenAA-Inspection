@@ -16,7 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DXFOperationImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Displays DXF operation images and results. Used by operators for visual inspection.
+@END_OPENAA_CATALOG */
 
 #define _USE_MATH_DEFINES
 #include <math.h>

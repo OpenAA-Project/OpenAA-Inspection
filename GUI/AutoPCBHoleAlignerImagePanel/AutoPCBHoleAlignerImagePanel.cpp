@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: AutoPCBHoleAlignerImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@link_fields: ImageControlToolsName
+@role: Displays PCB hole alignment images for operator inspection and alignment control.
+@END_OPENAA_CATALOG */
 
 #include "AutoPCBHoleAlignerImagePanel.h"
 #include "XCrossObj.h"

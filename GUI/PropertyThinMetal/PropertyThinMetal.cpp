@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyThinMetal
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to open the ThinMetal property panel for inspection settings.
+@END_OPENAA_CATALOG */
 
 #include "PropertyThinMetal.h"
 #include "PropertyThinMetalForm.h"

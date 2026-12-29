@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: PanelHidable
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@properties: ButtonLocation:Top,Left,Right,Bottom, EnableHide:bool
+@role: Hidable panel container for operator-defined content. Used by operators to toggle visibility.
+@END_OPENAA_CATALOG */
 
 #include "PanelHidable.h"
 #include "XDataInLayer.h"

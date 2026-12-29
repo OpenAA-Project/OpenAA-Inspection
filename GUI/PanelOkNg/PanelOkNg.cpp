@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: PanelOkNg
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: MessageSize:QFont, ColorOK:QColor, ColorNG:QColor, MsgOK:QString, MsgNG:QString, ColorHalt:QColor
+@role: Displays OK/NG status and messages for the operator.
+@END_OPENAA_CATALOG */
+
 #include "PanelOkNgResource.h"
 
 #include "PanelOkNg.h"

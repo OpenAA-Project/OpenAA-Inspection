@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowNGCount
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, CountColor:QColor, CountColor:QColor
+@role: Operator-facing label showing current NG count with configurable text and color.
+@END_OPENAA_CATALOG */
+
 #include "ShowNGCountResource.h"
 
 #include "ShowNGCount.h"

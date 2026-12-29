@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: LabelForMeasuring
+@default_zone: MAIN_LEFT
+@container_type: none
+@link_fields: DisplayPanels
+@properties: DisplayPanels:QStringList, LabelFont:QFont, MsgAlignment:Left,Center,Right, FrameShape:NoFrame,Box,Panel,StyledPanel,HLine,VLine,WinPanel, FrameShadow:Plain,Raised,Sunken, Precise:int32, MsgColor:QColor
+@role: Displays measurement results on the image for the operator to read.
+@END_OPENAA_CATALOG */
+
 #include "LabelForMeasuringResource.h"
 
 #include "LabelForMeasuring.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: MaskingImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays masked inspection images for visual analysis. Used by operators to view masked regions.
+@END_OPENAA_CATALOG */
+
 #include "MaskingImagePanelResource.h"
 
 #include "MaskingImagePanel.h"

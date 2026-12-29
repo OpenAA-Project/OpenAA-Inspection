@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: FixedImageSize
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: PosLeft:int32, PosTop:int32, PosRight:int32, PosBottom:int32, DisplayImageName:QString
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "FixedImageSizeResource.h"
 
 #include "FixedImageSize.h"

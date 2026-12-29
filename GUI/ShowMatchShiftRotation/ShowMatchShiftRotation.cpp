@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowShiftRotation
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: RegNo_Angle:int32, RegNo_ShiftX:int32, RegNo_ShiftY:int32, RegNo_Done:int32
+@role: Displays the NG list with shift and rotation parameters for inspection. Used by operators to review rejected items.
+@END_OPENAA_CATALOG */
+
 #include "ShowMatchShiftRotation.h"
 #include "ShowMatchShiftRotationForm.h"
 #include "XGUIDLL.h"

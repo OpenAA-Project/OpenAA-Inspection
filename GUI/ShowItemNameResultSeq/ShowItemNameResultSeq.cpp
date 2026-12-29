@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ItemNameResultSeq
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: ItemDLLRoot:QString, ItemDLLName:QString, SeqNo:int32, ShowItemName:bool
+@role: Displays the current item name and inspection result (OK/NG) with sequence number for operator reference.
+@END_OPENAA_CATALOG */
 
 #include "ShowItemNameResultSeq.h"
 #include "XDataInLayer.h"

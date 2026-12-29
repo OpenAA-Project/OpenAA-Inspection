@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: StartInspectionWithoutCapture
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, WaitingMilisecForSlave:int32, CheckExecuteInNoMaster:bool
+@role: Operator button to initiate inspection without image capture.
+@END_OPENAA_CATALOG */
+
 #include "StartInspectionWithoutCaptureResource.h"
 //#include "StartInspectionButtonFormResource.h"
 #include "StartInspectionWithoutCapture.h"

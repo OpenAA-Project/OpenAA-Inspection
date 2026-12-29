@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: PartialImagingImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@role: Displays partial imaging results. Used by operators for visual inspection.
+@END_OPENAA_CATALOG */
+
 #include "PartialImagingImagePanelResource.h"
 
 

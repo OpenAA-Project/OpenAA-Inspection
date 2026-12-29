@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DisplayGrayLowerImage
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Grayscale lower threshold image display for visual inspection. Operator views parts.
+@END_OPENAA_CATALOG */
+
 #include "DisplayGrayLowerResource.h"
 
 #include "DisplayGrayLower.h"

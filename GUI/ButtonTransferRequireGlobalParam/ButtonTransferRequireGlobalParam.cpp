@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Transfer
+@dll_name: RequireGlobalParam
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString
+@role: Button to save global parameters to a file for transfer operations. Used by operators to store current parameter settings.
+@END_OPENAA_CATALOG */
+
 #include "ButtonTransferRequireGlobalParamResource.h"
 
 #include "ButtonTransferRequireGlobalParam.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: AreaShaderImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@link_fields: ImageControlToolsName
+@role: Image panel for AreaShader algorithm showing master/result images with shading; used by operators to monitor inspection.
+@END_OPENAA_CATALOG */
+
 #include "AreaShaderImagePanelResource.h"
 
 #include "AreaShaderImagePanel.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: XYZSize
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: LimitMaxX:int32, LimitMaxY:int32, LimitMaxZ:int32
+@role: Operator panel for setting X-Y-Z size limits.
+@END_OPENAA_CATALOG */
 
 #include "PanelXYZSize.h"
 #include "XDataInLayer.h"

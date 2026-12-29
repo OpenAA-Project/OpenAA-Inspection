@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertySpotReducerForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays properties of the SpotReducer algorithm for operator adjustment.
+@END_OPENAA_CATALOG */
+
 #include "CreateSpotReducerFormResource.h"
 
 #include "PropertySpotReducerForm.h"

@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ManualPropertyPixelInspectionForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@link_fields: ImagePanelName
+@properties: ImagePanelName:QString
+@role: Property panel for PixelProperty inspection. Operator adjusts parameters.
+@END_OPENAA_CATALOG */
+
 #include "ManualPropertyPixelResource.h"
 
 #include "XDLLOnly.h"

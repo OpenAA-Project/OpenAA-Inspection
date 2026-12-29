@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ExecuteMacroList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator interface for viewing and executing a macro list.
+@END_OPENAA_CATALOG */
+
 #include "ExecuteMacroListResource.h"
 
 #include "ExecuteMacroList.h"

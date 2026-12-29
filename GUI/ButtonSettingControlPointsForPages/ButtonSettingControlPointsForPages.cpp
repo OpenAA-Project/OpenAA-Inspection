@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SettingControlPointsForPages
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, Mastered:bool
+@role: Operator button to set control points for pages. Configures inspection points.
+@END_OPENAA_CATALOG */
 
 #include "ButtonSettingControlPointsForPages.h"
 #include "XGeneralDialog.h"

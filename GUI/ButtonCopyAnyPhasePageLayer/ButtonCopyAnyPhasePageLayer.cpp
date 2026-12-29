@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CopyAnyPhasePageLayer
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to copy image/algorithm data across phases, pages, or layers. Opens a dialog for selection.
+@END_OPENAA_CATALOG */
 
 #include "ButtonCopyAnyPhasePageLayer.h"
 #include "XGeneralDialog.h"

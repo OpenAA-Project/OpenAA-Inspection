@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShowResultAnalizer
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to open the Result Analizer edit dialog for configuring analysis parameters.
+@END_OPENAA_CATALOG */
 
 #include "ButtonShowResultAnalizer.h"
 #include "XGeneralDialog.h"

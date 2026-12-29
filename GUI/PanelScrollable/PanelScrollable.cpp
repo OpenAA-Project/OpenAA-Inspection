@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: PanelScrollable
+@default_zone: RIGHT_MIDDLE
+@container_type: scroll
+@properties: BaseCol:QColor, HBarTop:bool
+@role: Scrollable panel for displaying long lists of properties or results; used by operators.
+@END_OPENAA_CATALOG */
 
 #include "PanelScrollable.h"
 #include "XDataInLayer.h"

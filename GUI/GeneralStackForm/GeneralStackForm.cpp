@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: StackForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: Msgs:QStringList, RegNo:int32
+@role: Displays a stack of messages and register numbers for operator monitoring during inspection.
+@END_OPENAA_CATALOG */
+
 //#include "GeneralStackFormResource.h"
 
 #include "GeneralStackForm.h"

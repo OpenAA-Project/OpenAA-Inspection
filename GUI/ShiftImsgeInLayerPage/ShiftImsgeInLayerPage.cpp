@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShiftImageInPageLayer
+@default_zone: BOTTOM_BAR
+@container_type: panel
+@child_direction: vertical
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button for shifting images in phase/page/layer (e.g., moving the image layer).
+@END_OPENAA_CATALOG */
 
 #include "ShiftImsgeInLayerPage.h"
 #include "XGeneralDialog.h"

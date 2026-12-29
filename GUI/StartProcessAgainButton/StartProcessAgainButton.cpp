@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Action
+@dll_name: StartProcessAgainButton
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ExecInitialAfterEdit:bool, MaxInspectMilisec:int32, OutputResult:bool, ForceBindAllPhase:bool
+@role: Operator button to restart the inspection sequence after a pause or error.
+@END_OPENAA_CATALOG */
+
 #include "StartProcessAgainButtonResource.h"
 #include "StartProcessAgainButton.h"
 #include "XDataInLayer.h"

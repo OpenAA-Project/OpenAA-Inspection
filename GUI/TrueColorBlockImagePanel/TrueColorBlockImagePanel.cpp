@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: TrueColorBlockImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays TrueColorBlock images (master/result) for visual inspection; operator uses to monitor the inspection process.
+@END_OPENAA_CATALOG */
+
 #include "TrueColorBlockImagePanelResource.h"
 
 #include "TrueColorBlockImagePanel.h"

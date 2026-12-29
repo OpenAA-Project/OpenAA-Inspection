@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyColorDifference
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator-adjustable property panel for color difference inspection parameters.
+@END_OPENAA_CATALOG */
+
 #include "ColorDifferenceResource.h"
 #include "PropertyColorDifference.h"
 #include "PropertyColorDifferenceForm.h"

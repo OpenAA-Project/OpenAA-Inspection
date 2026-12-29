@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: SelectStackedWindows
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: CharColor:QColor, BackColor:QColor, CFont:QFont, MenuData:QByteArray
+@role: Operator button list for selecting stacked windows to display.
+@END_OPENAA_CATALOG */
 
 #include "SelectStackedWindows.h"
 #include "AllocateMenuDialog.h"

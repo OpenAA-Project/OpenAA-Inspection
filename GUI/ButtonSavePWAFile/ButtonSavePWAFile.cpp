@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SavePWAFile
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileName:QString
+@role: Operator button to save PWA inspection results with customizable text and appearance.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSavePWAFileResource.h"
 
 #include "ButtonSavePWAFile.h"

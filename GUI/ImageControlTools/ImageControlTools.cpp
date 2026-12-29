@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ImageControlTools
+@default_zone: MAIN_LEFT
+@container_type: none
+@link_fields: RelatedPanels
+@properties: ShowImageMaster:bool, ShowImageMaster2:bool, ShowImageTarget:bool, ShowImageBackGround:bool, ShowImageGrayLower:bool, ShowImageGrayUpper:bool, ShowImageTargetTR:bool, ShowLayer:bool, RelatedPanels:QStringList, IconSize:int32, MasterIcon:QImage, TargetIcon:QImage, ExclusiveLayer:bool, ShowLayerAtFirst:int32, BitBuffForMasterImage:bool
+@role: Toolbar for controlling visibility of image panels (master, target, background, etc.) used by operators to adjust the display.
+@END_OPENAA_CATALOG */
 
 #include "ImageControlTools.h"
 #include "XDisplayImage.h"

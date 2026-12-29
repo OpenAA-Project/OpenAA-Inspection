@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: ETC
+@dll_name: ShowMatrixImageCenter
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays a matrix of image center coordinates. Used by operators for visual inspection.
+@END_OPENAA_CATALOG */
+
 #include "ShowMatrixImageCenterResource.h"
 
 #include "ShowMatrixImageCenter.h"

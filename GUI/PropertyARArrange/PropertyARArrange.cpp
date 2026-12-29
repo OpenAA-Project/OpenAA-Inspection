@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyARArrange
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for the ARArrange algorithm, used by engineers to adjust parameters.
+@END_OPENAA_CATALOG */
+
 #include "PropertyARArrangeResource.h"
 #include "PropertyARArrange.h"
 #include "PropertyARArrangeForm.h"

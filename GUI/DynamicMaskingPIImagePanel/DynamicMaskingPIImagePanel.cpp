@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DynamicMaskingPIImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Operator-controlled image panel for dynamic masking with adjustable mask regions and real-time preview.
+@END_OPENAA_CATALOG */
+
 #include "DynamicMaskingPIImagePanelResource.h"
 
 #include "DynamicMaskingPIImagePanel.h"

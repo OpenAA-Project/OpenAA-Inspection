@@ -16,5 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: LearningLib
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Learning algorithm parameter configuration panel. Operator adjusts training settings.
+@END_OPENAA_CATALOG */
+
 #include "LearningLibResource.h"
 #include "LearningLib.h"

@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveMonoBitmapForAlgorithm
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: AlgorithmRoot, AlgorithmName
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, AlgorithmRoot:QString, AlgorithmName:QString
+@role: Operator button to save monochrome bitmap of an algorithm instance. Used by the operator to export algorithm results.
+@END_OPENAA_CATALOG */
+
 #include "ButtonMonoBitmapForAlgorithmResource.h"
 
 #include "ButtonMonoBitmapForAlgorithm.h"

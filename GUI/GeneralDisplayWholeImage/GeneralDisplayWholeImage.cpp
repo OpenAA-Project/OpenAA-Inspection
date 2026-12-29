@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: GeneralDisplayWholeImage
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: FrameColor:QColor, ZoneColor:QColor, RelatedPanel:QStringList, Mastered:bool, ShowNG:bool, BlinkNG:bool, ShowFixedPhase:int32, ShowOnePage:int32, FollowImagePanel:bool, RelatedOperations:QStringList, MinUpdateSpanMilisec:int32
+@role: Operator button for displaying the whole image in the main viewer.
+@END_OPENAA_CATALOG */
+
 #include "GeneralDisplayWholeImageResource.h"
 
 #include "GeneralDisplayWholeImage.h"

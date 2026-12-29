@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Action
+@dll_name: ShowFPSInCamera
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, MaxFPS:int32, Precision:int32
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
 
 #include "ShowFPSInCamera.h"
 #include <QFile>

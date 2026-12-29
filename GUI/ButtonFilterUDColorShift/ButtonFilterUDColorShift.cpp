@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: FilterUDColorShift
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, DefaultPushed:bool, SystemRegisterNo:int32, SystemRegisterIntNo:int32
+@role: Operator button to trigger UDColorShift filter with customizable text, color, and font.
+@END_OPENAA_CATALOG */
+
 #include "ButtonFilterUDColorShiftResource.h"
 
 #include "ButtonFilterUDColorShift.h"

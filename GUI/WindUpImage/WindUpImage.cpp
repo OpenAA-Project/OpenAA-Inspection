@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: ImageProcess
+@dll_name: WindUpImage
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Operator command to execute winding image up on the current master image.
+@END_OPENAA_CATALOG */
+
 #include "WindUpImageResource.h"
 #include "WindUpImage.h"
 #include "WindUpImageForm.h"

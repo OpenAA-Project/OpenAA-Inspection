@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PiecePropertyForm
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator interface for viewing piece arrangement properties.
+@END_OPENAA_CATALOG */
 
 #include "PieceProperty.h"
 #include "PiecePropertyForm.h"

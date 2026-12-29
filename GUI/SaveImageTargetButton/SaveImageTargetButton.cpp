@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: SaveImageTargetButton
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileNameForSaving:QString, ShowProcessingWindow:bool, SaveInBackground:bool, UseLayer:int32
+@role: Operator button to save target image to file with configurable options.
+@END_OPENAA_CATALOG */
+
 #include "SaveImageTargetButtonResource.h"
 #include "SaveImageTargetButton.h"
 #include <QFileDialog>

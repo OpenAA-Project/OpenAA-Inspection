@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: OutlineImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays the color outline of the inspected object for visual inspection. Used by the operator to verify the outline.
+@END_OPENAA_CATALOG */
+
 #include "OutlineImagePanelResource.h"
 
 #include "OutlineImagePanel.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowPointerMessage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: MessageFont:QFont, RelatedPanels:QStringList, ShowRealPosition:bool
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "ShowPointerMessageResource.h"
 
 #include "ShowPointerMessage.h"

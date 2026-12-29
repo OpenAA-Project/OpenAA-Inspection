@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: Listbox Algorithm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: IsShowOrganization:bool, IsShowPath:bool, IsShowRoot:bool, IsShowName:bool
+@role: Listbox for viewing loaded algorithms. Operator uses to select and manage algorithms.
+@END_OPENAA_CATALOG */
+
 #include "ListboxAlgorithmResource.h"
 
 #include "ListboxAlgorithm.h"

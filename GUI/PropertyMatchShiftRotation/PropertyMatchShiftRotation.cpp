@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyMatchShiftRotationForm
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator interface for adjusting shift and rotation parameters of the MatchShiftRotation algorithm.
+@END_OPENAA_CATALOG */
+
 //#include "EditLibraryDialogResource.h"
 #include "PropertyMatchShiftRotation.h"
 #include "PropertyMatchShiftRotationForm.h"

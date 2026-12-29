@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ShowImageList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: HorizontalMode:bool, IconSize:int32, IconIsolation:int32, Path:QStringList, SavedSuffix:QString
+@role: Displays a list of image thumbnails for operator review and selection.
+@END_OPENAA_CATALOG */
 
 #include "ShowImageList.h"
 #include <QFile>

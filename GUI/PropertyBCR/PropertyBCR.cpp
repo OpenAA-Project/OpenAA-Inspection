@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyBCR
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator button to display BCode property settings.
+@END_OPENAA_CATALOG */
+
 #include "PropertyBCRResource.h"
 
 #include "PropertyBCR.h"

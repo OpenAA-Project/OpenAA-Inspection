@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: MaxStock
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@properties: TopRegNumber:int32, StockStringList:QStringList
+@role: Displays max stock register number and stock list for operator monitoring.
+@END_OPENAA_CATALOG */
 
 #include "PanelMaxStock.h"
 #include "XDataInLayer.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Transfer
+@dll_name: RequireMasterData
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString
+@role: Operator button to initiate data transfer requiring master data; shows error if master data missing.
+@END_OPENAA_CATALOG */
+
 #include "ButtonTransferRequireMasterDataResource.h"
 
 #include "ButtonTransferRequireMasterData.h"

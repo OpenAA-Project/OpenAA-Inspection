@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyProcess3D
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to display and adjust 3D inspection process properties.
+@END_OPENAA_CATALOG */
+
 //#include "PropertyProcess3DResource.h"
 #include "PropertyProcess3D.h"
 #include "PropertyProcess3DForm.h"

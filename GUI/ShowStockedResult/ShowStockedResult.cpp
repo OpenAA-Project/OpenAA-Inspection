@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowStockedResult
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Displays the count of stocked results with clear buttons for operator use.
+@END_OPENAA_CATALOG */
 
 #include "ShowStockedResult.h"
 #include "ShowStockedResultForm.h"

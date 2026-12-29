@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyProjectedInspection
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for ProjectedInspection algorithm, used by operators to adjust inspection parameters.
+@END_OPENAA_CATALOG */
+
 #include "EditLibraryDialogResource.h"
 //#include "PropertyProjectedInspectionResource.h"
 #include "XGUIDLL.h"

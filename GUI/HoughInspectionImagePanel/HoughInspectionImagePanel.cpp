@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: HoughImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays Hough transform results (lines/circles) for visual inspection. Used by operators to verify defects.
+@END_OPENAA_CATALOG */
+
 #include "HoughInspectionImagePanelResource.h"
 
 #include "HoughInspectionImagePanel.h"

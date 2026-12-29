@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAlignmentLargeForm
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Property panel for AlignmentLarge algorithm parameters; used by operators to adjust alignment settings.
+@END_OPENAA_CATALOG */
+
 #include "AlignmentLargeFormResource.h"
 #include "PropertyAlignmentLarge.h"
 #include "PropertyAlignmentLargeForm.h"

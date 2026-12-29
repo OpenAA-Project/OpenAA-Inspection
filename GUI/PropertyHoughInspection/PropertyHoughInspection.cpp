@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyHoughInspection
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for HoughInspection algorithm parameters, used by the operator to adjust detection settings.
+@END_OPENAA_CATALOG */
+
 #include "PropertyHoughInspectionFormResource.h"
 #include "XGUIDLL.h"
 #include "PropertyHoughInspection.h"

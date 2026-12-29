@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ExecuteVisualizer
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: RunnerFileName:QString
+@role: Displays the visual execution sequence for the current run. Used by operators to monitor the inspection process.
+@END_OPENAA_CATALOG */
+
 #include "ExecuteVisualizerResource.h"
 
 #include "ExecuteVisualizer.h"

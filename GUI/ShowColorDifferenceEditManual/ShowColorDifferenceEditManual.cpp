@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowColorDifferenceEditManual
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: Horizontal:bool
+@role: Operator interface for manually editing ColorDifference result list entries (adjusting deltaE and dense values).
+@END_OPENAA_CATALOG */
 
 #include "ShowColorDifferenceEditManual.h"
 #include "ShowColorDifferenceEditManualForm.h"

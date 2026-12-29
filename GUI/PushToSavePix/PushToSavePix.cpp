@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PushToSavePix
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Saves current image data to a file when clicked by the operator.
+@END_OPENAA_CATALOG */
+
 #include "PushToSavePix.h"
 #include "XGUI.h"
 #include "XAlgorithmBase.h"

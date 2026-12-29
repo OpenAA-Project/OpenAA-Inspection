@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Measure
+@dll_name: PropertyMeasureHole
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for hole measurement parameters. Operator adjusts settings and views results.
+@END_OPENAA_CATALOG */
+
 #include "CreateManualMeasureHoleFormResource.h"
 
 #include "PropertyMeasureHole.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: DisplayServer
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Text display server for status messages and counters used by the operator.
+@END_OPENAA_CATALOG */
+
 #include "DisplayServerResource.h"
 
 #include "DisplayServer.h"

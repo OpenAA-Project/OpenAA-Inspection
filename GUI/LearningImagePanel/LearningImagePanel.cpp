@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: LearningImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@link_fields: ImageControlToolsName
+@role: Learning image display panel for operator training and algorithm teaching.
+@END_OPENAA_CATALOG */
+
 #include "LearningImagePanelResource.h"
 
 #include "LearningImagePanel.h"

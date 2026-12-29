@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: StacksToSwitchMasterTarget
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to switch master and target images.
+@END_OPENAA_CATALOG */
+
 #include "StacksToSwitchMasterTargetResource.h"
 
 #include "StacksToSwitchMasterTarget.h"

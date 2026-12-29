@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CopyMirroredTransfer
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, InitializeAfterEdit:bool, MirrorX:bool, MirrorY:bool, CopySourcePhase:int32, CopyDestinationPhase:int32, CopyToSync:bool
+@role: Operator button to transfer copied data with mirroring. Used for copying and mirroring image data between phases.
+@END_OPENAA_CATALOG */
+
 //#include "CopyMirroredTransferResource.h"
 #include "CopyMirroredTransfer.h"
 #include <QFile>

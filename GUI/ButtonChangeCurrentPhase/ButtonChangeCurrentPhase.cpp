@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ChangeCurrentPhase
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: PhaseTitles:QStringList, ButtonFont:QFont, UncheckedColor:QColor, ActiveColor:QColor, CurrentPhase:int32, UsePhaseName:bool, OrientationStr:Horizontal,Vertical
+@role: Operator buttons for changing the current phase number using phase titles or numeric index.
+@END_OPENAA_CATALOG */
+
 #include "ButtonChangeCurrentPhaseResource.h"
 
 #include "ButtonChangeCurrentPhase.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ShortcutKey
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: RegSysShortcutKey:int32
+@role: Manages global keyboard shortcut configuration for the inspection software; used by engineers during setup.
+@END_OPENAA_CATALOG */
 
 #include "ShortcutKeyInvisible.h"
 #include "ThreadSequence.h"

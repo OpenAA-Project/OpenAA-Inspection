@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: TabSheet
+@default_zone: RIGHT_MIDDLE
+@container_type: tab
+@properties: Msgs:QStringList, TabPosition:North,West,East,South, StartTop:int32, Font:QFont
+@role: Multi-tab container for general application settings. Used by operators to configure system parameters during visual inspections.
+@END_OPENAA_CATALOG */
+
 #include "GeneralTabSheetResource.h"
 
 #include "GeneralTabSheet.h"

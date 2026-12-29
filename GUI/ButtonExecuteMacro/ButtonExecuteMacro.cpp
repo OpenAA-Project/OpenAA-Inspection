@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ExecuteMacro
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, MacroFileName:QString
+@role: Operator button to trigger macro execution. Displays macro name and uses stored macro file.
+@END_OPENAA_CATALOG */
+
 #include "ButtonExecuteMacro.h"
 #include "XGeneralFunc.h"
 #include "XMacroFunction.h"

@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ImagePanelTools
+@default_zone: MAIN_LEFT
+@container_type: group
+@child_direction: horizontal
+@link_fields: RelatedPanels
+@properties: ShowRectangle:bool, ShowEndlessLine:bool, ShowLine:bool, ShowHLine:bool, ShowVLine:bool, ShowHalfLine:bool, ShowEllipse:bool, ShowEllipse4:bool, ShowArc:bool, ShowArc3:bool, ShowCircle:bool, ShowCircle3:bool, ShowRotRectangle:bool, ShowRotEllipse:bool, ShowRing:bool, ShowLongCircle:bool, ShowDot:bool, ShowPolyline:bool, ShowFreeline:bool, ShowRingArc1:bool, ShowRingArc4:bool, LineColor:QColor, RelatedPanels:QStringList, IconSize:int32
+@role: Operator toolbar for selecting drawing tools (rectangles, lines, circles) on the image panel.
+@END_OPENAA_CATALOG */
 
 #include "ImagePanelTools.h"
 #include "XDisplayImage.h"

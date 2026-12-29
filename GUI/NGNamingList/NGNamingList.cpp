@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: NGNamingList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@link_fields: TargetImagePanelName
+@properties: WidthAreaName:int32, WidthNGCountInPiece:int32, TargetImagePanelName:QString
+@role: Displays named NG defects in a list. Used by operators to review and manage defect names.
+@END_OPENAA_CATALOG */
+
 #include "NGNamingListResource.h"
 
 #include "NGNamingList.h"

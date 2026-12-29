@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: HookPeaking
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@link_fields: HookTargetListInst
+@properties: HookTargetListInst:QStringList, ModeShowModeButton:bool, ModeShowColorButton:bool, MemoryType:Target,Master,CamTarget, InitialValue:int32, Isolation:int32, SensitivityVal:float, Radius:int32
+@role: Peak image hook configuration panel for operators to adjust peak parameters and target selection.
+@END_OPENAA_CATALOG */
 
 #include "HookPeakingForm.h"
 #include <QFile>

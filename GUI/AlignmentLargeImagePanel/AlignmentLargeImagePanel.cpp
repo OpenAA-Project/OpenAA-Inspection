@@ -16,7 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: AlignmentLargeImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: horizontal
+@role: Operator panel for viewing and adjusting alignment of large images with crosshairs.
+@END_OPENAA_CATALOG */
 
 #include "AlignmentLargeImagePanelResource.h"
 

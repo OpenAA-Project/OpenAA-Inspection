@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyRasterInspection
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
 
 #include "PropertyRasterInspection.h"
 #include "PropertyRasterInspectionForm.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyShiftMark
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Property panel for ShiftMark inspection parameters, used by operators to adjust detection settings.
+@END_OPENAA_CATALOG */
+
 #include "PropertyShiftMarkResource.h"
 #include "PropertyShiftMark.h"
 #include "PropertyShiftMarkForm.h"

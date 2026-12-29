@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: MultiFileMapImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Multi-file map image display panel for visual inspection. Used by operators to view and compare multiple images.
+@END_OPENAA_CATALOG */
+
 #include "MultiFileMapImagePanelResource.h"
 
 #include "MultiFileMapImagePanel.h"

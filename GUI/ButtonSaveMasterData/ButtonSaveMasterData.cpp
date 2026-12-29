@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveMasterData
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ModeCheckDupName:bool, ExecuteInitialAfterSaving:bool
+@role: Operator button that opens a dialog to save master data.
+@END_OPENAA_CATALOG */
 
 #include "ButtonSaveMasterData.h"
 #include "XGeneralDialog.h"

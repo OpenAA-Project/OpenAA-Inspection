@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ReplaceColorInLibID
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ModeMasterImage:bool, AlgoRoot:QString, AlgoName:QString
+@role: Operator button to replace color in a library ID. Used for changing the display color of a specific library ID.
+@END_OPENAA_CATALOG */
 
 #include "ButtonReplaceColorInLibID.h"
 #include "XGeneralDialog.h"

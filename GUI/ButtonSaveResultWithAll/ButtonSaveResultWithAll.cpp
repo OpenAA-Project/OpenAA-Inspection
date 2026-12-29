@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveResultWithAll
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileName:QString
+@role: Operator button to save all inspection results to a specified file path.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSaveResultWithAllResource.h"
 
 #include "ButtonSaveResultWithAll.h"

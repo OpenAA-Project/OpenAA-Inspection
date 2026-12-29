@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ClearHistogram
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to clear histogram data across all pages.
+@END_OPENAA_CATALOG */
+
 #include "ButtonClearHistogramResource.h"
 #include "ButtonClearHistogram.h"
 #include <QFile>

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CameraSettingButton
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to open camera settings window.
+@END_OPENAA_CATALOG */
+
 #include "CameraSettingButtonResource.h"
 #include "CameraSettingButton.h"
 #include "XExecuteInspectBase.h"

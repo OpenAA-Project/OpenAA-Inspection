@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: HookedProjectedHistgram
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: ImagePanelNameToHook
+@properties: Msg:QString, IPAddress:QString, SenderPort:int32, ImagePanelNameToHook:QString
+@role: Operator button for triggering a hooked projection of histograms from specified image panels. Used in visual inspection workflows.
+@END_OPENAA_CATALOG */
+
 #include "HookedProjectedHistgramResource.h"
 
 #include "HookedProjectedHistgram.h"

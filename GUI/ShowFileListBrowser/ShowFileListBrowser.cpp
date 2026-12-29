@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ShowFileListBrowser
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: Path:QString, Suffix:QStringList, TextFont:QFont, UpdatePageSizeMode:bool, IconWidth:int32, IconHeight:int32, ImageType:MasterImage,TargetImage, TransformImage:NoLoadImage,ChangeOnePageSize,ChangeAllPageSize,TransformImage
+@role: Operator interface for browsing and selecting image files to inspect.
+@END_OPENAA_CATALOG */
 
 #include "ShowFileListBrowser.h"
 #include <QFile>

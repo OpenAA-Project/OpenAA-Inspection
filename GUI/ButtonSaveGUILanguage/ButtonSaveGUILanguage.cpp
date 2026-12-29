@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveGUILanguage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Saves GUI language settings to a .GLN file. Used by operators to save custom language configurations.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSaveGUILanguage.h"
 #include "XGUI.h"
 #include "XAlgorithmBase.h"

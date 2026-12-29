@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: CeramicSurfaceMenuProperty
+@default_zone: TOP_BAR
+@container_type: none
+@properties: CFont:QFont
+@role: Operator menu for CeramicSurface inspection settings and actions.
+@END_OPENAA_CATALOG */
+
 #include "CeramicSurfaceMenuResource.h"
 #include "XDLLOnly.h"
 #include "XTypeDef.h"

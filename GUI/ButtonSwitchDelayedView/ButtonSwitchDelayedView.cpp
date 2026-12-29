@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SwitchDelayedView
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, NormalColor:QColor, PushedColor:QColor, CFont:QFont
+@role: Operator button to switch to delayed view mode with customizable text and color.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSwitchDelayedViewResource.h"
 
 #include "ButtonSwitchDelayedView.h"

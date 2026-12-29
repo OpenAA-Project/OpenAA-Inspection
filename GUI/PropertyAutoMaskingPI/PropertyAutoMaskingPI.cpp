@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAutoMaskingPIForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for AutoMaskingPI algorithm parameters. Used by operators to configure masking settings.
+@END_OPENAA_CATALOG */
+
 #include "PropertyAutoMaskingPIResource.h"
 
 #include "PropertyAutoMaskingPI.h"

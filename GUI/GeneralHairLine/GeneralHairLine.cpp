@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: HairLine
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: LineColor:QColor, FrameShape:HLine,VLine, FrameShadow:Plain,Raised,Sunken, LineWidth:int32
+@role: Operator-configurable hairline drawing widget for marking image features with customizable color, shape, shadow, and width.
+@END_OPENAA_CATALOG */
+
 #include "GeneralHairLineResource.h"
 
 #include "GeneralHairLine.h"

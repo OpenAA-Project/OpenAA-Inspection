@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowAlignmentGap
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays visual representation of alignment gaps on main view. Operator verifies part positioning using this component.
+@END_OPENAA_CATALOG */
+
 #include "ShowAlignmentGapResource.h"
 
 #include "ShowAlignmentGap.h"

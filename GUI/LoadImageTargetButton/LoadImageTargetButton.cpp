@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: LoadImageTargetButton
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, SkipPage:int32
+@role: Operator button to load the target image for inspection. Used to select and load the image to be inspected.
+@END_OPENAA_CATALOG */
+
 #include "LoadImageTargetButtonResource.h"
 #include "LoadImageTargetButton.h"
 #include <QFileDialog>

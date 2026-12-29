@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: AutoSaveImageButtonSave
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, MasterImage:bool
+@role: Operator button to save the AutoSaveImage. Used by the operator to trigger image saving.
+@END_OPENAA_CATALOG */
+
 #include "AutoSaveImageButtonSaveResource.h"
 #include "AutoSaveImageButtonSave.h"
 #include "XGeneralDialog.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: ImageProcess
+@dll_name: ButtonShrinkImage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to shrink the current image.
+@END_OPENAA_CATALOG */
+
 #include "ButtonShrinkImageResource.h"
 
 #include "ButtonShrinkImage.h"

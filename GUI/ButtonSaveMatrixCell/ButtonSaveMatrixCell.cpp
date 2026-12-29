@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Review
+@dll_name: SaveMatrixCell
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileName:QString
+@role: Operator button to save MatrixCell data to a file with customizable filename.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSaveMatrixCellResource.h"
 #include "ButtonSaveMatrixCell.h"
 #include "XGeneralFunc.h"

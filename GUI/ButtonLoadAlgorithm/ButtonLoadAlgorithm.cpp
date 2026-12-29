@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: LoadAlgorithm
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, AlgorithmRoot:QString, AlgorithmName:QString
+@role: Operator button to load an algorithm from a file dialog. Shows a message and uses algorithm root/name properties.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLoadAlgorithmResource.h"
 #include "ButtonLoadAlgorithm.h"
 #include <QFile>

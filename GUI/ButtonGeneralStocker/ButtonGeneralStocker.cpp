@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: GeneralStocker
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, Keyword:QString
+@role: Operator button to display the GeneralStocker interface with customizable text and appearance.
+@END_OPENAA_CATALOG */
+
 #include "ButtonGeneralStockerResource.h"
 #include "ButtonGeneralStocker.h"
 #include <QFile>

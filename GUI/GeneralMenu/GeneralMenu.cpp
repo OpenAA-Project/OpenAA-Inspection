@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: GeneralMenu
+@default_zone: TOP_BAR
+@container_type: none
+@role: General menu providing system and file operations for the operator.
+@END_OPENAA_CATALOG */
+
 #include "GeneralMenuResource.h"
 
 #include "GeneralMenu.h"

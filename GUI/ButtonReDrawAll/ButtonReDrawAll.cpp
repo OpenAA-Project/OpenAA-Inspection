@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonReDrawAll
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to refresh the display by re-drawing all controls. Used to update the UI after changes.
+@END_OPENAA_CATALOG */
+
 #include "ButtonReDrawAllResource.h"
 #include "ButtonReDrawAll.h"
 #include "XGeneralDialog.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: SelectFixedPage
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: DisplayImageInst:QStringList
+@role: List of fixed pages for operator selection. Used to choose a predefined inspection page.
+@END_OPENAA_CATALOG */
 
 #include "ListSelectFixedPageForm.h"
 #include <QFile>

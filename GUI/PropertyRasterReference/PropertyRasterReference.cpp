@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyRasterReference
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Property panel for configuring RasterReference settings. Used by operator to adjust reference image parameters.
+@END_OPENAA_CATALOG */
+
 //#include "PropertyRasterReferenceResource.h"
 #include "PropertyRasterReference.h"
 #include "PropertyRasterReferenceForm.h"

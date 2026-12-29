@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: LoadImageInAnyPageLayer
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ToMaster:bool, InPage:int32, InLayer:int32
+@role: Operator button for loading image files (PIX) into any page/layer.
+@END_OPENAA_CATALOG */
 
 #include "LoadImageInAnyPageLayer.h"
 #include "XGeneralFunc.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyImageProcessor
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for image processor parameters. Used by engineers to adjust algorithm settings.
+@END_OPENAA_CATALOG */
+
 #include "AddProgramFormResource.h"
 
 #include "PropertyImageProcessor.h"

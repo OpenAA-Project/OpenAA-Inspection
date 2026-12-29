@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyBusline
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to display busline properties and settings during visual inspection.
+@END_OPENAA_CATALOG */
+
 #include "PropertyBuslineFormResource.h"
 //#include "PropertyBuslineResource.h"
 #include "XGUIDLL.h"

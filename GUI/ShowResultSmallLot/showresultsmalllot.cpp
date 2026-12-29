@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Result
+@dll_name: ShowResultSmallLot
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: ChangeToClear:bool, TransmitLotInfo:bool
+@role: Displays inspection results for a small lot. Used by the operator to view pass/fail status.
+@END_OPENAA_CATALOG */
+
 #include "ShowResultSmallLotFormResource.h"
 #include "showresultsmalllot.h"
 #include "ShowResultSmallLotForm.h"

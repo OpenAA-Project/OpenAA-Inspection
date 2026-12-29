@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: CheckBrightnessImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Displays the image and brightness check results for the operator to monitor the inspection process.
+@END_OPENAA_CATALOG */
+
 #include "CheckBrightnessImagePanelResource.h"
 
 

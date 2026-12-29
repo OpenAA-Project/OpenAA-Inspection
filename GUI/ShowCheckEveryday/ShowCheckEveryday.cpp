@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShowCheckEveryday
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: UpdateInEveryInspection:bool
+@role: Operator button to display CheckEveryday result in the main image viewer.
+@END_OPENAA_CATALOG */
 
 #include "ShowCheckEverydayFormResource.h"
 #include "ShowCheckEveryday.h"

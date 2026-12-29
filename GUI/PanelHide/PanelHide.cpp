@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: PanelHide
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: HideMode:bool
+@role: Operator tool for toggling visibility of child panels in workspace; hides or shows nested UI components during inspection tasks.
+@END_OPENAA_CATALOG */
 
 #include "PanelHide.h"
 #include "XGeneralDialog.h"

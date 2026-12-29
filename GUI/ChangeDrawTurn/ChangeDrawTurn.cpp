@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: ChangeDrawTurn
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator list to select active drawing turn (page) for display in the inspection.
+@END_OPENAA_CATALOG */
+
 #include "ChangeDrawTurnResource.h"
 
 #include "ChangeDrawTurn.h"

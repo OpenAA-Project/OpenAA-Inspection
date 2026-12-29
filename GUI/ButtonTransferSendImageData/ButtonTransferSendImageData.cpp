@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Transfer
+@dll_name: SendImageData
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, SrcMasterImage:bool, DstMasterImage:bool, ChangeXY:bool
+@role: Operator button to initiate transfer of image data (with options for source/dst master and coordinate change).
+@END_OPENAA_CATALOG */
 
 #include "ButtonTransferSendImageData.h"
 #include <QFile>

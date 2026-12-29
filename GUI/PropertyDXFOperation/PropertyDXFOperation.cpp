@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyDXFOperation
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Property panel for dent inspection parameters, used by operators to adjust DXF operation settings.
+@END_OPENAA_CATALOG */
+
 #include "PropertyDXFOperationResource.h"
 #include "PropertyDXFOperation.h"
 #include "PropertyDXFOperationForm.h"

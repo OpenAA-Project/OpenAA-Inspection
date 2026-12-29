@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Basic
+@dll_name: BuslineImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays busline inspection images for operators to view master and result.
+@END_OPENAA_CATALOG */
+
 #include "BuslineImagePanelResource.h"
 
 #include "BuslineImagePanel.h"

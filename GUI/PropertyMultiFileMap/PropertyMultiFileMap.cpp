@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyMultiFileMap
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays and configures MultiFileMap properties for engineers.
+@END_OPENAA_CATALOG */
+
 //#include "MultiFileMapResource.h"
 #include "XGUIDLL.h"
 #include "XMultiFileMap.h"

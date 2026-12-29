@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: PieceForReviewImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays the piece image for operator review during inspection. Used by the operator to verify the piece against the master image.
+@END_OPENAA_CATALOG */
+
 #include "PieceForReviewImagePanelResource.h"
 
 #include "PieceForReviewImagePanel.h"

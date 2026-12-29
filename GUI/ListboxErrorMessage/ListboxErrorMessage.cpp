@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: ErrorMessage
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Listbox for displaying error messages to the operator for troubleshooting.
+@END_OPENAA_CATALOG */
+
 #include "ListboxErrorMessageResource.h"
 
 #include "ListboxErrorMessage.h"

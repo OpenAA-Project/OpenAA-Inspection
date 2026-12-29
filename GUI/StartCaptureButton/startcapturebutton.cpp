@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Action
+@dll_name: StartCaptureButton
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ImageType:Master,Target
+@role: Operator button to initiate capture sequence with configurable text, color, and image type.
+@END_OPENAA_CATALOG */
+
 #include "startcapturebuttonResource.h"
 
 #include "StartCaptureButton.h"

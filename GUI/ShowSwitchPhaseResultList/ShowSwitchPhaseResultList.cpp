@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowSwitchPhaseResultList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: Horizontal:bool
+@role: Displays a list of switch phase inspection results (NG items) for the operator to review.
+@END_OPENAA_CATALOG */
 
 #include "ShowSwitchPhaseResultList.h"
 #include "ShowSwitchPhaseResultListForm.h"

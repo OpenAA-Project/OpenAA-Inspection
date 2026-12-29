@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowResultDetail
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: AutoWrite:bool, FileName:QString
+@role: Displays detailed inspection results (PIX file list) for operator review and auto-write management.
+@END_OPENAA_CATALOG */
 
 #include "ShowResultDetailForm.h"
 #include <QFile>

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowAlignmentResult
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@properties: RegDxNo:int32, RegDyNo:int32, RegThetaNo:int32
+@role: Operator panel for displaying alignment result image and parameters.
+@END_OPENAA_CATALOG */
 
 #include "ShowAlignmentResult.h"
 #include "XDataInLayer.h"

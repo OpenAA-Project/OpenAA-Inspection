@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: RealtimeGraph
+@dll_name: ImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Real-time camera image display panel for operator monitoring.
+@END_OPENAA_CATALOG */
 
 #include "RealtimeImagePanel.h"
 #include "XCrossObj.h"

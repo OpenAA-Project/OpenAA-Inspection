@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Filter
+@dll_name: SwitchFilter
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileNames:QStringList
+@role: Operator button to switch between registered filter files. Used to change the active filter algorithm.
+@END_OPENAA_CATALOG */
 
 #include "ButtonFilterSwitch.h"
 #include "XGeneralFunc.h"

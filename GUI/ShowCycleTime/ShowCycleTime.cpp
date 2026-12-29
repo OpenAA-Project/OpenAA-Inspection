@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Action
+@dll_name: ShowCycleTime
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, MaxFPS:int32, Precision:int32
+@role: Displays real-time frame rate (FPS) for inspection process. Used by operator to monitor system performance.
+@END_OPENAA_CATALOG */
 
 #include "ShowCycleTime.h"
 #include <QFile>

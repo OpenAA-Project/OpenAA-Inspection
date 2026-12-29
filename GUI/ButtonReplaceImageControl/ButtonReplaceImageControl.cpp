@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ReplaceImageControl
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: HookPanelInst
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, CurrentPage:int32, HookPanelInst:QString
+@role: Operator button for replacing the current image in the display.
+@END_OPENAA_CATALOG */
+
 #include "ButtonReplaceImageControl.h"
 #include "XGeneralDialog.h"
 #include "XGeneralFunc.h"

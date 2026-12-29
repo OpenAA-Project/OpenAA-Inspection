@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Other
+@dll_name: RemoteControlForServer
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: PortNo:int32
+@role: Configuration panel for remote control server; used by engineer to set communication port.
+@END_OPENAA_CATALOG */
+
 #include "RemoteControlForServerResource.h"
 
 #include "RemoteControlForServer.h"

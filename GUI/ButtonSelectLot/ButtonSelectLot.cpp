@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SelectLot
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, MaxLines:int32
+@role: Operator button that opens a dialog to select a lot for inspection.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSelectLotResource.h"
 #include "ButtonSelectLot.h"
 #include "XExecuteInspectBase.h"

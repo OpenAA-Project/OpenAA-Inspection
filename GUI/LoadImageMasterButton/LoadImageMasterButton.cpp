@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: LoadImageMasterButton
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, SkipPage:int32
+@role: Operator button to load the master image for visual inspection.
+@END_OPENAA_CATALOG */
+
 #include "LoadImageMasterButtonResource.h"
 #include "LoadImageMasterButton.h"
 #include <QFileDialog>

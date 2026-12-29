@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyGerberFast
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: EnableMatching:bool, EnableAlgorithm:bool
+@role: Property panel for GerberFast algorithm, used by operators to adjust matching and algorithm parameters.
+@END_OPENAA_CATALOG */
+
 #include "PropertyGerberFastFormResource.h"
 #include "PropertyGerberFast.h"
 #include "PropertyGerberFastForm.h"

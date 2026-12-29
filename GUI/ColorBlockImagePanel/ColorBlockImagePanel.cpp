@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ColorBlockImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays color block inspection results in the main image viewer for operator review.
+@END_OPENAA_CATALOG */
+
 #include "ColorBlockImagePanelResource.h"
 
 #include "ColorBlockImagePanel.h"

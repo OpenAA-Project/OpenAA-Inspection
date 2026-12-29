@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CalcFinalization
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to trigger finalization calculation (ExecuteInitialAfterEdit) with customizable appearance.
+@END_OPENAA_CATALOG */
+
 #include "ButtonCalcFinalizationResource.h"
 #include "ButtonCalcFinalization.h"
 #include "XGeneralFunc.h"

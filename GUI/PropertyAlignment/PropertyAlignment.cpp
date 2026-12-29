@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAlignmentForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Alignment property configuration panel for the operator to adjust image alignment parameters.
+@END_OPENAA_CATALOG */
 
 #include "PropertyAlignment.h"
 #include "PropertyAlignmentForm.h"

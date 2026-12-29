@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DisplayNGListCategorized
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@link_fields: TargetImagePanelName, TargetImagePanelNames
+@properties: TargetImagePanelName:QString, TargetImagePanelNames:QStringList, ResetPosition:bool, MinTimToNext:int32, FirstPointAfterInspection:bool
+@role: Displays categorized NG items for visual inspection. Used by operators to review and navigate to associated images.
+@END_OPENAA_CATALOG */
 
 #include "DisplayNGListCategorized.h"
 #include <QIcon>

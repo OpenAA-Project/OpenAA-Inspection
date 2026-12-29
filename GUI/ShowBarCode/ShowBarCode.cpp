@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowBarCode
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: MessageSize:QFont, ColorBarcode:QColor, ColorNoBarcode:QColor, SysNoCurrentBarcode:int32
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "InputCodeDialogResource.h"
 
 #include "ShowBarCode.h"

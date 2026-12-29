@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: LoadResultWithAll
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileName:QString
+@role: Operator button to load ResultWithAll data from a file. Used for reloading inspection results.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLoadResultWithAllResource.h"
 
 #include "ButtonLoadResultWithAll.h"

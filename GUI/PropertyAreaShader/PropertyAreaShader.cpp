@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAreaShader
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator panel for viewing and adjusting AreaShader algorithm properties.
+@END_OPENAA_CATALOG */
+
 #include "BrightHistgramFormResource.h"
 
 #include "PropertyAreaShader.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ButtonChangeExposureTime
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to adjust camera exposure time settings. Used by the operator to control lighting conditions during inspection.
+@END_OPENAA_CATALOG */
+
 #include "ButtonChangeExposureTime.h"
 
 ButtonChangeExposureTime::ButtonChangeExposureTime()

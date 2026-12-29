@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShowInPlayer
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: GUIInst
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, GUIInst:QString
+@role: Button to show the current inspection in a player window. Used by operator to view inspection results.
+@END_OPENAA_CATALOG */
 
 #include "ButtonShowInPlayer.h"
 #include "XGeneralFunc.h"

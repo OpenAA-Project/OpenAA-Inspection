@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonWhichImage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: RelatedPanels
+@properties: RelatedPanels:QStringList
+@role: Operator control to select which reference image type (Master/Target/Dark/Light) is displayed.
+@END_OPENAA_CATALOG */
+
 #include "ButtonWhichImageResource.h"
 
 #include "ButtonWhichImage.h"

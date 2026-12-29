@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: SelectLibraryInMask
+@default_zone: TOP_BAR
+@container_type: none
+@role: Operator language selection component that changes the application's interface language.
+@END_OPENAA_CATALOG */
+
 #include "SelectLibraryInMaskResource.h"
 
 #include "SelectLibraryInMask.h"

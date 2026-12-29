@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ReplaceImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Operator panel for replacing the current inspection image with a new one.
+@END_OPENAA_CATALOG */
+
 #include "ReplaceImagePanel.h"
 #include "XCrossObj.h"
 #include "XGUI.h"

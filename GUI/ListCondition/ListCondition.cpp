@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: Condition
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays a list of condition rules for operator configuration and management.
+@END_OPENAA_CATALOG */
+
 #include "ListConditionResource.h"
 
 #include "ListCondition.h"

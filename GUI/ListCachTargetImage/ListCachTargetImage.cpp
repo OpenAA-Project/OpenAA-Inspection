@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ListCacher
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays a list of cached target images for operator review and selection.
+@END_OPENAA_CATALOG */
+
 #include "ListCacherResource.h"
 #include "ListCachTargetImage.h"
 #include "ListCacher.h"

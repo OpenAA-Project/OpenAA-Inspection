@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ExecuteBatch
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Displays a list of batch macros for execution; used by operators to run predefined sequences.
+@END_OPENAA_CATALOG */
+
 #include "ExecuteBatchResource.h"
 
 #include "ExecuteBatch.h"

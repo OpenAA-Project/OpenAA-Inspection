@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: StartInspectionButton
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, WaitingMilisecForSlave:int32, CheckExecuteInNoMaster:bool, RegNoInFlagSet:int32
+@role: Operator button to start the inspection sequence with configurable text, color, and timing parameters.
+@END_OPENAA_CATALOG */
+
 #include "StartInspectionButtonFormResource.h"
 #include "StartInspectionButton.h"
 #include "XGUIDLL.h"

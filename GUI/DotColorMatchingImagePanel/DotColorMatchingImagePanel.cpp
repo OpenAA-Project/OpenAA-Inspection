@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DotColorMatchingImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@role: Displays master and result images for dot color matching algorithm for operator use.
+@END_OPENAA_CATALOG */
+
 #include "DotColorMatchingImagePanelResource.h"
 
 #include "DotColorMatchingImagePanel.h"

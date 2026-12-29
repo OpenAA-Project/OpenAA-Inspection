@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: LearningRegistOkNg
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@link_fields: HookTargetInst
+@properties: HookTargetInst:QString, LibType:int32
+@role: Hook for registering learning data for OK/NG classification. Used by operators to configure learning parameters.
+@END_OPENAA_CATALOG */
 
 #include "HookLearningRegistOkNg.h"
 #include <QFile>

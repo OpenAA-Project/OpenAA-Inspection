@@ -16,7 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: CheckDataValidationImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Displays master and result images for data validation. Used by operators to visually inspect inspection results.
+@END_OPENAA_CATALOG */
 
 #define _USE_MATH_DEFINES
 #include <math.h>

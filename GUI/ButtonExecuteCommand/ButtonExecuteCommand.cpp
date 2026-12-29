@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ExecuteCommand
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ExecutableProgram:QString, ArgumentParam:QStringList, WorkingPath:QString
+@role: Operator button to execute an external program (exe) with specified arguments and working directory.
+@END_OPENAA_CATALOG */
 
 #include "ButtonExecuteCommand.h"
 #include "XGeneralDialog.h"

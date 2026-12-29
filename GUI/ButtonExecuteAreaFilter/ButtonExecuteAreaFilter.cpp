@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Action
+@dll_name: ButtonExecuteAreaFilter
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to execute the AreaFilter algorithm on the current image.
+@END_OPENAA_CATALOG */
+
 #include "ButtonExecuteAreaFilterResource.h"
 
 #include "ButtonExecuteAreaFilter.h"

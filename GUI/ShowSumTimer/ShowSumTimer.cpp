@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowSumTimer
+@default_zone: RIGHT_TOP
+@container_type: none
+@role: Displays cumulative operation time for visual inspection processes. Used by operators to monitor production time.
+@END_OPENAA_CATALOG */
+
 #include "EditRemainTimeFormResource.h"
 
 #include "ShowSumTimer.h"

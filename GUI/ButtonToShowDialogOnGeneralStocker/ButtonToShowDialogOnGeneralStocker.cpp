@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonToShowDialogOnGeneralStocker
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, Keyword:QString
+@role: Operator button that triggers a dialog to select a GeneralStocker instance using a keyword.
+@END_OPENAA_CATALOG */
+
 #include "ButtonToShowDialogOnGeneralStockerResource.h"
 
 #include "ButtonToShowDialogOnGeneralStocker.h"

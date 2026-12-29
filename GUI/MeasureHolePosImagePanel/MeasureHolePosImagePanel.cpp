@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Measure
+@dll_name: MeasureHolePosImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays camera image with hole position measurements for operator use.
+@END_OPENAA_CATALOG */
+
 #include "MeasureHolePosImagePanelResource.h"
 
 #include "MeasureHolePosImagePanel.h"

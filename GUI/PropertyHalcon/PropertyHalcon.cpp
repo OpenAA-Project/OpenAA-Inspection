@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyHalconForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@link_fields: ImagePanelName
+@properties: ImagePanelName:QString
+@role: Property panel for Halcon inspection parameters, used by the operator to adjust algorithm settings.
+@END_OPENAA_CATALOG */
+
 #include "PropertyHalconResource.h"
 
 #include "XDLLOnly.h"

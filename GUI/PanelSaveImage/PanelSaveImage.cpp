@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: PanelSaveImage
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: MessageSize:QFont
+@role: Operator interface for selecting and saving images to predefined folders via folder list selection.
+@END_OPENAA_CATALOG */
+
 #include "PanelSaveImageResource.h"
 
 #include "PanelSaveImage.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Video
+@dll_name: VideoController
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: ShowFileOpenButton:bool
+@role: Video playback widget for operators to view and control video streams.
+@END_OPENAA_CATALOG */
 
 #include "VideoControllerForm.h"
 #include "XGeneralDialog.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShowStockedImage
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, AllocatedCount:int32
+@role: Operator debug button to display stocked images.
+@END_OPENAA_CATALOG */
+
 #include "ButtonShowStockedImage.h"
 #include "XGeneralFunc.h"
 #include "XMacroFunction.h"

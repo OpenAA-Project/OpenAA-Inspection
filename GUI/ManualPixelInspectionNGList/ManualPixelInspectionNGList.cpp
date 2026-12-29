@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ManualPixelInsNGList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@link_fields: TargetImagePanelName
+@properties: WidthLineNumber:int32, WidthPageNumber:int32, WidthPosition:int32, Attribute:int32, TargetImagePanelName:QString
+@role: Displays the NG list for pixel inspection. Used by the operator to view defect data.
+@END_OPENAA_CATALOG */
+
 #include "ManualPixelInspectionNGListResource.h"
 
 #include "PixelInspectionNGList.h"

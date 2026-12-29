@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: InputInformation
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: ItemTitles:QStringList, TitleColor:QColor, InputColor:QColor, ItemHeight:int32, TitleWidth:int32, TitleFont:QFont, InputFont:QFont
+@role: Operator panel for displaying input parameters with customizable titles, colors, and fonts.
+@END_OPENAA_CATALOG */
 
 #include "PanelInputInformation.h"
 #include "ThreadSequence.h"

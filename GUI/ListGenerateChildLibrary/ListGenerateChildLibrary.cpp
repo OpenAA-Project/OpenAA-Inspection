@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: GenerateChildLibrary
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator interface to generate child libraries for inspection templates.
+@END_OPENAA_CATALOG */
+
 #include "ListGenerateChildLibraryResource.h"
 
 #include "ListGenerateChildLibrary.h"

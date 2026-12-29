@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: AutoSaveImageSelectLot
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button for selecting a lot in AutoSaveImage. Used to choose the target lot for image saving.
+@END_OPENAA_CATALOG */
+
 #include "AutoSaveImageSelectLotResource.h"
 
 #include "AutoSaveImageSelectLot.h"

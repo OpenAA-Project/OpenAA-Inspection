@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowResultImageChecker
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays the inspection result image (OK/NG) for the operator to review.
+@END_OPENAA_CATALOG */
+
 #include "ShowResultImageCheckerResource.h"
 #include "ShowResultImageChecker.h"
 #include "ShowResultImageCheckerForm.h"

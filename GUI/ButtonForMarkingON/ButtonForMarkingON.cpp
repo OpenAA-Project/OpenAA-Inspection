@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Marking
+@dll_name: ButtonForMarkingON
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator toggle button to enable marking mode with configurable text and appearance.
+@END_OPENAA_CATALOG */
+
 #include "ButtonForMarkingONResource.h"
 #include "ButtonForMarkingON.h"
 #include "ButtonForMarkingOnForm.h"

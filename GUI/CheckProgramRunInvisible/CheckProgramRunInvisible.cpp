@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Check
+@dll_name: CheckProgramRunInvisible
+@default_zone: RIGHT_TOP
+@container_type: none
+@link_fields: ProcessName
+@properties: ProcessName:QString, BlockExecute:bool, MessageerIPAddress:QString, MessageOut:bool
+@role: Monitors the execution status of a specified GUI instance (e.g., another inspection program) via process name. Used by operators to verify dependent programs are running.
+@END_OPENAA_CATALOG */
+
 #include "CheckProgramRunInvisibleResource.h"
 
 #include "CheckProgramRunInvisible.h"

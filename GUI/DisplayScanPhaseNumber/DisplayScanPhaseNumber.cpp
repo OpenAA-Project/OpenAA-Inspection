@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Display
+@dll_name: ScanPhaseNumber
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: ScanPhaseNames:QStringList, CharColor:QColor, NormalColor:QColor, ActiveColor:QColor, CFont:QFont, OrientationStr:Horizontal,Vertical
+@role: Displays current scan phase number for operator monitoring.
+@END_OPENAA_CATALOG */
+
 #include "DisplayScanPhaseNumberResource.h"
 
 #include "DisplayScanPhaseNumber.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyOCR
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator configuration panel for OCR parameters such as threshold and area settings.
+@END_OPENAA_CATALOG */
+
 //#include "PropertyOCRResource.h"
 
 #include "PropertyOCR.h"

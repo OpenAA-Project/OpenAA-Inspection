@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: PanelDockingBase
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@properties: BaseCol:QColor
+@role: Base class for docking panels. Used by engineers to create custom panels for the RIGHT_MIDDLE zone.
+@END_OPENAA_CATALOG */
 
 #include "PanelDockingBase.h"
 #include "XDataInLayer.h"

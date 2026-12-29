@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonSaveBmpJpg
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: RelatedItems
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ToMaster:bool, RelatedItems:QStringList, SavedPage:int32
+@role: Operator button to save current image as BMP/JPG file.
+@END_OPENAA_CATALOG */
+
 //#include "ButtonSaveBmpJpgResource.h"
 #include "ButtonSaveBmpJpg.h"
 #include "XGeneralFunc.h"

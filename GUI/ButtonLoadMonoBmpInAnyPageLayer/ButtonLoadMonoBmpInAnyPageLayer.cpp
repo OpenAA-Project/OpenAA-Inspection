@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonLoadMonoBmpInAnyPageLayer
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ToMaster:bool, InPage:int32, InLayer:int32
+@role: Operator button to load monochrome BMP/JPG files into any page and layer.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLoadMonoBmpInAnyPageLayerResource.h"
 
 #include "ButtonLoadMonoBmpInAnyPageLayer.h"

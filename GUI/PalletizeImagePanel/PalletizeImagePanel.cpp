@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: PalletizeImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays master and result images for palletizing inspection. Used by operators to verify pallet arrangement.
+@END_OPENAA_CATALOG */
 
 #define _USE_MATH_DEFINES
 #include <math.h>

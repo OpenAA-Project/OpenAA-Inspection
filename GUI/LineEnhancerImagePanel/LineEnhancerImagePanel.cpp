@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: LineEnhancerImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays enhanced line images for visual inspection. Used by operators to analyze product features.
+@END_OPENAA_CATALOG */
+
 #include "LineEnhancerImagePanelResource.h"
 
 #include "LineEnhancerImagePanel.h"

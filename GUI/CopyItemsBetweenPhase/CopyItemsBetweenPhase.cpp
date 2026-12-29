@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CopyItemsBetweenPhase
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: AlgorithmRoot, AlgorithmName
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, AlgorithmRoot:QString, AlgorithmName:QString, SourcePhase:int32, DestinationPhase:int32, ModeCopyMasterImage:bool, ModeCopyTargetImage:bool, ModeCopyAlgorithm:bool
+@role: Operator button to copy items (images, algorithms) between two phases. Used to transfer data between inspection phases.
+@END_OPENAA_CATALOG */
+
 #include "CopyBetweenPhaseDialogResource.h"
 //#include "ButtonLoadAlgorithmResource.h"
 #include "CopyItemsBetweenPhase.h"

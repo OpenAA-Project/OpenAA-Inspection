@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonToShowOtherGUI
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: GUIFileName
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, GUIFileName:QString
+@role: Operator button to open a specified GUI module by filename. Used for switching between inspection views.
+@END_OPENAA_CATALOG */
+
 #include "ButtonToShowOtherGUIResource.h"
 
 #include "ButtonToShowOtherGUI.h"

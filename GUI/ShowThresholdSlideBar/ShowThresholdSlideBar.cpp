@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowThresholdSlideBar
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: Title:QString, AlgoDLLRoot:QString, AlgoDLLName:QString, Layer:int32, LibID:int32, MemberID:int32, MinimumValue:int32, MaximumValue:int32, DisplayUnitStr:None,D1,D2,D3
+@role: Threshold slider control for setting inspection parameters. Used by operators.
+@END_OPENAA_CATALOG */
 
 #include "ShowThresholdSlideBarForm.h"
 #include <QFile>

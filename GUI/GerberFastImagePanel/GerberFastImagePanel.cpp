@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: GerberFastImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays Gerber master and result images for visual inspection. Used by operators to compare against reference.
+@END_OPENAA_CATALOG */
+
 #include "GerberFastImagePanelResource.h"
 
 

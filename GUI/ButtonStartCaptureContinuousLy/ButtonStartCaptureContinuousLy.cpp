@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: StartCaptureContinuousLy
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, DefaultPushed:bool
+@role: Operator button to start continuous image capture. Used to initiate continuous capture mode.
+@END_OPENAA_CATALOG */
 
 #include "ButtonStartCaptureContinuousLy.h"
 #include "ThreadSequence.h"

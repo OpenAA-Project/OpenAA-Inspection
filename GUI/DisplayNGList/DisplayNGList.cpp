@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DisplayNGList
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: WidthLineNumber:int32, WidthPhaseNumber:int32, WidthPageNumber:int32, WidthPosition:int32, WidthLocationName:int32, WidthCause:int32, WidthMessage:int32, TargetImagePanelName:QString, TargetImagePanelNames:QStringList, ResetPosition:bool, MinTimToNext:int32
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "DisplayNGListResource.h"
 
 #include "DisplayNGList.h"

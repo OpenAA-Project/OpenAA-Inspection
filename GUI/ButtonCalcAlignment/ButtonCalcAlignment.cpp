@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CalcAlignment
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to initiate alignment calculation. Triggers processing of the current image.
+@END_OPENAA_CATALOG */
+
 #include "ButtonCalcAlignmentResource.h"
 #include "ButtonCalcAlignment.h"
 #include "XGeneralFunc.h"

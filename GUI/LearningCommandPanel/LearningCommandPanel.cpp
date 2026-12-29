@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: LearningCommandPanel
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@properties: ServerIP:QString
+@role: Engineer configuration panel for learning command parameters including server IP address.
+@END_OPENAA_CATALOG */
 
 #include "LearningCommandPanel.h"
 #include "LearningCommandPanelForm.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: RealtimeGraph
+@dll_name: Measure1
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Real-time graph for first measurement value, used by operator to monitor process.
+@END_OPENAA_CATALOG */
+
 #include "RealtimeGraphMeasure1Resource.h"
 
 #include "RealtimeGraphMeasure1.h"

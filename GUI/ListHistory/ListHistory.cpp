@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: History
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: OutputFileName:QString, EditMode:bool, ColorOK:QColor, ColorNG:QColor, ColorNot:QColor, ColorIrregular:QColor, ShowColumnID:bool, ShowColumnTime:bool, ShowColumnOKNG:bool, ShowColumnSV:bool, ShowColumnMS:bool
+@role: Operator view of historical inspection results with configurable columns (ID, time, OK/NG, SV, MS).
+@END_OPENAA_CATALOG */
 
 #include "ListHistory.h"
 #include "ListHistoryForm.h"

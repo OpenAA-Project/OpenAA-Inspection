@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShowCrossLine
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: ImagePanelInst:QStringList, CrossLine:bool, MatrixLine:bool
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 //#include "ButtonToShowCrossLineResource.h"
 
 #include "ButtonToShowCrossLineForm.h"

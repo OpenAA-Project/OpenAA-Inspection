@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Other
+@dll_name: SaveMasterImageInInspection
+@default_zone: TOP_BAR
+@container_type: none
+@properties: ZoomRate:double
+@role: Operator command to save the master image during inspection.
+@END_OPENAA_CATALOG */
+
 #include "SaveMasterImageInInspectionResource.h"
 
 #include "SaveMasterImageInInspection.h"

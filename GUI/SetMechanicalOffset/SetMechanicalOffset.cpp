@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: SetMechanicalOffset
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator panel for adjusting mechanical offset parameters in the visual inspection system.
+@END_OPENAA_CATALOG */
+
 #include "SetMechanicalOffsetResource.h"
 
 #include "SetMechanicalOffset.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: StartLearning
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to load BMP/JPG training images.
+@END_OPENAA_CATALOG */
+
 #include "ButtonStartLearningResource.h"
 
 #include "ButtonStartLearning.h"

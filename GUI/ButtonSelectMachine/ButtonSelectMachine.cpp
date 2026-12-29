@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SelectMachine
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, SaveMachineID:bool
+@role: Operator button to open the machine selection dialog.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSelectMachineResource.h"
 #include "ButtonSelectMachine.h"
 #include "SelectMachineForm.h"

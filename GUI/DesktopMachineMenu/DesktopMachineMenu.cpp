@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DesktopMachineMenuProperty
+@default_zone: TOP_BAR
+@container_type: panel
+@child_direction: vertical
+@properties: CFont:QFont
+@role: Operator menu for DesktopMachine that displays command options and settings.
+@END_OPENAA_CATALOG */
+
 #include "DesktopMachineMenuResource.h"
 
 #include "XDLLOnly.h"

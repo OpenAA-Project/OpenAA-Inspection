@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: EulerRingL1ImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays EulerRingL1 camera image and result for visual inspection. Used by operator to monitor the inspection process.
+@END_OPENAA_CATALOG */
+
 #include "EulerRingL1ImagePanelResource.h"
 #include "EulerRingL1ImagePanel.h"
 #include "XCrossObj.h"

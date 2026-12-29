@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Measure
+@dll_name: ShowHolePosResultList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays a grid table of HolePos measurement results for the operator to review.
+@END_OPENAA_CATALOG */
+
 #include "ShowMeasureHolePosResultList.h"
 #include "ShowMeasureHolePosResultListForm.h"
 

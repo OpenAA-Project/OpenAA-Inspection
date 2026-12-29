@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Transfer
+@dll_name: SendMasterData
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString
+@role: Operator button to send master data to the transfer host. Used by the operator to initiate data transfer.
+@END_OPENAA_CATALOG */
+
 #include "ButtonTransferSendMasterDataResource.h"
 
 #include "ButtonTransferSendMasterData.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: XYSize
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: LimitMaxX:int32, LimitMaxY:int32
+@role: Operator panel for setting maximum X and Y dimensions of the image.
+@END_OPENAA_CATALOG */
+
 #include "PanelXYSizeResource.h"
 
 #include "PanelXYSize.h"

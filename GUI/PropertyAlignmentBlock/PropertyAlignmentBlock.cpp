@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAlignmentBlock
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for AlignmentBlock parameters, used by operators to adjust alignment settings.
+@END_OPENAA_CATALOG */
 
 #include "PropertyAlignmentBlock.h"
 #include "PropertyAlignmentBlockForm.h"

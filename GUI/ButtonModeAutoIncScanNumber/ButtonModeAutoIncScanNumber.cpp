@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ModeAutoIncScanNumber
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to toggle Auto Increment Scan Number mode.
+@END_OPENAA_CATALOG */
 
 #include "ButtonModeAutoIncScanNumber.h"
 #include "XExecuteInspectBase.h"

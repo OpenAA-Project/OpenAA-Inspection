@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: LoadThreshold
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator dialog to set the load threshold value for image loading.
+@END_OPENAA_CATALOG */
 
 #include "LoadThreshold.h"
 #include "XGeneralDialog.h"

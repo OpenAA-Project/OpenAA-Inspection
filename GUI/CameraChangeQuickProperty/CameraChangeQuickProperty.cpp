@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Camera
+@dll_name: ChangeQuickProperty
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@link_fields: LinkPanelInst
+@properties: CameraQuickPropertyStr:Brighter,Faster,SideBrighter, TitleName:QString, LinkPanelInst:QString
+@role: Operator panel for quick adjustment of camera properties (brightness, speed, side brightness).
+@END_OPENAA_CATALOG */
+
 #include "CameraChangeQuickPropertyResource.h"
 
 #include "CameraChangeQuickPropertyForm.h"

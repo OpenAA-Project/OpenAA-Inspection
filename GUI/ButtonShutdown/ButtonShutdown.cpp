@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: Shutdown
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, RebootMode:bool
+@role: Operator shutdown button triggering system termination with optional reboot mode.
+@END_OPENAA_CATALOG */
+
 #include "ButtonShutdownResource.h"
 #include <time.h>
 #include "ButtonShutdown.h"

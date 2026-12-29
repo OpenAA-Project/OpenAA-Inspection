@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: OkNgEachPhasePage
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: MessageSize:QFont, ColorOK:QColor, ColorNG:QColor, MsgOK:QString, MsgNG:QString, ColorHalt:QColor
+@role: Displays OK/NG status per inspection phase/page for visual monitoring by operators.
+@END_OPENAA_CATALOG */
 
 #include "PanelOkNgEachPhasePage.h"
 #include "XGUIDLL.h"

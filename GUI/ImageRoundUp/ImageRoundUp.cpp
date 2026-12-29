@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ImageRoundUp
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays a rounded-up image for visual inspection by the operator.
+@END_OPENAA_CATALOG */
+
 #include "ImageRoundUpResource.h"
 #include "ImageRoundUp.h"
 

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: PieceLevelIndicator
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: BackColor:QColor, CurrentLevelColor:QColor, UpperLevelColor:QColor
+@role: Displays current and upper piece level status as colored bars for operator monitoring.
+@END_OPENAA_CATALOG */
+
 #include "PieceLevelIndicatorResource.h"
 
 #include "PieceLevelIndicator.h"

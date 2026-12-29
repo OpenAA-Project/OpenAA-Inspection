@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: MakeAverageImagePanel
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: ...
+@END_OPENAA_CATALOG */
+
 #include "MakeAverageImagePanel.h"
 #include "XCrossObj.h"
 #include "XGUI.h"

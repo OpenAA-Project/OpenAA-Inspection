@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: InsertTelop
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: Position:LeftTop,LeftBottom,RightTop,RightBottom, ShowDate:bool, ShowTime:bool, SubtitleColor:QColor, SubtitleFont:QFont, ShowOnMaster:bool, ShowOnTarget:bool, Phase:int32, Page:int32
+@role: Displays text overlays (minimize/maximize button, date, time) on master/target image for operator reference.
+@END_OPENAA_CATALOG */
 
 #include "InsertTelop.h"
 #include "XDataInLayer.h"

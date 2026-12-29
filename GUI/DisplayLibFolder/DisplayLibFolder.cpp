@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: DisplayLibFolder
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Container for display panels (camera, master, result) used by operators to view inspection images.
+@END_OPENAA_CATALOG */
+
 #include "DisplayLibFolderResource.h"
 #include "DisplayLibFolder.h"
 #include "DisplayLibFolderForm.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonCloseOnly
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ConfirmAfterEdit:bool
+@role: Operator button to close the current form with optional confirmation prompt.
+@END_OPENAA_CATALOG */
+
 #include "ButtonCloseOnlyResource.h"
 
 #include "ButtonCloseOnly.h"

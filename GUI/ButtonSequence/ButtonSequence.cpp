@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SequenceButton
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to show sequence window. Clicking opens the sequence simulation panel.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSequenceResource.h"
 #include "ButtonSequence.h"
 #include "ThreadSequence.h"

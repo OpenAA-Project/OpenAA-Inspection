@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveTargetInNG
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, BootupON:bool, UseCamImage:bool, CheckDisk:bool, SaveFolderList:QStringList, UseGeneralStockerToGetPath:bool, DiskSpaceToCheck:int32, UseLayer:int32
+@role: Operator button to save NG images to disk with configurable folder and disk space checks.
+@END_OPENAA_CATALOG */
+
 #include "SaveTargetInNGResource.h"
 
 #include "SaveTargetInNG.h"

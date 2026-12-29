@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ListboxAlgorithmCount
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays a table of algorithm items with page, layer, and count. Used by operators to monitor inspection algorithms.
+@END_OPENAA_CATALOG */
+
 #include "ListboxAlgorithmCountResource.h"
 
 #include "ListboxAlgorithmCount.h"

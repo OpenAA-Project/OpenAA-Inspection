@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowInspectionNumber
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: TitleMessage:QString
+@role: Displays current inspection run number as text. Used by operators to track sequence.
+@END_OPENAA_CATALOG */
+
 #include "ShowInspectionNumberResource.h"
 #include "XGUIDLL.h"
 #include "XDLLOnly.h"

@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyImageChecker
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@properties: ModeLightWhole:bool, ModeParamEntry:bool, ModeCamZ:bool, ModeResolution:bool, ModeSlide:bool, ModeIncline:bool
+@role: Operator-configurable property panel for ImageChecker with mode settings (lighting, resolution, etc.).
+@END_OPENAA_CATALOG */
+
 #include "ChooseItemTypeFormResource.h"
 
 #include "PropertyImageChecker.h"

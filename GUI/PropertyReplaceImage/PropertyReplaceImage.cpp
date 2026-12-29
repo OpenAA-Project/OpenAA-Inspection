@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyReplaceImage
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Button to display properties of a RepeatControl object for operator configuration.
+@END_OPENAA_CATALOG */
 
 #include "PropertyReplaceImage.h"
 #include "PropertyReplaceImageForm.h"

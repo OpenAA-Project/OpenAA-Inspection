@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Filter
+@dll_name: ButtonToSet
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, DefaultPushed:bool
+@role: Operator button to set filter shift value. Used for adjusting the filter position in visual inspection.
+@END_OPENAA_CATALOG */
+
 #include "ButtonToSetFilterResource.h"
 
 #include "ButtonToSetFilter.h"

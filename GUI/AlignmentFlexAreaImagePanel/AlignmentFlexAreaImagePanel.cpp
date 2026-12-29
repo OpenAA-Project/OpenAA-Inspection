@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: AlignmentFlexAreaImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays alignment flex area master and result images. Operator monitors alignment.
+@END_OPENAA_CATALOG */
+
 //#include "AlignmentFlexAreaImagePanelResource.h"
 
 #include "AlignmentFlexAreaImagePanel.h"

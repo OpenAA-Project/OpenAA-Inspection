@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DisplayMasterImage
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Master image viewer for visual inspection. Used by operators to compare against captured images.
+@END_OPENAA_CATALOG */
+
 #include "DisplayMasterImageResource.h"
 
 #include "DisplayMasterImage.h"

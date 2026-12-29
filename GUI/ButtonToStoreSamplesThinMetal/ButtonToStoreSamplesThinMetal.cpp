@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: StoreSamplesThinMetal
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, Additional:bool
+@role: Operator button to store inspection samples for ThinMetal processing.
+@END_OPENAA_CATALOG */
+
 #include "ButtonToStoreSamplesThinMetalResource.h"
 #include "ButtonToStoreSamplesThinMetal.h"
 #include "XGeneralDialog.h"

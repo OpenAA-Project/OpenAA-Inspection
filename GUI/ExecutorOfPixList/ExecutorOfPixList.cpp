@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Action
+@dll_name: ExecutorOfPixList
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: EasyMode:QStringList
+@role: Operator button to execute a sequence of PIX files. Used for automated inspection runs.
+@END_OPENAA_CATALOG */
+
 //#include "ExecutorOfPixListResource.h"
 
 #include "ExecutorOfPixListForm.h"

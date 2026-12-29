@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: PixelInsNGList
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: WidthLineNumber:int32, WidthPageNumber:int32, WidthPosition:int32, Attribute:int32, TargetImagePanelName:QString
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "PixelInspectionNGListResource.h"
 
 #include "PixelInspectionNGList.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowStrategicAllNumber
+@default_zone: RIGHT_TOP
+@container_type: none
+@role: Displays strategic numerical counters for operator monitoring during inspection.
+@END_OPENAA_CATALOG */
+
 #include "ShowStrategicAllFormResource.h"
 
 #include "ShowStrategicAllNumber.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: LoadMasterDataInPhas
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ShowLoadedInfo:bool, EnableManyTimes:bool, SelectLotSRoot:QString, SelectLotSName:QString, SelectMachineSRoot:QString, SelectMachineSName:QString, InitializeAfterEdit:bool, ShowSelectToLoadImage:bool, ReleaseAutoMode:bool, DestinationPhase:int32
+@role: Operator button to open the master data loading window for selecting and loading master images.
+@END_OPENAA_CATALOG */
 
 #include "ButtonLoadMasterDataInPhase.h"
 #include "XGeneralDialog.h"

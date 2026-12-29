@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Camera
+@dll_name: ChangeSettingInvisible
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: CameraSettingFileName:FileName
+@role: Engineer-only hidden control for changing camera configuration files without visible interface.
+@END_OPENAA_CATALOG */
+
 #include "ChangeCameraSettingInvisibleResource.h"
 
 #include "ChangeCameraSettingInvisible.h"

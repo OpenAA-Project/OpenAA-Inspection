@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: ETC
+@dll_name: CheckCycleTime
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays cycle time measurement for the operator.
+@END_OPENAA_CATALOG */
+
 #include "CheckCycleTimeResource.h"
 
 #include "CheckCycleTime.h"

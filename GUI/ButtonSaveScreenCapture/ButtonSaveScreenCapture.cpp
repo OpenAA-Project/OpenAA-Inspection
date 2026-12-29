@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveScreenCapture
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ButtonIcon:QImage
+@role: Operator button to save the current screen capture as an image file.
+@END_OPENAA_CATALOG */
 
 #include "ButtonSaveScreenCapture.h"
 #include "XGeneralFunc.h"

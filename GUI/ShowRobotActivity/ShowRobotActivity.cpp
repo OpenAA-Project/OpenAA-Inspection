@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Robot
+@dll_name: ShowActivity
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Graphical display of robot motion for operator monitoring during visual inspection.
+@END_OPENAA_CATALOG */
 
 #define _USE_MATH_DEFINES
 #include <math.h>

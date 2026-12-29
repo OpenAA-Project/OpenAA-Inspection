@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyFrameDef
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator-configurable property panel for naming parameters and label settings.
+@END_OPENAA_CATALOG */
+
 #include "PropertyFrameDefResource.h"
 //#include "PropertyFrameDefFormResource.h"
 #include "PropertyFrameDef.h"

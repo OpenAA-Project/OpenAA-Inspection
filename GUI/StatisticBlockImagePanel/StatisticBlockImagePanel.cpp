@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: StatisticBlockImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Displays statistics and block images for inspection results. Used by operators to analyze inspection data.
+@END_OPENAA_CATALOG */
+
 #include "StatisticBlockImagePanelResource.h"
 #include "StatisticBlockImagePanel.h"
 #include "XCrossObj.h"

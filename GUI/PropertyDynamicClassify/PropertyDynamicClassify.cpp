@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyDynamicClassifyForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for DynamicClassify algorithm allowing operator to adjust classification parameters and view results.
+@END_OPENAA_CATALOG */
+
 #include "EditDynamicClassifyLibraryResource.h"
 
 #include "PropertyDynamicClassify.h"

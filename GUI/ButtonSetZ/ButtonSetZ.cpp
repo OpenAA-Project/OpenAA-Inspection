@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: SetZ
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@properties: LimitMax:int32
+@role: Operator panel for setting Z height with a maximum limit value.
+@END_OPENAA_CATALOG */
 
 #include "ButtonSetZ.h"
 #include "XDataInLayer.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowMultiImage
+@default_zone: MAIN_LEFT
+@container_type: panel
+@properties: ImageCountX:int32, ImageCountY:int32, FontFileName:QFont
+@role: Displays multiple images in a grid layout for visual inspection. Used by operators to compare images.
+@END_OPENAA_CATALOG */
 
 #include "ShowMultiImage.h"
 #include "XGeneralDialog.h"

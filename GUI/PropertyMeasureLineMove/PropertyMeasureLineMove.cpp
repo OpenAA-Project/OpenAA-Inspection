@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Measure
+@dll_name: PropertyMeasureLineMove
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator-configurable property panel for line measurement parameters (position, color).
+@END_OPENAA_CATALOG */
+
 #include "PropertyMeasureLineMoveFormResource.h"
 #include "PropertyMeasureLineMove.h"
 #include "PropertyMeasureLineMoveForm.h"

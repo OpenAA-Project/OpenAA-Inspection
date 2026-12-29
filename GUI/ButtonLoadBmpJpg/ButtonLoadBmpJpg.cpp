@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonLoadBmpJpg
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ToMaster:bool, LoadedPage:int32
+@role: Operator button for loading BMP/JPG files into master or target image buffers.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLoadBmpJpgResource.h"
 #include "ButtonLoadBmpJpg.h"
 #include <stdio.h>

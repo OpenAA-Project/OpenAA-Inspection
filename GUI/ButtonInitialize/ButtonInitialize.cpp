@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: Initialize
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, SystemRegisterNo:int32
+@role: Operator button to trigger system initialization and reset state variables.
+@END_OPENAA_CATALOG */
 
 #include "ButtonInitialize.h"
 #include "ThreadSequence.h"

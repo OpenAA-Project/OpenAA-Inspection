@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Result
+@dll_name: ShowResultMultiDelivery
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: ChangeToClear:bool, SysNoNGStockedCounter:int32, SysNoReqChangeLot:int32
+@role: Displays results for a small lot. Operator uses to view inspection outcomes.
+@END_OPENAA_CATALOG */
+
 #include "ShowResultMultiDeliveryResource.h"
 //#include "ShowResultSmallLotFormResource.h"
 #include "ShowResultMultiDeliveryForm.h"

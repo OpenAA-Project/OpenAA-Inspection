@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Light
+@dll_name: HayashiTokei
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: Number:int32
+@role: Operator counter for single channel (HayashiTokei 1Ch) showing part count.
+@END_OPENAA_CATALOG */
+
 #include "ControlHayashiTokeiGUIResource.h"
 #include "ControlHayashiTokeiGUI.h"
 #include "ControlHayashiTokeiGUIForm.h"

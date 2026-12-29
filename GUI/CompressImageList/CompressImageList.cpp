@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: CompressImageList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: ModeToDisplayList:bool
+@role: Listbox for selecting images to compress. Used by operator to choose images for compression.
+@END_OPENAA_CATALOG */
+
 #include "CompressImageListResource.h"
 
 #include "CompressImageList.h"

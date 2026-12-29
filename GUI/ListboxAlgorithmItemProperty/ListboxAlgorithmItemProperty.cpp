@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ListboxAlgorithmItemProperty
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Listbox for viewing algorithm item properties. Used by operators to inspect and adjust algorithm parameters.
+@END_OPENAA_CATALOG */
+
 #include "ListboxAlgorithmItemPropertyResource.h"
 
 #include "ListboxAlgorithmItemProperty.h"

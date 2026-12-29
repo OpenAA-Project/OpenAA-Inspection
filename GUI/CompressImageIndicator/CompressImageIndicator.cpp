@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Display
+@dll_name: CompressImageIndicator
+@default_zone: RIGHT_TOP
+@container_type: none
+@role: Displays compression status (e.g., count of compressed images) for the operator to monitor.
+@END_OPENAA_CATALOG */
+
 #include "CompressImageIndicatorResource.h"
 
 #include <QColor>

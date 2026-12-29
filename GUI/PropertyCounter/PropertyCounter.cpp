@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyCounter
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to display counter inspection properties (e.g., counts, statistics).
+@END_OPENAA_CATALOG */
 
 #include "PropertyCounter.h"
 #include "PropertyCounterForm.h"

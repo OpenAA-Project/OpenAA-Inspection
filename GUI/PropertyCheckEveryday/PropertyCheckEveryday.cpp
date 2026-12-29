@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyCheckEveryday
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to display properties of the CheckEveryday inspection feature.
+@END_OPENAA_CATALOG */
 
 #include "PropertyCheckEverydayFormResource.h"
 #include "PropertyCheckEveryday.h"

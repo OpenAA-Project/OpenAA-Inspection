@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyHoleWall
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator button to open the property panel for HoleWall inspection algorithm.
+@END_OPENAA_CATALOG */
+
 #include "PropertyHoleWallInspection.h"
 #include "PropertyHoleWallInspectionForm.h"
 #include "XDisplayImage.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowCheckBrightness
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Displays brightness measurement results for the current image. Used by operators to monitor image quality.
+@END_OPENAA_CATALOG */
+
 #include "ShowCheckBrightnessPanelResource.h"
 #include "ShowCheckBrightnessPanel.h"
 #include "ShowCheckBrightnessPanelForm.h"

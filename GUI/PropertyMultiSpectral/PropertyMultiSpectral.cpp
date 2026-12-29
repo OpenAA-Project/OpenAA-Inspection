@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyMultiSpectral
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator interface for configuring multi-spectral imaging parameters.
+@END_OPENAA_CATALOG */
+
 //#include "AlignmentProjectionFormResource.h"
 #include "PropertyMultiSpectral.h"
 #include "PropertyMultiSpectralForm.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: PanelFromSeq
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, AlignAttr:AlignLeft,AlignCenter, CFont:QFont
+@role: Displays formatted messages (text) for operators using configurable character/background colors, alignment, and fonts.
+@END_OPENAA_CATALOG */
+
 #include "GeneralPanelFromSeqResource.h"
 
 #include "GeneralPanelFromSeq.h"

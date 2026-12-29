@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ImageTransformer
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, NormalColor:QColor, PushedColor:QColor, CFont:QFont
+@role: Operator button to trigger image transformation with customizable text and colors.
+@END_OPENAA_CATALOG */
+
 #include "ButtonImageTransformerResource.h"
 
 #include "ButtonImageTransformer.h"

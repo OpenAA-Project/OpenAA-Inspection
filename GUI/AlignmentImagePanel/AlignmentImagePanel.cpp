@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: AlignmentImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@link_fields: ImageControlToolsName
+@role: Displays alignment images for manual adjustment by the operator.
+@END_OPENAA_CATALOG */
 
 #include "AlignmentImagePanel.h"
 #include "XCrossObj.h"

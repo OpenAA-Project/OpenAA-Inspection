@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: StartCaptureOnlyTarget
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, WaitingMilisecForSlave:int32
+@role: Operator button to initiate capture into target. Used to start the inspection sequence.
+@END_OPENAA_CATALOG */
+
 //#include "StartCaptureOnlyTargetResource.h"
 //#include "StartInspectionButtonFormResource.h"
 #include "StartCaptureOnlyTarget.h"

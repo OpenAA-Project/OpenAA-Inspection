@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SelectStackedPage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: StackFormInst:QString, Msg:QStringList, CharColor:QColor, CFont:QFont, FirstPage:int32
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSelectStackedPage.h"
 #include "XGeneralFunc.h"
 #include "XMacroFunction.h"

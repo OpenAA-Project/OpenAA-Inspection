@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Camera
+@dll_name: ResetCameraSeq
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: SystemRegisterNo:int32
+@role: Operator button to reset camera sequence via system register number.
+@END_OPENAA_CATALOG */
+
 #include "ResetCameraSeqResource.h"
 
 #include "ResetCameraSeq.h"

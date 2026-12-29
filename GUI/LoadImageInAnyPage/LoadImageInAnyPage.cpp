@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: LoadImageInAnyPage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ToMaster:bool, InPage:int32
+@role: Operator button to load image files (PIX) into any page of the visual inspection system.
+@END_OPENAA_CATALOG */
+
 #include "LoadImageInAnyPageResource.h"
 
 #include "LoadImageInAnyPage.h"

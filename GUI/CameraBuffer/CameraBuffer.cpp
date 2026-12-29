@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Camera
+@dll_name: Buffer
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: SystemRegisterNo:int32
+@role: Operator tool to check camera buffer sequence status.
+@END_OPENAA_CATALOG */
+
 #include "CameraBufferResource.h"
 
 #include "CameraBuffer.h"

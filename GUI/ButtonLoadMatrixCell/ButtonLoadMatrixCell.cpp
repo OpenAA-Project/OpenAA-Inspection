@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Review
+@dll_name: LoadMatrixCell
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileName:QString
+@role: Operator button to load MatrixCell files from disk. Displays file path in status bar.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLoadMatrixCellResource.h"
 
 #include "ButtonLoadMatrixCell.h"

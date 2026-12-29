@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: PropertyStepLineEnhancerL
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Property panel for adjusting line enhancement parameters in a step. Used by the operator to configure the step.
+@END_OPENAA_CATALOG */
+
 #include "PropertyStepLineEnhancerL.h"
 
 PropertyStepLineEnhancerL::PropertyStepLineEnhancerL()

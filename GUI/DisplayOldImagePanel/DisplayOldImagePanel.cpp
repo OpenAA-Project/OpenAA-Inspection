@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Marking
+@dll_name: DisplayOldImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Operator panel for viewing historical marking images during visual inspection.
+@END_OPENAA_CATALOG */
+
 #include "DisplayOldImagePanelResource.h"
 #include "DisplayOldImagePanel.h"
 

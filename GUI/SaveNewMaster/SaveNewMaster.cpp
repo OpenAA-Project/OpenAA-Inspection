@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: SaveNewMaster
+@default_zone: TOP_BAR
+@container_type: none
+@role: Operator panel for saving a new master image.
+@END_OPENAA_CATALOG */
+
 #include "SaveNewMasterResource.h"
 
 #include "SaveNewMaster.h"

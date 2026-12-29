@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: GeneralPanel
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@properties: BaseCol:QColor
+@role: Operator panel for adjusting general inspection parameters such as base color.
+@END_OPENAA_CATALOG */
+
 #include "GeneralPanelResource.h"
 
 #include "GeneralPanel.h"

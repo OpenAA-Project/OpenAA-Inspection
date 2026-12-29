@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: DisplayTargetList
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: RelatedInst:QStringList
+@role: Displays total inspection count for operators to monitor progress. Used in status readouts.
+@END_OPENAA_CATALOG */
 
 #include "DisplayTargetList.h"
 #include "XGeneralDialog.h"

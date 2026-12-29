@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Light
+@dll_name: CCSControl2
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator control panel for 2-channel light source (CCS 2Ch) with on/off and intensity controls.
+@END_OPENAA_CATALOG */
+
 #include "CCSControl2GUIResource.h"
 #include "CCSControl2GUI.h"
 #include "LightCCSControl2GUIForm.h"

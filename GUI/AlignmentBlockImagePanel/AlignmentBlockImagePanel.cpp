@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: AlignmentBlockImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Displays alignment block image for visual inspection. Used by operator to verify alignment.
+@END_OPENAA_CATALOG */
 
 #define _USE_MATH_DEFINES
 #include <math.h>

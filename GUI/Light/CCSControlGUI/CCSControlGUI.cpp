@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Light
+@dll_name: CCSControl
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator control interface for a single-channel CCS device (e.g., camera/sensor) with manual operation buttons.
+@END_OPENAA_CATALOG */
+
 #include "CCSControlGUIResource.h"
 #include "CCSControlGUI.h"
 #include "LightCCSControlGUIForm.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveAllOpinions
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to save inspection opinions with comments to a file.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSaveAllOpinionsResource.h"
 #include "ButtonSaveAllOpinions.h"
 #include "XStatusController.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SynchronizeImagePanel
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: ButtonTitle:QString, ButtonFont:QFont, UncheckedColor:QColor, ActiveColor:QColor, SrcAlgoImagePanelRoot:QString, SrcAlgoImagePanelName:QString, SrcAlgoImagePanelInst:QString, TargetImagePanelRoot:QString, TargetImagePanelName:QString, TargetImagePanelInst:QString
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSynchronizeImagePanelResource.h"
 
 #include "ButtonSynchronizeImagePanel.h"

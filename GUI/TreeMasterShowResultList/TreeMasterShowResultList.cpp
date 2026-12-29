@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: List
+@dll_name: TreeMasterShowResult
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays TreeMaster inspection results (NG items) as a list for operator review.
+@END_OPENAA_CATALOG */
+
 #include "TreeMasterShowResultForm.h"
 #include "TreeMasterShowResultListResource.h"
 #include "XDLLOnly.h"

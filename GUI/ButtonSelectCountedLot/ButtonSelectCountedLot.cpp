@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SelectCountedLot
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to open select-lot dialog with counter functionality.
+@END_OPENAA_CATALOG */
+
 //#include "ButtonSelectLotResource.h"
 #include "ButtonSelectCountedLot.h"
 #include "XExecuteInspectBase.h"

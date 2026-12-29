@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PasswordOpener
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ExpiredTimeSec:int32
+@role: Operator button to expire password (enable password reset) with configurable message, color, and font.
+@END_OPENAA_CATALOG */
+
 #include "ButtonPasswordOpenerResource.h"
 #include "ButtonPasswordOpener.h"
 #include "XGeneralFunc.h"

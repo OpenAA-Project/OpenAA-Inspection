@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyMakeAverageImage
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for configuring the MakeAverageImage algorithm parameters. Used by engineers to set averaging options.
+@END_OPENAA_CATALOG */
+
 #include "PropertyMakeAverageImageResource.h"
 #include "PropertyMakeAverageImage.h"
 #include "PropertyMakeAverageImageForm.h"

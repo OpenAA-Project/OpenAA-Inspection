@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: AppendAlgorithm
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, AlgorithmRoot:QString, AlgorithmName:QString
+@role: Operator button to load and append an algorithm from a saved file.
+@END_OPENAA_CATALOG */
+
 #include "ButtonAppendAlgorithmResource.h"
 #include "ButtonAppendAlgorithm.h"
 #include <QFile>

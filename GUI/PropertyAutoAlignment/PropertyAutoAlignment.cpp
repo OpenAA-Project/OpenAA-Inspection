@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAutoAlignment
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for AutoAlignment algorithm configuration used by operators.
+@END_OPENAA_CATALOG */
+
 #include "PropertyAutoAlignmentFormResource.h"
 #include "PropertyAutoAlignment.h"
 #include "PropertyAutoAlignmentForm.h"

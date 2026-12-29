@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShadowToShow
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Toggle button to show/hide shadow effect on the main image. Used by operator for visual inspection.
+@END_OPENAA_CATALOG */
+
 #include "ButtonShadowToShow.h"
 #include "XGUI.h"
 #include "XAlgorithmBase.h"

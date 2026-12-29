@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowSeqMessage
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: CharColor:QColor, BackColor:QColor, AlignAttr:AlignLeft,AlignCenter, CFont:QFont, SystemRegisterNo:int32
+@role: Operator-facing panel that displays a sequence message (e.g., step status) in the status area.
+@END_OPENAA_CATALOG */
+
 #include "ShowSeqMessageResource.h"
 
 #include "ShowSeqMessage.h"

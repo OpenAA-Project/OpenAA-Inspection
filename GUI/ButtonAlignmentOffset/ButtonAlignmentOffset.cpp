@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: AlignmentOffset
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, MaxOffsetXDot:int32, MaxOffsetYDot:int32
+@role: Operator button to set alignment offset by opening a configuration form. Used to adjust the alignment offset for visual inspection.
+@END_OPENAA_CATALOG */
 
 #include "ButtonAlignmentOffset.h"
 #include "XDataInLayer.h"

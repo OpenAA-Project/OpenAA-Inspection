@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: AutoScanningMode
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, DefaultPushed:bool, RegNoInFlagSet:int32
+@role: Checkable operator toggle button to enable/disable auto scanning mode.
+@END_OPENAA_CATALOG */
 
 #include "ButtonAutoScanningMode.h"
 #include "ButtonAutoMode.h"

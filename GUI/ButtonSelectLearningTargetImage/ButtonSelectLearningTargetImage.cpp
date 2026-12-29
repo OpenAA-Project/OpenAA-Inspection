@@ -16,6 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SelectLearningTargetImage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@link_fields: DisplayImageRoot, DisplayImageName, DisplayImageInst
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, DisplayImageRoot:QString, DisplayImageName:QString, DisplayImageInst:QString
+@role: Operator button to select a target learning image for the inspection system.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSelectLearningTargetImageResource.h"
 #include "XSelectLearningPacketResource.h"
 #include "ButtonSelectLearningTargetImage.h"

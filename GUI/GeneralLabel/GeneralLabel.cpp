@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: Label
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, AlignAttr:AlignLeft,AlignCenter, CFont:QFont
+@role: Displays operator status and instruction text.
+@END_OPENAA_CATALOG */
+
 #include "GeneralLabelResource.h"
 
 #include "GeneralLabel.h"

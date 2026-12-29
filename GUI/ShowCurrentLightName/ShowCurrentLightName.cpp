@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Light
+@dll_name: ShowCurrentLightName
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: CFont:QFont
+@role: Operator label showing current light name.
+@END_OPENAA_CATALOG */
+
 #include "ShowCurrentLightName.h"
 #include "ShowCurrentLightNameForm.h"
 

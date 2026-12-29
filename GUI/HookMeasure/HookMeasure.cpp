@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: HookMeasure
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: HookTargetListInst:QStringList, CursorType:CustomCursors,Cross,Arrow
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
 
 #include "HookMeasureForm.h"
 #include <QFile>

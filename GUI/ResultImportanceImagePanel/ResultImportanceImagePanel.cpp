@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ResultImportanceImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays critical defect regions in inspection results for operator review.
+@END_OPENAA_CATALOG */
+
 #include "ResultImportanceImagePanelResource.h"
 
 #include "ResultImportanceImagePanel.h"

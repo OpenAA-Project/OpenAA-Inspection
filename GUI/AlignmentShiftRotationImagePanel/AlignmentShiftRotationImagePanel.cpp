@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: AlignmentShiftRotationImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays master and result images for alignment/shift/rotation algorithm. Used by operator to view inspection results.
+@END_OPENAA_CATALOG */
+
 #include "AlignmentShiftRotationImagePanel.h"
 #include "XCrossObj.h"
 #include "XGUIDLL.h"

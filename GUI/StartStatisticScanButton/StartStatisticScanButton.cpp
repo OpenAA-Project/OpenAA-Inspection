@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: StartStatisticScanButton
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to trigger statistic scan operation.
+@END_OPENAA_CATALOG */
 
 #include "StartStatisticScanButtonForm.h"
 #include "StartStatisticScanButtonResource.h"

@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyNamingForm
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays naming properties for objects in the inspection. Used by operators to configure naming attributes.
+@END_OPENAA_CATALOG */
+
 #include "PropertyNamingFormResource.h"
 #include "PropertyNaming.h"
 #include "XDLLOnly.h"

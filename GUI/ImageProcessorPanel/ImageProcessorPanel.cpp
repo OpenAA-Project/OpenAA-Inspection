@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ImageProcessorPanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Primary display panel for camera, master, and result images. Used by operators to monitor inspection.
+@END_OPENAA_CATALOG */
+
 #include "ImageProcessorPanelResource.h"
 
 #include "ImageProcessorPanel.h"

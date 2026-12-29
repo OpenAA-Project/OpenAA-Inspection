@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SetFilterToMoveXY
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, DefaultPushed:bool
+@role: Operator button to set filter shift values. Used for adjusting XY movement of the filter during inspection.
+@END_OPENAA_CATALOG */
 
 #include "SetFilterToMoveXYFromResource.h"
 #include "SetFilterToMoveXY.h"

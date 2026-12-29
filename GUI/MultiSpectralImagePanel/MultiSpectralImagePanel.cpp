@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: MultiSpectralImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Multi-spectral image display panel for visual inspection. Used by operators.
+@END_OPENAA_CATALOG */
+
 #include "MultiSpectralImagePanel.h"
 #include "XCrossObj.h"
 #include "XGUI.h"

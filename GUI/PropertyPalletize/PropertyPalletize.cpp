@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyPalletize
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Engineer configuration panel for Palletize algorithm parameters.
+@END_OPENAA_CATALOG */
 
 #include "PropertyPalletize.h"
 #include "PropertyPalletizeForm.h"

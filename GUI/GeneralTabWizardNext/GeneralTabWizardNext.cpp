@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: TabWizardNext
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, TagWizardName:QString
+@role: Operator navigation button to advance to the next step in a wizard tab.
+@END_OPENAA_CATALOG */
+
 #include "GeneralTabWizardNextResource.h"
 
 #include "GeneralTabWizardNext.h"

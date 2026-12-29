@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShowMinMax
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: ShowButtons:bool, StartupSize:Normal.Minimize,Maximize, CloseButton:bool, MinXMainWindow:int32, MinYMainWindow:int32, MaxXMainWindow:int32, MaxYMainWindow:int32
+@role: Toggle visibility of minimize/maximize/close buttons on the main window. Used by operator to adjust window controls.
+@END_OPENAA_CATALOG */
+
 #include "ShowMinMaxButtonResource.h"
 
 #include "ShowMinMaxButton.h"

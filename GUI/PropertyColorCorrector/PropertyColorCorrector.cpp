@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyColorCorrector
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for color correction parameters. Used by operators to adjust color correction settings.
+@END_OPENAA_CATALOG */
 
 #include "PropertyColorCorrector.h"
 #include "PropertyColorCorrectorForm.h"

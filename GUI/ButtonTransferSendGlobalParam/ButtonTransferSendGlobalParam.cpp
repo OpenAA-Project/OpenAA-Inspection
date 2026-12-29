@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Transfer
+@dll_name: SendGlobalParam
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString
+@role: Operator button to send global parameters via transfer protocol with context menu for host configuration.
+@END_OPENAA_CATALOG */
+
 #include "ButtonTransferSendGlobalParamResource.h"
 
 #include "ButtonTransferSendGlobalParam.h"

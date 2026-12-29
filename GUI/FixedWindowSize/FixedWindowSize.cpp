@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: FixedWindowSize
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: PosLeft:int32, PosTop:int32, PosRight:int32, PosBottom:int32
+@role: Defines fixed window boundaries for image display. Used by operators to set crop regions.
+@END_OPENAA_CATALOG */
+
 #include "FixedWindowSizeResource.h"
 
 #include "FixedWindowSize.h"

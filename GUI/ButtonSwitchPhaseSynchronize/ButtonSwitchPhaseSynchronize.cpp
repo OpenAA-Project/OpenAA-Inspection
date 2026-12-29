@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SwitchPhaseSynchronize
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator toggle button to enable/disable phase synchronization across all inspection phases.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSwitchPhaseSynchronize.h"
 #include "XGUI.h"
 #include "XAlgorithmBase.h"

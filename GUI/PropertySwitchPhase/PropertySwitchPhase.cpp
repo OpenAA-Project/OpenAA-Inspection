@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertySwitchPhase
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Engineer button to display the property panel for SwitchPhase.
+@END_OPENAA_CATALOG */
+
 #include "PropertySwitchPhaseResource.h"
 #include "XGUIDLL.h"
 #include "PropertySwitchPhase.h"

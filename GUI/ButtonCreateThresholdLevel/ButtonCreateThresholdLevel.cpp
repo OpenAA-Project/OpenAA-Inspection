@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CreateThresholdLevel
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to open dialog for creating or editing threshold levels.
+@END_OPENAA_CATALOG */
+
 #include "ButtonCreateThresholdLevelResource.h"
 #include "ButtonCreateThresholdLevel.h"
 #include "CreateThresholdLevelDialog.h"

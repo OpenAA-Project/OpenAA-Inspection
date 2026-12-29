@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ProgressOnIdle
+@default_zone: RIGHT_TOP
+@container_type: none
+@role: Displays a progress bar when the system is idle, providing visual feedback to the operator.
+@END_OPENAA_CATALOG */
+
 #include "ProgressOnIdleResource.h"
 #include "ProgressOnIdle.h"
 #include "ProgressOnIdleForm.h"

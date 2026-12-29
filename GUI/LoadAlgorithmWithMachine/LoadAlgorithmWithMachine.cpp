@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ButtonLoadAlgorithmWithMachine
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, AlgorithmRoot:QString, AlgorithmName:QString
+@role: Operator button to open a dialog for loading an algorithm by machine ID.
+@END_OPENAA_CATALOG */
+
 #include "LoadAlgorithmWithMachineResource.h"
 #include "LoadAlgorithmWithMachine.h"
 #include <QFile>

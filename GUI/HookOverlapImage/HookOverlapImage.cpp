@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: HookOverlapImage
+@default_zone: MAIN_LEFT
+@container_type: none
+@link_fields: HookTargetListInst
+@properties: HookTargetListInst:QStringList, ImageType:MasterImage,TargetImage,BitImage,CameraRawImage, ShowNGMarkInTarget:bool, SliderDirection:RightFaint,LeftFaint
+@role: Overlays master and target images for visual inspection. Used by operators to compare images.
+@END_OPENAA_CATALOG */
 
 #include "HookOverlapImageForm.h"
 #include <QFile>

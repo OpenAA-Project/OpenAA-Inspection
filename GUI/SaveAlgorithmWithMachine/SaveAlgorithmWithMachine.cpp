@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveAlgorithmWithMachine
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, AlgorithmRoot:QString, AlgorithmName:QString
+@role: Operator button to save an algorithm with machine ID. Shows a dialog for file selection and saving.
+@END_OPENAA_CATALOG */
+
 #include "SaveAlgorithmWithMachineResource.h"
 #include "SaveAlgorithmWithMachine.h"
 #include <QFile>

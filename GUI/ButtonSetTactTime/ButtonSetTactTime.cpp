@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: SetTactTime
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator panel for setting the tact-time (cycle time) in the inspection process.
+@END_OPENAA_CATALOG */
 
 #include "ButtonSetTactTime.h"
 #include "XDataInLayer.h"

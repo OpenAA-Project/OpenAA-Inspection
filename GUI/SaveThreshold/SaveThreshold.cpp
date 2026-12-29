@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: SaveThreshold
+@default_zone: BOTTOM_BAR
+@container_type: none
+@role: Operator button to save current threshold settings to persistent storage.
+@END_OPENAA_CATALOG */
+
 #include "SaveThreshold.h"
 
 SaveThreshold::SaveThreshold()

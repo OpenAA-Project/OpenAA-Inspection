@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: PieceDefImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays the master piece definition image for visual inspection. Used by the operator to reference the standard image.
+@END_OPENAA_CATALOG */
+
 #include "PieceDefImagePanelResource.h"
 
 

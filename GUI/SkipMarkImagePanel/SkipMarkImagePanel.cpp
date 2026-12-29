@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: SkipMarkImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: horizontal
+@role: Displays camera and result images for skip mark inspection. Used by operators to view inspection results.
+@END_OPENAA_CATALOG */
+
 #include "SkipMarkImagePanelResource.h"
 
 

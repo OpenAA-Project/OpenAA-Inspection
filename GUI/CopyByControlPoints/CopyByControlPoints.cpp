@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: CopyByControlPoints
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FromToArray:QByteArray, AlgorithmRootName:QByteArray
+@role: Operator button to copy image data using control points. Used for duplicating layers with control point alignment.
+@END_OPENAA_CATALOG */
 
 #include "CopyByControlPoints.h"
 #include "XGeneralDialog.h"

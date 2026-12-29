@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: VCutImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Operator monitoring panel for VCUT camera images and inspection results.
+@END_OPENAA_CATALOG */
+
 #include "VCutImagePanelResource.h"
 
 #include "VCutImagePanel.h"

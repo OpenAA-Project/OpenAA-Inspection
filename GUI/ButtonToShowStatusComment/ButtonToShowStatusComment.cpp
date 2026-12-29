@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ExecuteShowStatusComment
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, ExecStatusComment:QString, InitialPushed:bool
+@role: Operator button to trigger display of a status comment window with configurable text and appearance.
+@END_OPENAA_CATALOG */
+
 #include "ButtonToShowStatusComment.h"
 #include "XGeneralDialog.h"
 #include "XGeneralFunc.h"

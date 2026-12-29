@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SaveInitialLoadGUIData
+@default_zone: TOP_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, InitialFileName:QString
+@role: Button for saving and loading GUI data configuration. Used by operators to manage saved settings.
+@END_OPENAA_CATALOG */
+
 //#include "ButtonSaveInitialLoadGUIDataResource.h"
 #include "ButtonSaveInitialLoadGUIData.h"
 #include <QMessageBox>

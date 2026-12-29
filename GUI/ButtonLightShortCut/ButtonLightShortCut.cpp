@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Light
+@dll_name: ButtonLightShortCut
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CFont:QFont, ButtonColor:QColor, IDNumber:int32, ShortcutKey:int32
+@role: Operator button with customizable message and shortcut key for cycle time monitoring.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLightShortCutResource.h"
 
 #include "ButtonLightShortCut.h"

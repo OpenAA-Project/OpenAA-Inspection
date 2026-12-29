@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyAutoPCBHoleAligner
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Operator interface for configuring AutoPCBHoleAligner algorithm parameters.
+@END_OPENAA_CATALOG */
+
 #include "PropertyAutoPCBHoleAlignerFormResource.h"
 #include "PropertyAutoPCBHoleAligner.h"
 #include "PropertyAutoPCBHoleAlignerForm.h"

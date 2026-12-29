@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowColorDifferenceResultList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: Horizontal:bool
+@role: Displays a table of color difference inspection results (NG items) for operator review.
+@END_OPENAA_CATALOG */
 
 #include "ShowColorDifferenceResultList.h"
 #include "ShowColorDifferenceResultListForm.h"

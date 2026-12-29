@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: DentImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@link_fields: ImageControlToolsName
+@role: Displays dent inspection images and annotations for operator review.
+@END_OPENAA_CATALOG */
+
 //#include "DentImagePanelResource.h"
 
 #include "DentImagePanel.h"

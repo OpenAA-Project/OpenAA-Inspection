@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: LoadHistogramData
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to load histogram data from a file for analysis.
+@END_OPENAA_CATALOG */
+
 #include "ButtonLoadHistogramDataResource.h"
 #include "ButtonLoadHistogramData.h"
 #include <QFile>

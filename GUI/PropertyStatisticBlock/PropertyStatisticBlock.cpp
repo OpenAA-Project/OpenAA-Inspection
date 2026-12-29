@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyStatisticBlockForm
+@default_zone: RIGHT_MIDDLE
+@container_type: panel
+@child_direction: vertical
+@role: Displays statistical properties for block inspection. Used by operators to monitor results.
+@END_OPENAA_CATALOG */
+
 #include "EditStatisticBlockLibraryResource.h"
 #include "PropertyStatisticBlock.h"
 #include "PropertyStatisticBlockForm.h"

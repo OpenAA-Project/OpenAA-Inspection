@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: SwitchPhaseImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Operator image panel for switching between inspection phases during visual inspection.
+@END_OPENAA_CATALOG */
+
 //#include "SwitchPhaseImagePanelResource.h"
 #include "SwitchPhaseImagePanel.h"
 #include "XCrossObj.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Camera
+@dll_name: ChangeSetting
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, CameraSettingFileName:FileName
+@role: Toggle button for operator to change camera settings (e.g., set mode or load preset).
+@END_OPENAA_CATALOG */
+
 #include "ChangeCameraSettingResource.h"
 #include "ChangeCameraSetting.h"
 #include "XDataInLayer.h"

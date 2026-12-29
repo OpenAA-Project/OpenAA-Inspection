@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: TabWizard
+@default_zone: RIGHT_MIDDLE
+@container_type: tab
+@properties: Msgs:QStringList, TabPosition:Left,Right, ButtonFont:QFont, UncheckedColor:QColor, ActiveColor:QColor, CheckedColor:QColor, CommonWidth:int32, ButtonStyle:QString, RegNo:int32
+@role: Tab-based wizard for configuring inspection parameters, used by operators to guide through setup steps.
+@END_OPENAA_CATALOG */
+
 #include "GeneralTabWizardResource.h"
 
 #include "GeneralTabWizard.h"

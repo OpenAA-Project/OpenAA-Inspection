@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SelectMultiDelivery
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, MaxLines:int32
+@role: Operator button to open a multi-delivery selection dialog.
+@END_OPENAA_CATALOG */
+
 #include "ButtonSelectMultiDeliveryResource.h"
 #include "ButtonSelectMultiDelivery.h"
 #include "XExecuteInspectBase.h"

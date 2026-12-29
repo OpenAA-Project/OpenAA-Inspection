@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowTopBottomSideInfo
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@properties: ShowMasterID:bool, ShowMasterName:bool, ShowLotID:bool, ShowLotName:bool, ShowWorkerID:bool, ShowWorkerName:bool, TitleMasterID:QString, TitleMasterName:QString, TitleLotID:QString, TitleLotName:QString, TitleWorkerID:QString, TitleWorkerName:QString
+@role: Displays master, lot, and worker IDs and names for operator reference.
+@END_OPENAA_CATALOG */
+
 #include "ShowTopBottomSideInfoResource.h"
 
 #include "ShowTopBottomSideInfo.h"

@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: DisplayStatus
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Status display widget for operator monitoring with configurable text color and background.
+@END_OPENAA_CATALOG */
+
 #include "DisplayStatusResource.h"
 
 #include "DisplayStatusForm.h"

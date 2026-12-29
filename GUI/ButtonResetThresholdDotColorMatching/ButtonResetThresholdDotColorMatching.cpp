@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ResetThresholdDotColorMatching
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to reset DotColorMatching threshold value.
+@END_OPENAA_CATALOG */
+
 #include "ButtonResetThresholdDotColorMatching.h"
 #include "XGeneralFunc.h"
 #include "XAlgorithmBase.h"

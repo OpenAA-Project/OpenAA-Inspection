@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SnapImage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont, FileNameFormat:QString
+@role: Operator button to capture current target buffer image and save as PNG file with configurable format and folder.
+@END_OPENAA_CATALOG */
 
 #include "ButtonToSnapImage.h"
 #include "XGeneralDialog.h"

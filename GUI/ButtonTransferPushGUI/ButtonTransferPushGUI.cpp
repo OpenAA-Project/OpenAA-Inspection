@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Transfer
+@dll_name: PushGUI
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, GUIRoot:QString, GUIName:QString, GUIInst:QString
+@role: Operator push button to initiate transfer operations.
+@END_OPENAA_CATALOG */
+
 #include "ButtonTransferPushGUIResource.h"
 
 #include "ButtonTransferPushGUI.h"

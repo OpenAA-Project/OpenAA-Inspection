@@ -16,6 +16,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: SetAngleInspection
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator configuration panel for setting angle inspection parameters (e.g., angle value, tolerance).
+@END_OPENAA_CATALOG */
 
 #include "SetAngleInspectionForm.h"
 #include <QIcon>

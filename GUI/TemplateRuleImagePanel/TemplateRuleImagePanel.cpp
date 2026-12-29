@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: TemplateRuleImagePanel
+@default_zone: MAIN_LEFT
+@container_type: panel
+@child_direction: vertical
+@role: Displays master and result images for template rule inspection; used by operators to verify alignment.
+@END_OPENAA_CATALOG */
+
 #include "TemplateRuleImagePanel.h"
 #include "XCrossObj.h"
 #include "XGUI.h"

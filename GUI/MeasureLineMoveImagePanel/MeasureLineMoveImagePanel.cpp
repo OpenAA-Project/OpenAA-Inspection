@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Measure
+@dll_name: MeasureLineMoveImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays measurement image with moving line. Operator uses to monitor the process.
+@END_OPENAA_CATALOG */
+
 #include "MeasureLineMoveImagePanelResource.h"
 
 #include "MeasureLineMoveImagePanel.h"

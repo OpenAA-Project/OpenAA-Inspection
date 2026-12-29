@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: OCRImagePanel
+@default_zone: MAIN_LEFT
+@container_type: none
+@role: Displays OCR results (text and regions) on the main image viewer for operator inspection.
+@END_OPENAA_CATALOG */
+
 //#include "OCRImagePanelResource.h"
 
 #include "OCRImagePanel.h"

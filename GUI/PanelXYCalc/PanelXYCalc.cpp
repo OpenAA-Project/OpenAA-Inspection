@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: PanelXYCalc
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: LimitMaxX:int32, LimitMaxY:int32, ModeIncrementStrategy:bool, ModeXDirection:True,False,FlipTrue,FlipFalse, ModeYDirection:True,False,FlipTrue,FlipFalse, SwitchLabel:bool, ReflectOnlyWindowX:bool, ReflectOnlyWindowY:bool, ModeToChangePageCount:bool
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
+
 #include "PanelXYCalcResource.h"
 
 #include "PanelXYCalc.h"

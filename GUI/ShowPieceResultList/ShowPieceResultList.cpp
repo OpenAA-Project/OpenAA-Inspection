@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Inspection
+@dll_name: ShowPieceResultList
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Displays a list of NG piece results for operator review.
+@END_OPENAA_CATALOG */
+
 #include "ShowPieceResultListResource.h"
 #include "ShowPieceResultList.h"
 #include "ShowPieceResultListForm.h"

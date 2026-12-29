@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: ShiftImage
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: Msg:QString, CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Operator button to shift image horizontally or vertically. Used for adjusting the image position in the visual inspection workflow.
+@END_OPENAA_CATALOG */
+
 #include "ButtonShiftImage.h"
 #include "XGeneralDialog.h"
 #include "XGeneralFunc.h"

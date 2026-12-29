@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: General
+@dll_name: ShowCurrentTime
+@default_zone: RIGHT_TOP
+@container_type: none
+@properties: CharColor:QColor, BackColor:QColor, CFont:QFont
+@role: Displays current system time for operator monitoring.
+@END_OPENAA_CATALOG */
 
 #include "ShowCurrentTime.h"
 #include <QFile>

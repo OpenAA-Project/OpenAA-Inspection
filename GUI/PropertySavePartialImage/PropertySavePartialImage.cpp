@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertySavePartialImage
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Operator button to configure partial image saving parameters in the property panel.
+@END_OPENAA_CATALOG */
+
 //#include "PropertySavePartialImageFormResource.h"
 #include "PropertySavePartialImage.h"
 #include "PropertySavePartialImageForm.h"

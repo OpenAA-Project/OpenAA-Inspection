@@ -16,6 +16,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: SwapIn
+@default_zone: MAIN_LEFT
+@container_type: none
+@properties: Msg:QString, CFont:QFont, ButtonColor:QColor, MasterImage:bool
+@role: Operator button to swap the current image buffer with the master image. Used in the main image viewing area.
+@END_OPENAA_CATALOG */
+
 //#include "ButtonSwapInResource.h"
 
 #include "ButtonSwapIn.h"

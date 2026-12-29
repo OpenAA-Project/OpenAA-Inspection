@@ -16,6 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* @OPENAA_CATALOG
+@dll_root: Button
+@dll_name: PropertyLineEnhancer
+@default_zone: RIGHT_MIDDLE
+@container_type: none
+@role: Property panel for LineEnhancer algorithm parameters. Used by engineers to adjust line enhancement settings.
+@END_OPENAA_CATALOG */
+
 #include "PropertyLineEnhancerResource.h"
 #include "XGUIDLL.h"
 #include "PropertyLineEnhancer.h"

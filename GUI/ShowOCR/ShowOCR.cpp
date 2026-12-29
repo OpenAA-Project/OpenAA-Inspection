@@ -16,7 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
+/* @OPENAA_CATALOG
+@dll_root: Panel
+@dll_name: ShowOCR
+@default_zone: BOTTOM_BAR
+@container_type: none
+@properties: MessageSize:QFont, ColorOCR:QColor, ColorNoOCR:QColor, Phase:int32, Page:int32, ItemName:QString
+@role: Checkable operator toggle button that controls a sequence register bit with optional shortcut key.
+@END_OPENAA_CATALOG */
 
 #include "ShowOCR.h"
 #include "XGUIDLL.h"
