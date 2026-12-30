@@ -331,9 +331,9 @@ Global
 		{DCA5DA09-AC94-4F6E-9DED-9B5979564393} = {DCFAD182-254E-4BDB-9E9C-F60F28D48D30}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {FBBDCDCC-8229-4739-8297-089151B7BA01}
-		QtVersion = $(DefaultQtVersion)
 		Qt5Version = $(DefaultQtVersion)
+		QtVersion = $(DefaultQtVersion)
+		SolutionGuid = {FBBDCDCC-8229-4739-8297-089151B7BA01}
 	EndGlobalSection
 	GlobalSection(Qt) = preSolution
 		Integration = True

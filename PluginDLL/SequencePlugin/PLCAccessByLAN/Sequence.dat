@@ -1,0 +1,469 @@
+//=============================================================================
+// PLCAccessByLAN プラグイン使用サンプル (Sequence.dat)
+//
+// 対象システム : Regulus64 シーケンス制御
+// 対応PLC      : 三菱電機 (Q/iQ-R/iQ-F/L), OMRON (FINS/TCP),
+//                キーエンス (KV 上位リンク / MC互換),
+//                シーメンス (S7-300/400/1200/1500),
+//                安川電機 (MP2000/MP3000 拡張MEMOBUS / MC互換)
+// 対応OS       : Windows 11 / Linux / Raspberry Pi
+//
+// 使い方:
+//   1. 下の「#DLLVar vPLC」行で使用するPLC・OSに合わせて1行だけ有効化してください。
+//   2. 「#Sequence InitDeviceMap:Begin」内で、該当PLCのデバイス名定義を1ブロック有効化してください。
+//   3. 実機運用前に必ずテスト用レジスタで通信・ハンドシェイク動作を確認してください。
+//=============================================================================
+
+#title "PLC LAN通信 検査装置シーケンス (PLCAccessByLAN)"
+
+//-----------------------------------------------------------------------------
+// DLLプラグイン定義 (#DLLVar)
+//   Windows 11         : "PluginDLL/PLCAccessByLAN.dll"
+//   Linux/Raspberry Pi : "PluginDLL/libPLCAccessByLAN.so"
+//   ※ QLibrary の自動解決により拡張子省略 "PluginDLL/PLCAccessByLAN" でも読込可能
+//-----------------------------------------------------------------------------
+
+// [1] 三菱電機 Qシリーズ (MCプロトコル 3Eバイナリ, 既定ポート: 5000)
+#DLLVar	vPLC : "PluginDLL/PLCAccessByLAN.dll", "PLCType=Mitsubishi;Address=192.168.1.39;Port=5000;ConnectionTimeout=2000;Timeout=1000;Retry=1;"
+
+// [1-Linux/RPi] 三菱電機 Qシリーズ (Linux / Raspberry Pi で実行する場合)
+//#DLLVar	vPLC : "PluginDLL/libPLCAccessByLAN.so", "PLCType=Mitsubishi;Address=192.168.1.39;Port=5000;ConnectionTimeout=2000;Timeout=1000;Retry=1;"
+
+// [2] OMRON CJ/CS/NJ/NX (FINS/TCP, 既定ポート: 9600, DA1/SA1省略時は自動取得)
+//#DLLVar	vPLC : "PluginDLL/PLCAccessByLAN.dll", "PLCType=Omron;Address=192.168.1.10;Port=9600;ConnectionTimeout=2000;Timeout=1000;Retry=1;"
+
+// [3] キーエンス KVシリーズ (上位リンク ASCII, 既定ポート: 8501)
+//#DLLVar	vPLC : "PluginDLL/PLCAccessByLAN.dll", "PLCType=Keyence;Address=192.168.1.20;Port=8501;ConnectionTimeout=2000;Timeout=1000;Retry=1;"
+
+// [3-MC] キーエンス KVシリーズ (MCプロトコル互換モード, 既定ポート: 5000)
+//#DLLVar	vPLC : "PluginDLL/PLCAccessByLAN.dll", "PLCType=KeyenceMC;Address=192.168.1.20;Port=5000;ConnectionTimeout=2000;Timeout=1000;Retry=1;"
+
+// [4] シーメンス S7-1200/1500 (S7comm, ポート: 102, Rack=0, Slot=1 ※S7-300はSlot=2)
+//#DLLVar	vPLC : "PluginDLL/PLCAccessByLAN.dll", "PLCType=Siemens;Address=192.168.1.30;Port=102;Rack=0;Slot=1;ConnectionTimeout=2000;Timeout=1000;Retry=1;"
+
+// [5] 安川電機 MP2000/MP3000 (拡張MEMOBUS 218ヘッダ, ポート: 10001, CpuNo=1)
+//#DLLVar	vPLC : "PluginDLL/PLCAccessByLAN.dll", "PLCType=Yaskawa;Address=192.168.1.40;Port=10001;CpuNo=1;ConnectionTimeout=2000;Timeout=1000;Retry=1;"
+
+// [5-MC] 安川電機 MPシリーズ (MCプロトコル互換モード, ポート: 5000)
+//#DLLVar	vPLC : "PluginDLL/PLCAccessByLAN.dll", "PLCType=YaskawaMC;Address=192.168.1.40;Port=5000;ConnectionTimeout=2000;Timeout=1000;Retry=1;"
+
+// [6] 外部INI設定ファイルを使用する場合 (AFVI_CommPLC 互換の [Tags] も利用可)
+//#DLLVar	vPLC : "PluginDLL/PLCAccessByLAN.dll", "ConfigFile=PLCAccessByLAN.ini;"
+
+#steptime	10
+
+//-----------------------------------------------------------------------------
+// 使用レジスタ割り当て一覧
+//   [ビットレジスタ]
+//     B0  : PLC接続確立済みフラグ (1:接続中, 0:未接続)
+//     B1  : PLC通信異常フラグ (WatchからMainへ通知)
+//     B2  : PLC非常停止検知フラグ
+//     B3  : ハートビート出力トグル値 (0 <-> 1)
+//     B4  : 通信断ログ出力済みフラグ
+//
+//   [ワードレジスタ]
+//     W0  : 定数 0 (WriteBit/WriteWord用)
+//     W1  : 定数 1 (WriteBit/WriteWord用)
+//     W10 : PLC読出: 検査開始要求ビット
+//     W11 : PLC読出: ワークID / 検査番号 (16bit)
+//     W12 : PLC読出: レシピ番号 / 座標 (32bit)
+//     W13 : PLC書込: 検査結果コード (1:OK, 2:NG)
+//     W14 : PLC書込: 累計検査数 (32bit)
+//     W15 : タイムアウト監視用タイマ (TWSet)
+//     W20 : Watch用: 非常停止ビット読出値
+//     W21 : Watch用: ハートビート書込値
+//     W90 : 最終PLCエラーコード
+//
+//   [浮動小数レジスタ]
+//     F20 : PLC読出: 検査しきい値 (32bit float)
+//     F21 : PLC書込: 計測値サンプル (32bit float)
+//
+//   [文字列レジスタ: PLCデバイスマップ (メーカー別切替箇所)]
+//     C0  : 入力ビット  検査開始要求 (PLC -> PC)
+//     C1  : 入力ビット  非常停止信号 (PLC -> PC)
+//     C2  : 出力ビット  PC準備完了   (PC -> PLC)
+//     C3  : 出力ビット  検査中ビジー (PC -> PLC)
+//     C4  : 出力ビット  検査完了     (PC -> PLC)
+//     C5  : 出力ビット  ハートビート (PC -> PLC)
+//     C6  : 入力ワード  ワークID 16bit (PLC -> PC)
+//     C7  : 入力DWord   レシピ/座標 32bit (PLC -> PC)
+//     C8  : 入力Float   しきい値 float (PLC -> PC)
+//     C9  : 入力String  品種名(8ワード分) "先頭,ワード数" (PLC -> PC)
+//     C10 : 出力ワード  検査結果コード 16bit (PC -> PLC)
+//     C11 : 出力DWord   累計検査数 32bit (PC -> PLC)
+//     C12 : 出力Float   計測値 float (PC -> PLC)
+//
+//   [文字列レジスタ: ワーク領域]
+//     C20 : ReadFloat 受信バッファ
+//     C21 : ReadString 受信バッファ (品種名)
+//     C22 : WriteFloat 送信コマンド組立バッファ
+//     C90 : GetLastError 受信バッファ
+//     C91 : エラーメッセージ組立バッファ
+//-----------------------------------------------------------------------------
+
+//=============================================================================
+// 起動時初期化ルーチン (Main に先立って1回だけ実行)
+//   使用するPLCに合わせてデバイス名定義ブロックを切り替えてください。
+//=============================================================================
+#Sequence InitDeviceMap:Begin{
+1  :N Let		W0,0
+    N Let		W1,1
+    N Let		B0,0
+    N Let		B1,0
+    N Let		B2,0
+    N Let		B3,0
+    N Let		B4,0
+
+//--- [1] 三菱電機 Qシリーズ (および KeyenceMC / YaskawaMC) 用デバイス定義 ---
+10 :N Let		C0,"M100"			// 検査開始要求 (PLC -> PC)
+    N Let		C1,"M101"			// 非常停止     (PLC -> PC)
+    N Let		C2,"M200"			// PC準備完了   (PC -> PLC)
+    N Let		C3,"M201"			// 検査中ビジー (PC -> PLC)
+    N Let		C4,"M202"			// 検査完了     (PC -> PLC)
+    N Let		C5,"M203"			// ハートビート (PC -> PLC)
+    N Let		C6,"D100"			// ワークID (16bit)
+    N Let		C7,"D110"			// レシピ/座標 (32bit: D110-D111)
+    N Let		C8,"D120"			// しきい値 (float: D120-D121)
+    N Let		C9,"D130,8"			// 品種名 ASCII (D130-D137, 16文字)
+    N Let		C10,"D200"			// 検査結果 (1:OK, 2:NG)
+    N Let		C11,"D210"			// 累計検査数 (32bit: D210-D211)
+    N Let		C12,"D220"			// 計測値 (float: D220-D221)
+
+//--- [2] OMRON (FINS/TCP) 用デバイス定義 ------------------------------------
+//10 :N Let		C0,"CIO100.0"		// 検査開始要求
+//    N Let		C1,"CIO100.1"		// 非常停止
+//    N Let		C2,"CIO200.0"		// PC準備完了
+//    N Let		C3,"CIO200.1"		// 検査中ビジー
+//    N Let		C4,"CIO200.2"		// 検査完了
+//    N Let		C5,"CIO200.3"		// ハートビート
+//    N Let		C6,"DM100"			// ワークID (16bit)
+//    N Let		C7,"DM110"			// レシピ/座標 (32bit: DM110-DM111)
+//    N Let		C8,"DM120"			// しきい値 (float: DM120-DM121)
+//    N Let		C9,"DM130,8"		// 品種名 ASCII (DM130-DM137)
+//    N Let		C10,"DM200"			// 検査結果
+//    N Let		C11,"DM210"			// 累計検査数 (32bit)
+//    N Let		C12,"DM220"			// 計測値 (float)
+
+//--- [3] キーエンス KVシリーズ (上位リンク) 用デバイス定義 ------------------
+//10 :N Let		C0,"MR100"			// 検査開始要求
+//    N Let		C1,"MR101"			// 非常停止
+//    N Let		C2,"MR200"			// PC準備完了
+//    N Let		C3,"MR201"			// 検査中ビジー
+//    N Let		C4,"MR202"			// 検査完了
+//    N Let		C5,"MR203"			// ハートビート
+//    N Let		C6,"DM100"			// ワークID (16bit)
+//    N Let		C7,"DM110"			// レシピ/座標 (32bit)
+//    N Let		C8,"DM120"			// しきい値 (float)
+//    N Let		C9,"DM130,8"		// 品種名 ASCII (DM130-DM137)
+//    N Let		C10,"DM200"			// 検査結果
+//    N Let		C11,"DM210"			// 累計検査数 (32bit)
+//    N Let		C12,"DM220"			// 計測値 (float)
+
+//--- [4] シーメンス S7シリーズ (S7comm, 非最適化DB1) 用デバイス定義 ---------
+//10 :N Let		C0,"DB1.DBX0.0"		// 検査開始要求
+//    N Let		C1,"DB1.DBX0.1"		// 非常停止
+//    N Let		C2,"DB1.DBX1.0"		// PC準備完了
+//    N Let		C3,"DB1.DBX1.1"		// 検査中ビジー
+//    N Let		C4,"DB1.DBX1.2"		// 検査完了
+//    N Let		C5,"DB1.DBX1.3"		// ハートビート
+//    N Let		C6,"DB1.DBW2"		// ワークID (16bit)
+//    N Let		C7,"DB1.DBD4"		// レシピ/座標 (32bit)
+//    N Let		C8,"DB1.DBD8"		// しきい値 (float)
+//    N Let		C9,"DB1.DBW12,8"	// 品種名 ASCII (16byte)
+//    N Let		C10,"DB1.DBW30"		// 検査結果
+//    N Let		C11,"DB1.DBD32"		// 累計検査数 (32bit)
+//    N Let		C12,"DB1.DBD36"		// 計測値 (float)
+
+//--- [5] 安川電機 MP2000/MP3000 (拡張MEMOBUS) 用デバイス定義 ----------------
+//10 :N Let		C0,"MW100.0"		// 検査開始要求
+//    N Let		C1,"MW100.1"		// 非常停止
+//    N Let		C2,"MW200.0"		// PC準備完了
+//    N Let		C3,"MW200.1"		// 検査中ビジー
+//    N Let		C4,"MW200.2"		// 検査完了
+//    N Let		C5,"MW200.3"		// ハートビート
+//    N Let		C6,"MW101"			// ワークID (16bit)
+//    N Let		C7,"MW110"			// レシピ/座標 (32bit: MW110-MW111)
+//    N Let		C8,"MW120"			// しきい値 (float: MW120-MW121)
+//    N Let		C9,"MW130,8"		// 品種名 ASCII (MW130-MW137)
+//    N Let		C10,"MW201"			// 検査結果
+//    N Let		C11,"MW210"			// 累計検査数 (32bit)
+//    N Let		C12,"MW220"			// 計測値 (float)
+}
+
+//=============================================================================
+// メインシーケンス
+//=============================================================================
+#Sequence Main:Main{
+//-----------------------------------------------------------------------------
+// 1. PLC接続初期化
+//    ※ 実行時にINIファイルで設定・接続したい場合は Open の代わりに以下を使用可能:
+//       N DLLCmd		vPLC,"InitPort","PLCAccessByLAN.ini"
+//-----------------------------------------------------------------------------
+1  :N ShowOn		"PLCへLAN接続しています..."
+    N DLLCmd		vPLC,"Open"
+    T Goto		20
+    N ShowOff
+    N Call		"SubShowPLCError"
+    N MYesNo		"PLCへの接続に失敗しました。\n再試行しますか？"
+    T Wait		1000
+    T Goto		1
+    N MOut		"PLC未接続のためシーケンスを停止します。"
+    N Goto		999
+
+20 :N ShowOff
+    N Let		B0,1				// PLC接続確立済み
+    N Let		B1,0				// 通信異常フラグクリア
+    N Let		B4,0				// 通信断ログフラグクリア
+    N Let		S101,0				// 検査結果出力クリア
+    N Let		S107,0				// 検査ユニット要求クリア
+    N Let		S166,0				// 最終検査結果クリア
+    N Let		P2,0				// 検査実行OFF
+    N Let		P5,0				// 撮像・検査中止OFF
+
+// PLC側出力ビットを初期状態に設定 (PC準備完了=ON, ビジー=OFF, 完了=OFF)
+30 :N DLLCmd		vPLC,"WriteBit",C3,W0
+    F Goto		900
+    N DLLCmd		vPLC,"WriteBit",C4,W0
+    F Goto		900
+    N DLLCmd		vPLC,"WriteBit",C2,W1
+    F Goto		900
+    N State		0,"PLC接続完了・待機中"
+
+//-----------------------------------------------------------------------------
+// 2. メイン待機ループ (PLCからの検査開始要求を監視)
+//-----------------------------------------------------------------------------
+100:N Equal		B1,1				// Watchで通信異常検知？
+    T Goto		900
+    N Equal		B2,1				// 非常停止中？
+    T Wait		100
+    T Goto		100
+
+    // 検査ユニットがエラー停止中(S100==1000)なら待機
+    N Equal		S100,1000
+    T Wait		100
+    T Goto		100
+
+    // PLCから「検査開始要求ビット」を読み出し
+    // ※ デバイス名を固定リテラルで直接書く例: N DLLCmd vPLC,"ReadBit","M100",W10
+    N DLLCmd		vPLC,"ReadBit",C0,W10
+    F Goto		900
+    N Equal		W10,1
+    T Goto		200
+
+    // 画面側(検査ユニット)から通常検査開始要求(S107==3)が来た場合も実行可能
+    N Equal		S107,3
+    T Goto		200
+
+    N Wait		20
+    N Goto		100
+
+//-----------------------------------------------------------------------------
+// 3. PLCから検査条件 (Word / DWord / Float / String) を読み込み
+//-----------------------------------------------------------------------------
+200:N State		1,"PLCから検査条件を読込中"
+    // ビジー=ON, 完了=OFF
+    N DLLCmd		vPLC,"WriteBit",C4,W0
+    F Goto		900
+    N DLLCmd		vPLC,"WriteBit",C3,W1
+    F Goto		900
+
+    // (a) 16bit整数読込: ワークID -> W11 (システムレジスタ S102 へ反映)
+    N DLLCmd		vPLC,"ReadWord",C6,W11
+    F Goto		900
+    N Let		S102,W11
+
+    // (b) 32bit整数読込: レシピ番号/座標 -> W12
+    N DLLCmd		vPLC,"ReadDWord",C7,W12
+    F Goto		900
+
+    // (c) 32bit浮動小数読込: しきい値 -> C20(文字列) -> F20(浮動小数)
+    N DLLCmd		vPLC,"ReadFloat",C8,C20
+    F Goto		900
+    N Let		F20,C20
+
+    // (d) ASCII文字列読込: 品種名 (例: "D130,8") -> C21
+    N DLLCmd		vPLC,"ReadString",C9,C21
+    F Goto		900
+
+    // ※ AFVI_CommPLC互換で数値TagIDから読む場合の記述例 (INIの[Tags]を使用)
+    // N Let		W60,1
+    // N DLLCmd		vPLC,"GetRegInt",W60,W61
+
+//-----------------------------------------------------------------------------
+// 4. Regulus64 撮像・検査実行ハンドシェイク
+//-----------------------------------------------------------------------------
+300:N State		2,"撮像・検査実行中"
+    N Let		S101,0				// 結果出力クリア
+    N Let		S166,0				// 最終検査結果クリア
+    N Let		P30,0				// 撮影完了フラグクリア
+    N Let		P20,1				// 撮像許可ON (P4確認前にセット)
+    N Let		P2,1				// 検査実行ON
+
+    // 撮像・検査準備完了ビット(P4==1)待機 (タイムアウト 5000ms)
+    N TWSet		W15
+310:N Equal		B2,1				// 非常停止確認
+    T Goto		390
+    N Flag		P4
+    T Goto		320
+    N Wait		10
+    N TWaitLess		W15,5000,310
+    N MOut		"検査準備完了(P4)がタイムアウトしました。"
+    N Goto		390
+
+    // 検査結果確定(S101 != 0)待機 (タイムアウト 10000ms)
+320:N TWSet		W15
+330:N Equal		B2,1				// 非常停止確認
+    T Goto		390
+    N Unequal		S101,0
+    T Goto		350
+    N Wait		10
+    N TWaitLess		W15,10000,330
+    N MOut		"検査結果確定(S101)がタイムアウトしました。"
+    N Goto		390
+
+350:N Let		P2,0				// 検査実行OFF
+    N Let		W13,S101			// 検査結果 (1:OK, 2:NG) を退避
+    N Let		W14,S130			// 累計検査数
+    N Let		F21,S135			// 例: 検査処理時間(ms)を浮動小数として書込
+    N Goto		400
+
+    // 中断・タイムアウト時の安全終了
+390:N Let		P5,1				// 撮像・検査中止
+    N Wait		50
+    N Let		P2,0
+    N Let		P5,0
+    N Let		W13,2				// 異常時はNG扱い(2)
+    N Goto		400
+
+//-----------------------------------------------------------------------------
+// 5. 検査結果をPLCへ書き込み & 完了ハンドシェイク
+//-----------------------------------------------------------------------------
+400:N State		3,"PLCへ検査結果を書込中"
+    // (a) 16bit整数書込: 検査結果コード (1:OK, 2:NG)
+    // ※ デバイス名を固定リテラルで直接書く例: N DLLCmd vPLC,"WriteWord","D200",W13
+    N DLLCmd		vPLC,"WriteWord",C10,W13
+    F Goto		900
+
+    // (b) 32bit整数書込: 累計検査数
+    N DLLCmd		vPLC,"WriteDWord",C11,W14
+    F Goto		900
+
+    // (c) 32bit浮動小数書込: "デバイス名=値" を BPrint で組み立てて送信
+    N BPrint		C22,"[C12]=[F21]"
+    N DLLCmd		vPLC,"WriteFloat",C22
+    F Goto		900
+
+    // ビジー=OFF, 検査完了=ON
+    N DLLCmd		vPLC,"WriteBit",C3,W0
+    F Goto		900
+    N DLLCmd		vPLC,"WriteBit",C4,W1
+    F Goto		900
+
+    // PLC側の「検査開始要求ビット」が OFF になるまで待機 (タイムアウト 5000ms)
+    N TWSet		W15
+450:N Equal		B1,1
+    T Goto		900
+    N DLLCmd		vPLC,"ReadBit",C0,W10
+    F Goto		900
+    N Equal		W10,0
+    T Goto		480
+    N Wait		20
+    N TWaitLess		W15,5000,450
+    N State		4,"警告: PLC開始要求ビットOFF待ちタイムアウト"
+
+    // 完了ビットをOFFにして待機状態へ復帰
+480:N DLLCmd		vPLC,"WriteBit",C4,W0
+    F Goto		900
+    N Let		S101,0
+    N Let		S107,0
+    N Let		S166,0
+    N State		0,"検査サイクル完了・待機中"
+    N Goto		100
+
+//-----------------------------------------------------------------------------
+// 6. 通信エラー発生時の再接続処理
+//-----------------------------------------------------------------------------
+900:N Let		B0,0
+    N Let		B1,1
+    N Call		"SubShowPLCError"
+    N ShowOn		"PLCと再接続しています..."
+910:N Wait		1000
+    N DLLCmd		vPLC,"Reconnect"
+    F Goto		910
+    N ShowOff
+    N Let		B0,1
+    N Let		B1,0
+    N Let		B4,0
+    N Goto		30
+
+999:N Nop
+}
+
+//=============================================================================
+// 常時監視シーケンス (ハートビート出力 & 非常停止監視)
+//   PLCAccessByLAN 内部はスレッドセーフなため Watch からの並行アクセスが可能
+//=============================================================================
+#Sequence PLCWatch:Watch{
+1  :N Wait		500
+    N Equal		B0,0				// 未接続の間はスキップ
+    T Goto		1
+
+    // (1) ハートビートビットを反転してPLCへ書込 (生存監視)
+10 :N Not		B3
+    N Let		W21,B3
+    N DLLCmd		vPLC,"WriteBit",C5,W21
+    F Goto		100
+
+    // (2) PLC側の非常停止ビットを監視
+20 :N DLLCmd		vPLC,"ReadBit",C1,W20
+    F Goto		100
+    N Equal		W20,1
+    T Goto		50
+
+    // 非常停止解除
+    N Equal		B2,1
+    T Let		B2,0
+    T ShowOff
+    N Goto		1
+
+    // 非常停止検知
+50 :N Equal		B2,1
+    T Goto		1
+    N Let		B2,1
+    N Let		P5,1				// 撮像・検査中止
+    N ShowOn		"PLC非常停止信号を検知しました！\n非常停止を解除してください。"
+    N Goto		1
+
+    // Watch側で通信断を検知した場合
+100:N Let		B1,1
+    N Equal		B4,1
+    T Goto		1
+    N Let		B4,1
+    N State		9,"PLC通信断を検知しました (再接続待ち)"
+    N Goto		1
+}
+
+//=============================================================================
+// サブルーチン: PLC最終エラー詳細の取得・表示
+//=============================================================================
+#Sequence SubShowPLCError:Subroutine{
+1  :N DLLCmd		vPLC,"GetLastErrorCode",W90
+    N DLLCmd		vPLC,"GetLastError","",C90
+    N BPrint		C91,"PLC通信エラー (Code=[W90]): [C90]"
+    N State		9,C91
+    N Return
+}
+
+//=============================================================================
+// 終了時シーケンス (アプリ終了時に1回実行)
+//   ※ 仕様上、End内では MOut / MYesNo / MInput を使用しないこと
+//=============================================================================
+#Sequence EndPLC:End{
+1  :N Equal		B0,0
+    T Goto		50
+    N DLLCmd		vPLC,"WriteBit",C3,W0		// 検査中ビジー OFF
+    N DLLCmd		vPLC,"WriteBit",C4,W0		// 検査完了 OFF
+    N DLLCmd		vPLC,"WriteBit",C2,W0		// PC準備完了 OFF
+50 :N DLLCmd		vPLC,"Close"
+    N Let		B0,0
+}
