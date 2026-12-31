@@ -1381,9 +1381,9 @@ public:
 	virtual	AlgorithmItemRoot	*Clone(void)	override	{	return new GerberFastItemComposite();	}
 	virtual	int32	GetItemClassType(void)		override	{		return 5;		}
 
-	virtual	int	GetDCode(void)			override	{	return -1;	}
-	virtual	int	GetFileLayerID(void)	override	{	return -1;	}
-	virtual	bool	GetSelected(void)	override	{	return false;	}
+	virtual	int	GetDCode(void)			override			{	return -1;	}
+	virtual	int	GetFileLayerID(void)	override			{	return -1;	}
+	virtual	bool	GetSelected(void)	const	override	{	return false;	}
 
 	virtual	void	Draw		(QImage &pnt, int movx ,int movy ,double ZoomRate ,AlgorithmDrawAttr *Attr)	override;
 	virtual	void	DrawBase	(int dx ,int dy,QImage &pnt, int movx ,int movy ,double ZoomRate , const QColor &Color)	override{}

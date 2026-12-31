@@ -19,7 +19,6 @@
 #ifndef CONTECNC2D_H
 #define CONTECNC2D_H
 
-#include <QMainWindow>
 #include "ui_ContecNC2D.h"
 #include "XContecNC2DInfo.h"
 #include<QTimer>

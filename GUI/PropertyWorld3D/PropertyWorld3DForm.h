@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2025
  * Author : Masatoshi Sasai ,MEGATRADE corporation
  *
@@ -21,6 +21,7 @@
 
 #include "XGUIFormBase.h"
 #include "XWorld3D.h"
+#include <QTimer>
 
 namespace Ui {
 class PropertyWorld3DForm;
@@ -36,11 +37,40 @@ public:
 
 private slots:
     void on_pushButtonAddStepFile_clicked();
+    void on_pushButtonApplyView_clicked();
+    void onHoldTimerTimeout();
+    void onCameraPosOrAngleChanged(double);
+    void onViewDirSpinBoxChanged(double);
 
 private:
-    Ui::PropertyWorld3DForm *ui;
+    enum HoldAxis {
+        HoldNone = 0,
+        HoldPosX,
+        HoldPosY,
+        HoldPosZ,
+        HoldRoll,
+        HoldYaw,
+        HoldPitch
+    };
 
-    World3DBase	*GetWorld3DBase(void);
+    Ui::PropertyWorld3DForm *ui;
+    QTimer                  *m_holdTimer;
+    HoldAxis                 m_holdAxis;
+    double                   m_holdSign;
+    bool                     m_updatingUi;
+    bool                     m_inTimerTick;
+
+    World3DBase *GetWorld3DBase(void);
+    void         SetupHoldButton(QPushButton *btn, HoldAxis axis, double sign);
+    void         StartHold(HoldAxis axis, double sign);
+    void         StopHold(void);
+    void         ApplyOneStep(void);
+    void         SyncDirFromAngles(void);
+    void         SyncAnglesFromDir(void);
+    void         SendViewAndRepaint(bool updateHitResult);
+    void         UpdateViewInfoLabel(void);
+    void         UpdateOrthoViews(void);
+    void         UpdateRayIntersectResult(void);
 };
 
 #endif // PROPERTYWORLD3DFORM_H

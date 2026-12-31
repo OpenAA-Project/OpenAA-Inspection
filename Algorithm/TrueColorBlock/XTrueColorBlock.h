@@ -153,7 +153,7 @@ public:
 	virtual	ExeResult	ExecuteProcessing		(int ExeID ,int ThreadNo,ResultInItemRoot *Res)	override;
 
 	virtual	void	SetInvertLogic(bool b)	override;
-	virtual	bool	GetInvertLogic(void)	override;
+	virtual	bool	GetInvertLogic(void)	const	override;
 
 	void	AddMasterColor(int Mergin);
 

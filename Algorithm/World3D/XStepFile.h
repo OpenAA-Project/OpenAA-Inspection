@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2025
  * Author : Masatoshi Sasai ,MEGATRADE corporation
  *
@@ -19,66 +19,96 @@
 #pragma once
 
 #include <QString>
-#include <QStringList>
+#include <QByteArray>
 #include <QIODevice>
-#include "NList.h"
+#include <QVector>
+#include <QVector3D>
+#include <QColor>
+#include <memory>
 
-class StepFileEntityArg;
+// Forward declarations to keep OCCT and OpenGL headers isolated inside World3D.dll
+struct StepOcctData;
+struct StepGpuMeshToken;
 
-
-class StepFileEntity : public NPList<StepFileEntity>
+// Compact triangle structure for cache-friendly rendering
+struct StepTriangle
 {
-public:
-	int					LineNo;
-	QString				EntityName;
-	StepFileEntityArg	*ArgPoint[10];
-	int					ArgCount;
+	QVector3D	v0, v1, v2;
+	QVector3D	normal;
+	QRgb		colorRgb;
+	bool		hasColor;
 
-	StepFileEntity(void)	{	ArgCount=0;	}
-	~StepFileEntity(void);
-
-	virtual	QString	GetEntityName(void)	{	return EntityName;	}
-	virtual	int		GetArgCount(void)	{	return ArgCount;	}
-
-	StepFileEntityArg	*GetArg(int n){	return ArgPoint[n];	}
+	StepTriangle(void)
+		: colorRgb(qRgba(128, 128, 128, 255))
+		, hasColor(false)
+	{}
 };
 
-class StepFileEntityArg
+// Exact ray intersection result (first hit point and tangent plane)
+struct StepRayHitResult
 {
-public:
-	enum _ArgType
-	{
-		_None
-		,_String
-		,_Numeric
-		,_Index
-		,_True
-		,_False
-		,_SpecialString
-		,_Star		// *
-	}ArgType;
+	bool		Hit;
+	double		Distance;
+	double		PointX, PointY, PointZ;
+	double		NormalX, NormalY, NormalZ;
+	double		PlaneD;
+	QString		FileName;
+	QColor		Color;
+	bool		HasColor;
 
-	QString			ArgLabel;
-	QString			StringValue;
-	double			NumericValue;
-	int				IndexNumber;
-	StepFileEntity	*IndexEntity;
-
-	StepFileEntityArg(const QString &aname);
+	StepRayHitResult(void)
+		: Hit(false), Distance(0.0)
+		, PointX(0.0), PointY(0.0), PointZ(0.0)
+		, NormalX(0.0), NormalY(0.0), NormalZ(1.0)
+		, PlaneD(0.0), HasColor(false)
+	{}
 };
 
 class StepFileStructure
 {
-	QString						Version;
-	QStringList					Header;
-	NPListPack<StepFileEntity>	DataEntity;
 public:
-	StepFileStructure(void);
-
-	bool	LoadStepFile(QIODevice *f);
+	QString					FileName;
+	QString					LastError;			// Diagnostic error message on load failure
+	QVector<StepTriangle>	Triangles;			// Full draw mesh cache
+	QVector<StepTriangle>	OrthoTriangles;		// Reduced LOD mesh for CPU fallback ortho views
+	QVector3D				BBoxMin;
+	QVector3D				BBoxMax;
+	bool					HasBBox;
+	int						FaceCount;
 
 private:
-	bool	LoadEntityLine(const QString &LStr);
-};
+	std::unique_ptr<StepOcctData>		OcctData;
+	std::shared_ptr<StepGpuMeshToken>	GpuToken;	// Shared GPU VBO lifetime token
 
-//===========================================================
+public:
+	StepFileStructure(void);
+	~StepFileStructure(void);
+
+	StepFileStructure(const StepFileStructure &src);
+	StepFileStructure &operator=(const StepFileStructure &src);
+
+	void	Clear(void);
+	bool	LoadStepFromFile(const QString &filePath, const QString &displayName = QString(), double meshDeflection = 0.5);
+	bool	LoadStepFromByteArray(const QByteArray &data, const QString &fileName = QString(), double meshDeflection = 0.5);
+	bool	IsValid(void) const;
+	quint64	GetGpuMeshId(void) const;
+
+	const QVector<StepTriangle> &GetOrthoTriangles(void) const
+	{
+		return OrthoTriangles.isEmpty() ? Triangles : OrthoTriangles;
+	}
+
+	// Exact ray-surface intersection against B-Rep TopoDS_Shape
+	bool	IntersectRay(double viewPosX, double viewPosY, double viewPosZ,
+						 double viewDirX, double viewDirY, double viewDirZ,
+						 StepRayHitResult &outResult) const;
+
+	bool	Save(QIODevice *f);
+	bool	Load(QIODevice *f);
+
+private:
+	bool	LoadFromXcafDoc(void *readerPtr, double meshDeflection);
+	void	BuildDrawMeshAndFaceBoxes(double deflection);
+	void	BuildOrthoLodMesh(void);
+	void	AssignNewGpuMeshToken(void);
+};

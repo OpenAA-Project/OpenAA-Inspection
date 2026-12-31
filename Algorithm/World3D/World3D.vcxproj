@@ -66,14 +66,14 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\..\Open;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(OCCT)\inc;..\..\Open;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Disabled</Optimization>
       <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
       <InterproceduralOptimization>NoIPO</InterproceduralOptimization>
     </ClCompile>
     <Link>
-      <AdditionalLibraryDirectories>..\..\Lib\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>Component.lib;CommonGUIDLL.lib;ModelPageItem.lib;ServiceLib.lib;EditPasswordOnControl.lib;ServiceForAlgorithm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(OCCT)\win64\vc14\lib;..\..\Lib\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Component.lib;CommonGUIDLL.lib;ModelPageItem.lib;ServiceLib.lib;EditPasswordOnControl.lib;ServiceForAlgorithm.lib;TKernel.lib;TKMath.lib;TKG2d.lib;TKG3d.lib;TKGeomBase.lib;TKBRep.lib;TKGeomAlgo.lib;TKTopAlgo.lib;TKMesh.lib;TKXSBase.lib;TKDESTEP.lib;TKCDF.lib;TKLCAF.lib;TKCAF.lib;TKXCAF.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
@@ -111,12 +111,16 @@
     <ClCompile Include="..\..\Open\SystemVersion.cpp" />
     <ClCompile Include="XStepFile.cpp" />
     <ClCompile Include="XWorld3D.cpp" />
+    <ClCompile Include="XWorld3DFastAlloc.cpp" />
+    <ClCompile Include="XWorld3DGpuRenderer.cpp" />
     <ClCompile Include="XWorld3DItem.cpp" />
     <ClInclude Include="world3d_global.h" />
     <ClInclude Include="World3D.h" />
     <ClCompile Include="World3D.cpp" />
     <ClInclude Include="XStepFile.h" />
     <ClInclude Include="XWorld3D.h" />
+    <ClInclude Include="XWorld3DFastAlloc.h" />
+    <ClInclude Include="XWorld3DGpuRenderer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

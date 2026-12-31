@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2025
  * Author : Masatoshi Sasai ,MEGATRADE corporation
  *
@@ -36,7 +36,6 @@
 #include "XDisplaySimPanel.h"
 #include "XGUIPacketGeneral.h"
 
-
 const	char	*sRoot=/**/"Button";
 const	char	*sName=/**/"PropertyWorld3D";
 
@@ -46,6 +45,7 @@ DEFFUNCEX	bool	DLL_GetName(QString &Root ,QString &Name)
 	Name=sName;
 	return(true);
 }
+
 DEFFUNCEX	const char	*DLL_GetExplain(void)
 {
 	return(/**/"Show Property for World3D");
@@ -55,41 +55,23 @@ DEFFUNCEX	void	DLL_SetLanguage(LanguagePackage &Pkg ,int LanguageCode)
 {
 	//LangSolver.SetLanguage(Pkg,LanguageCode);
 }
+
 DEFFUNCEX	bool	DLL_Initial(LayersBase *Base)
 {
 	Q_INIT_RESOURCE(ServiceLib);
 
-	(*Base)=new GUICmdLoadStepFile			(Base, sRoot, sName);
-	//(*Base)=new GUICmdSendModifySelectedPalletize		(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdReqSelectedPalletizeItemAttr	(Base, QString(sRoot), QString(sName));
-	//(*Base)=new	GUICmdSendSelectedPalletizeItemAttr	(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdReqPalletizeInfoList			(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdSendPalletizeInfoList			(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdReqPalletizeFromList			(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdAckPalletizeFromList			(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdReqAreaHistgramInMaster				(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdSendAreaHistgramInMaster				(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdReleaseSelectImagePanel				(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdReqItemListForPageContainer			(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdAckItemListForPageContainer			(Base, QString(sRoot), QString(sName));
-	//
-	//(*Base)=new GUICmdAddPalletizeOK					(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdAddPalletizeNG					(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdRegistInFlowON						(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdRegistInFlowOFF						(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdSetStatisticThreshold					(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdClearFlowStack						(Base, QString(sRoot), QString(sName));
-	//
-	//(*Base)=new GUICmdReqFlowData							(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdAckFlowData							(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdSendFlowData							(Base, QString(sRoot), QString(sName));
-	//(*Base)=new GUICmdAutoGenerate							(Base, QString(sRoot), QString(sName));
-
+	(*Base) = new GUICmdLoadStepFile           (Base, QString(sRoot), QString(sName));
+	(*Base) = new GUICmdAckLoadStepFile        (Base, QString(sRoot), QString(sName));
+	(*Base) = new GUICmdSetWorld3DViewPoint    (Base, QString(sRoot), QString(sName));
+	(*Base) = new GUICmdReqWorld3DRayIntersect (Base, QString(sRoot), QString(sName));
+	(*Base) = new GUICmdAckWorld3DRayIntersect (Base, QString(sRoot), QString(sName));
+	(*Base) = new GUICmdReqWorld3DOrthoViews   (Base, QString(sRoot), QString(sName));
+	(*Base) = new GUICmdAckWorld3DOrthoViews   (Base, QString(sRoot), QString(sName));
 	return true;
 }
+
 DEFFUNCEX	void	DLL_Close(void)
 {
-	
 	Q_CLEANUP_RESOURCE(ServiceLib);
 }
 
@@ -97,11 +79,11 @@ DEFFUNCEX	GUIFormBase	*DLL_CreateInstance(LayersBase *Base,QWidget *parent)
 {
 	return(new PropertyWorld3DForm(Base,parent));
 }
+
 DEFFUNCEX	void	DLL_DeleteInstance(GUIFormBase *Instance)
 {
 	delete	Instance;
 }
-
 
 DEFFUNCEX	int32	DLL_GetPropertyString(void	*Instance ,struct	PropertyClass Data[] ,WORD	maxDataDim)
 {

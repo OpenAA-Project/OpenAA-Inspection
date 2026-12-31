@@ -678,7 +678,7 @@ private:
 	bool	ExecuteProcessingSimple(int Mx ,int My);
 
 	virtual	void	SetInvertLogic(bool b)	override;
-	virtual	bool	GetInvertLogic(void)	override;
+	virtual	bool	GetInvertLogic(void)	const	override;
 
 	bool	UseMatchLine(void);
 	void	SetThresholdFromCommon(SetThresholdBlockInfo *Info);

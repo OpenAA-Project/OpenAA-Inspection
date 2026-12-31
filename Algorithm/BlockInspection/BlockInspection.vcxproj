@@ -224,7 +224,7 @@
       <OptimizeForWindowsApplication>true</OptimizeForWindowsApplication>
       <Parallelization>true</Parallelization>
       <OpenMP>GenerateParallelCode</OpenMP>
-      <GenerateAlternateCodePaths>AVX</GenerateAlternateCodePaths>
+      <GenerateAlternateCodePaths>CORE512</GenerateAlternateCodePaths>
       <UseProcessorExtensions>AVX2</UseProcessorExtensions>
       <BufferSecurityCheck>false</BufferSecurityCheck>
       <CheckPointers>None</CheckPointers>
@@ -239,9 +239,11 @@
       <OutputFile>$(OutDir)$(ProjectName).dll</OutputFile>
       <AdditionalLibraryDirectories>..\..\Lib\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <SubSystem>Console</SubSystem>
-      <StackReserveSize>64000000</StackReserveSize>
-      <StackCommitSize>64000000</StackCommitSize>
+      <SubSystem>Windows</SubSystem>
+      <StackReserveSize>
+      </StackReserveSize>
+      <StackCommitSize>
+      </StackCommitSize>
       <TargetMachine>MachineX64</TargetMachine>
       <WPOAssemblyOutput>NoListing</WPOAssemblyOutput>
     </Link>

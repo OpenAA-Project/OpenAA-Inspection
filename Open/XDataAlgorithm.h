@@ -775,22 +775,22 @@ public:
 	AlignmentPacketBase	*GetAlignmentPointer(int localX ,int localY ,bool FromGlobal=true);
 	void			GetAlignmentForProcessing(AlignmentPacketBase &Packet);
 
-	virtual	void	SetSelected(bool b)			{	Selected=b;			}
-	virtual	bool	GetSelected(void)			{	return Selected;	}
-	virtual	void	SetEditLocked(bool b)		{	EditLocked=b;		}
-	virtual	bool	GetEditLocked(void)			{	return EditLocked;	}
-	virtual	void	SetActive(bool b)			{	Active=b;			}
-	virtual	bool	GetActive(void)				{	return Active;		}
-	virtual	void	SetVisible(bool b)			{	Visible=b;			}
-	virtual	bool	GetVisible(void)			{	return Visible;		}
-	virtual	void	SetManualCreated(bool b)	{	ManualCreated=b;	GeneratedOrigin=_OriginType_FromManual;	}
-	virtual	bool	GetManualCreated(void)		{	return ManualCreated;	}
-	virtual	void	SetInvertLogic(bool b)		{	InvertLogic=b;		}
-	virtual	bool	GetInvertLogic(void)		{	return InvertLogic;	}
-	virtual	void	SetMultiSelection(bool b)	{	MultiSelection=b;	}
-	virtual	bool	GetMultiSelection(void)		{	return MultiSelection;	}
-	virtual	void	SetThroughAllPhases(bool b)	{	ThroughAllPhases=b;			}
-	virtual	bool	GetThroughAllPhases(void)	{	return ThroughAllPhases;	}
+	virtual	void	SetSelected(bool b)				{	Selected=b;			}
+	virtual	bool	GetSelected(void)	const		{	return Selected;	}
+	virtual	void	SetEditLocked(bool b)			{	EditLocked=b;		}
+	virtual	bool	GetEditLocked(void)	const		{	return EditLocked;	}
+	virtual	void	SetActive(bool b)				{	Active=b;			}
+	virtual	bool	GetActive(void)		const		{	return Active;		}
+	virtual	void	SetVisible(bool b)				{	Visible=b;			}
+	virtual	bool	GetVisible(void)	const		{	return Visible;		}
+	virtual	void	SetManualCreated(bool b)		{	ManualCreated=b;	GeneratedOrigin=_OriginType_FromManual;	}
+	virtual	bool	GetManualCreated(void)	const	{	return ManualCreated;	}
+	virtual	void	SetInvertLogic(bool b)			{	InvertLogic=b;		}
+	virtual	bool	GetInvertLogic(void)	const	{	return InvertLogic;	}
+	virtual	void	SetMultiSelection(bool b)		{	MultiSelection=b;	}
+	virtual	bool	GetMultiSelection(void)	const	{	return MultiSelection;	}
+	virtual	void	SetThroughAllPhases(bool b)		{	ThroughAllPhases=b;			}
+	virtual	bool	GetThroughAllPhases(void)	const{	return ThroughAllPhases;	}
 
 
 	virtual	void	ExecuteMove(int GlobalDx,int GlobalDy,bool AllItems=false);

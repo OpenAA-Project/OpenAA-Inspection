@@ -1131,9 +1131,9 @@ void	TrueColorBlockItem::SetInvertLogic(bool b)
 	GetThresholdW()->PointMove.ModeInvertLogic=b;
 }
 	
-bool	TrueColorBlockItem::GetInvertLogic(void)
+bool	TrueColorBlockItem::GetInvertLogic(void)	const
 {
-	return GetThresholdR()->PointMove.ModeInvertLogic;
+	return const_cast<TrueColorBlockItem *>(this)->GetThresholdR()->PointMove.ModeInvertLogic;
 }
 
 void	TrueColorBlockItem::AddMasterColor(int Mergin)

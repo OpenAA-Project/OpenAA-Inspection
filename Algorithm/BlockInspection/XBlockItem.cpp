@@ -663,9 +663,9 @@ void	BlockItem::SetInvertLogic(bool b)
 	GetThresholdW()->ThreshouldBag.PointMove.ModeInvertLogic=b;
 }
 	
-bool	BlockItem::GetInvertLogic(void)	
+bool	BlockItem::GetInvertLogic(void)	const
 {
-	return GetThresholdR()->ThreshouldBag.PointMove.ModeInvertLogic;
+	return const_cast<BlockItem *>(this)->GetThresholdR()->ThreshouldBag.PointMove.ModeInvertLogic;
 }
 
 void	BlockItem::CopyArea(BlockItem &src)

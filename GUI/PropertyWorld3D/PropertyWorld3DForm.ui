@@ -7,85 +7,595 @@
     <x>0</x>
     <y>0</y>
     <width>400</width>
-    <height>700</height>
+    <height>920</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>PropertyWorld3D</string>
   </property>
-  <widget class="QPushButton" name="pushButtonAddStepFile">
-   <property name="geometry">
-    <rect>
-     <x>10</x>
-     <y>10</y>
-     <width>121</width>
-     <height>41</height>
-    </rect>
+  <layout class="QVBoxLayout" name="verticalLayoutRoot">
+   <property name="spacing">
+    <number>4</number>
    </property>
-   <property name="text">
-    <string>Add Step file</string>
+   <property name="leftMargin">
+    <number>6</number>
    </property>
-  </widget>
-  <widget class="QTableWidget" name="tableWidgetStepFile">
-   <property name="geometry">
-    <rect>
-     <x>10</x>
-     <y>70</y>
-     <width>381</width>
-     <height>192</height>
-    </rect>
+   <property name="topMargin">
+    <number>6</number>
    </property>
-   <property name="selectionMode">
-    <enum>QAbstractItemView::SingleSelection</enum>
+   <property name="rightMargin">
+    <number>6</number>
    </property>
-   <property name="selectionBehavior">
-    <enum>QAbstractItemView::SelectRows</enum>
+   <property name="bottomMargin">
+    <number>6</number>
    </property>
-   <column>
-    <property name="text">
-     <string>File name</string>
-    </property>
-   </column>
-  </widget>
-  <widget class="QTableWidget" name="tableWidgetEntity">
-   <property name="geometry">
-    <rect>
-     <x>10</x>
-     <y>290</y>
-     <width>381</width>
-     <height>192</height>
-    </rect>
-   </property>
-   <property name="selectionMode">
-    <enum>QAbstractItemView::SingleSelection</enum>
-   </property>
-   <property name="selectionBehavior">
-    <enum>QAbstractItemView::SelectRows</enum>
-   </property>
-   <column>
-    <property name="text">
-     <string>#No</string>
-    </property>
-   </column>
-   <column>
-    <property name="text">
-     <string>Entity</string>
-    </property>
-   </column>
-  </widget>
-  <widget class="QLabel" name="label">
-   <property name="geometry">
-    <rect>
-     <x>10</x>
-     <y>270</y>
-     <width>381</width>
-     <height>21</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Entity list in Step file</string>
-   </property>
-  </widget>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutTop">
+     <item>
+      <widget class="QPushButton" name="pushButtonAddStepFile">
+       <property name="minimumSize">
+        <size>
+         <width>110</width>
+         <height>26</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Add Step file</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacerTop">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButtonApplyView">
+       <property name="minimumSize">
+        <size>
+         <width>115</width>
+         <height>26</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Apply View &amp; Hit</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="tableWidgetStepFile">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>70</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>75</height>
+      </size>
+     </property>
+     <property name="selectionMode">
+      <enum>QAbstractItemView::SingleSelection</enum>
+     </property>
+     <property name="selectionBehavior">
+      <enum>QAbstractItemView::SelectRows</enum>
+     </property>
+     <column>
+      <property name="text">
+       <string>File name</string>
+      </property>
+     </column>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBoxViewPoint">
+     <property name="title">
+      <string>View Point (XYZ) / Angles (&#x03C1;, Yaw, Pitch) / Dir</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutViewPoint">
+      <property name="spacing">
+       <number>3</number>
+      </property>
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>4</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>4</number>
+      </property>
+      <item>
+       <layout class="QGridLayout" name="gridLayoutCameraControls">
+        <property name="horizontalSpacing">
+         <number>3</number>
+        </property>
+        <property name="verticalSpacing">
+         <number>3</number>
+        </property>
+        <item row="0" column="0">
+         <widget class="QLabel" name="labelPosX">
+          <property name="text"><string>X</string></property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QPushButton" name="pushButtonPosXMinus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>-</string></property>
+         </widget>
+        </item>
+        <item row="0" column="2">
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewPosX">
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>-100000.0</double></property>
+          <property name="maximum"><double>100000.0</double></property>
+          <property name="singleStep"><double>5.0</double></property>
+          <property name="value"><double>0.0</double></property>
+         </widget>
+        </item>
+        <item row="0" column="3">
+         <widget class="QPushButton" name="pushButtonPosXPlus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>+</string></property>
+         </widget>
+        </item>
+        <item row="0" column="4">
+         <widget class="QLabel" name="labelRoll">
+          <property name="text"><string>&#x03C1;(Roll)</string></property>
+         </widget>
+        </item>
+        <item row="0" column="5">
+         <widget class="QPushButton" name="pushButtonRollMinus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>-</string></property>
+         </widget>
+        </item>
+        <item row="0" column="6">
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewRoll">
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>-180.0</double></property>
+          <property name="maximum"><double>180.0</double></property>
+          <property name="singleStep"><double>2.0</double></property>
+          <property name="value"><double>0.0</double></property>
+         </widget>
+        </item>
+        <item row="0" column="7">
+         <widget class="QPushButton" name="pushButtonRollPlus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>+</string></property>
+         </widget>
+        </item>
+
+        <item row="1" column="0">
+         <widget class="QLabel" name="labelPosY">
+          <property name="text"><string>Y</string></property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QPushButton" name="pushButtonPosYMinus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>-</string></property>
+         </widget>
+        </item>
+        <item row="1" column="2">
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewPosY">
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>-100000.0</double></property>
+          <property name="maximum"><double>100000.0</double></property>
+          <property name="singleStep"><double>5.0</double></property>
+          <property name="value"><double>0.0</double></property>
+         </widget>
+        </item>
+        <item row="1" column="3">
+         <widget class="QPushButton" name="pushButtonPosYPlus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>+</string></property>
+         </widget>
+        </item>
+        <item row="1" column="4">
+         <widget class="QLabel" name="labelYaw">
+          <property name="text"><string>Yaw</string></property>
+         </widget>
+        </item>
+        <item row="1" column="5">
+         <widget class="QPushButton" name="pushButtonYawMinus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>-</string></property>
+         </widget>
+        </item>
+        <item row="1" column="6">
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewYaw">
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>-180.0</double></property>
+          <property name="maximum"><double>180.0</double></property>
+          <property name="singleStep"><double>2.0</double></property>
+          <property name="value"><double>0.0</double></property>
+         </widget>
+        </item>
+        <item row="1" column="7">
+         <widget class="QPushButton" name="pushButtonYawPlus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>+</string></property>
+         </widget>
+        </item>
+
+        <item row="2" column="0">
+         <widget class="QLabel" name="labelPosZ">
+          <property name="text"><string>Z</string></property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QPushButton" name="pushButtonPosZMinus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>-</string></property>
+         </widget>
+        </item>
+        <item row="2" column="2">
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewPosZ">
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>-100000.0</double></property>
+          <property name="maximum"><double>100000.0</double></property>
+          <property name="singleStep"><double>5.0</double></property>
+          <property name="value"><double>500.0</double></property>
+         </widget>
+        </item>
+        <item row="2" column="3">
+         <widget class="QPushButton" name="pushButtonPosZPlus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>+</string></property>
+         </widget>
+        </item>
+        <item row="2" column="4">
+         <widget class="QLabel" name="labelPitch">
+          <property name="text"><string>Pitch</string></property>
+         </widget>
+        </item>
+        <item row="2" column="5">
+         <widget class="QPushButton" name="pushButtonPitchMinus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>-</string></property>
+         </widget>
+        </item>
+        <item row="2" column="6">
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewPitch">
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>-89.5</double></property>
+          <property name="maximum"><double>89.5</double></property>
+          <property name="singleStep"><double>2.0</double></property>
+          <property name="value"><double>0.0</double></property>
+         </widget>
+        </item>
+        <item row="2" column="7">
+         <widget class="QPushButton" name="pushButtonPitchPlus">
+          <property name="maximumSize"><size><width>24</width><height>24</height></size></property>
+          <property name="text"><string>+</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayoutSteps">
+        <item>
+         <widget class="QLabel" name="labelMoveStep">
+          <property name="text"><string>Move Step:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxMoveStep">
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>0.01</double></property>
+          <property name="maximum"><double>1000.0</double></property>
+          <property name="value"><double>5.0</double></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelAngleStep">
+          <property name="text"><string>Angle Step(&#x00B0;):</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxAngleStep">
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>0.05</double></property>
+          <property name="maximum"><double>45.0</double></property>
+          <property name="value"><double>2.0</double></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayoutDir">
+        <item>
+         <widget class="QLabel" name="labelDir">
+          <property name="text"><string>Dir:</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewDirX">
+          <property name="decimals"><number>4</number></property>
+          <property name="minimum"><double>-1.0</double></property>
+          <property name="maximum"><double>1.0</double></property>
+          <property name="singleStep"><double>0.05</double></property>
+          <property name="value"><double>0.0</double></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewDirY">
+          <property name="decimals"><number>4</number></property>
+          <property name="minimum"><double>-1.0</double></property>
+          <property name="maximum"><double>1.0</double></property>
+          <property name="singleStep"><double>0.05</double></property>
+          <property name="value"><double>0.0</double></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="doubleSpinBoxViewDirZ">
+          <property name="decimals"><number>4</number></property>
+          <property name="minimum"><double>-1.0</double></property>
+          <property name="maximum"><double>1.0</double></property>
+          <property name="singleStep"><double>0.05</double></property>
+          <property name="value"><double>-1.0</double></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBoxOrthoViews">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="title">
+      <string>6-Direction Views (Back / Left-Top-Right / Front / Bottom)</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutOrtho">
+      <property name="spacing">
+       <number>4</number>
+      </property>
+      <property name="leftMargin">
+       <number>4</number>
+      </property>
+      <property name="topMargin">
+       <number>4</number>
+      </property>
+      <property name="rightMargin">
+       <number>4</number>
+      </property>
+      <property name="bottomMargin">
+       <number>4</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="labelViewInfo">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>34</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>34</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>Eye: (0.0, 0.0, 500.0)
+Dir: (0.000, 0.000, -1.000)</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayoutOrthoCenter">
+        <item>
+         <spacer name="horizontalSpacerOrthoLeft">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>10</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QGridLayout" name="gridLayoutOrthoViews">
+          <property name="spacing">
+           <number>3</number>
+          </property>
+          <!-- Row 0, Col 1: 後ろからの表示 -->
+          <item row="0" column="1">
+           <widget class="QLabel" name="labelViewBack">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="maximumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="frameShape"><enum>QFrame::Box</enum></property>
+            <property name="scaledContents"><bool>false</bool></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="text"><string>Back</string></property>
+           </widget>
+          </item>
+          <!-- Row 1, Col 0: 左からの画像 -->
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelViewLeft">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="maximumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="frameShape"><enum>QFrame::Box</enum></property>
+            <property name="scaledContents"><bool>false</bool></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="text"><string>Left</string></property>
+           </widget>
+          </item>
+          <!-- Row 1, Col 1: 上からの画像 -->
+          <item row="1" column="1">
+           <widget class="QLabel" name="labelViewTop">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="maximumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="frameShape"><enum>QFrame::Box</enum></property>
+            <property name="scaledContents"><bool>false</bool></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="text"><string>Top</string></property>
+           </widget>
+          </item>
+          <!-- Row 1, Col 2: 右からの画像 -->
+          <item row="1" column="2">
+           <widget class="QLabel" name="labelViewRight">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="maximumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="frameShape"><enum>QFrame::Box</enum></property>
+            <property name="scaledContents"><bool>false</bool></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="text"><string>Right</string></property>
+           </widget>
+          </item>
+          <!-- Row 2, Col 1: 前からの画像 -->
+          <item row="2" column="1">
+           <widget class="QLabel" name="labelViewFront">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="maximumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="frameShape"><enum>QFrame::Box</enum></property>
+            <property name="scaledContents"><bool>false</bool></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="text"><string>Front</string></property>
+           </widget>
+          </item>
+          <!-- Row 3, Col 1: 下からの画像 -->
+          <item row="3" column="1">
+           <widget class="QLabel" name="labelViewBottom">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="maximumSize"><size><width>115</width><height>95</height></size></property>
+            <property name="frameShape"><enum>QFrame::Box</enum></property>
+            <property name="scaledContents"><bool>false</bool></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="text"><string>Bottom</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="horizontalSpacerOrthoRight">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>10</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBoxHitResult">
+     <property name="title">
+      <string>First Intersection &amp; Tangent Plane</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutHit">
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>4</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>4</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="labelHitResult">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>64</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>No intersection</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
  </widget>
  <resources/>
  <connections/>

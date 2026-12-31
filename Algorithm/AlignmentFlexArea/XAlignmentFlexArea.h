@@ -257,7 +257,7 @@ public:
 	void	GetGlobalShift(int &mx,int &my);
 	double	TransAreaCalcCoeff(int dx ,int dy, ImageBuffer &Target);
 
-	virtual	bool	GetVisible(void)	override;
+	virtual	bool	GetVisible(void)	const	override;
 	virtual	void	CutArea(FlexArea &localArea,bool &_Changed)	override;
 	virtual	void	MirrorItem(AlgorithmItemRoot::_MirrorMode MirrorMode ,int PointX ,int PointY)	 override;
 	void	CalcResultWithoutGroupID(void);

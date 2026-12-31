@@ -37,6 +37,125 @@
 #include "XDataComponent.h"
 #include "XGUIComponent.h"
 
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QMutex>
+#include <QMutexLocker>
+#include <QSet>
+
+#if defined(Q_OS_WIN) || defined(_WIN32)
+	#ifndef NOMINMAX
+	#define NOMINMAX
+	#endif
+	#ifndef WIN32_LEAN_AND_MEAN
+	#define WIN32_LEAN_AND_MEAN
+	#endif
+	#include <windows.h>
+#else
+	#include <dlfcn.h>
+#endif
+
+static QMutex	s_AdditionalLibMutex;
+
+static QString	FindAdditionalLibDir(LayersBase *Base, const QString &filename)
+{
+	QFileInfo	fi(filename);
+	QString		BaseName=fi.baseName();
+	if(BaseName.isEmpty()==true){
+		return QString();
+	}
+
+	QStringList	baseNameCandidates;
+	baseNameCandidates.append(BaseName);
+#if !defined(Q_OS_WIN) && !defined(_WIN32)
+	if(BaseName.startsWith(/**/"lib")==true && BaseName.length()>3){
+		baseNameCandidates.append(BaseName.mid(3));
+	}
+#endif
+
+	QStringList	rootCandidates;
+	if(Base!=NULL && Base->GetSystemPath().isEmpty()==false){
+		rootCandidates.append(Base->GetSystemPath());
+	}
+	rootCandidates.append(QDir::currentPath());
+	if(fi.absolutePath().isEmpty()==false){
+		rootCandidates.append(fi.absolutePath());
+	}
+
+	for(int r=0;r<rootCandidates.size();r++){
+		for(int b=0;b<baseNameCandidates.size();b++){
+			QString	candidate=rootCandidates[r]
+							+ GetSeparator()
+							+ QString(/**/"AdditionalLib")
+							+ GetSeparator()
+							+ baseNameCandidates[b];
+			QDir	dir(candidate);
+			if(dir.exists()==true){
+				return dir.absolutePath();
+			}
+		}
+	}
+	return QString();
+}
+
+#if defined(Q_OS_WIN) || defined(_WIN32)
+static bool	HasAdditionalDllsWin(const QString &depDir)
+{
+	QDir	dir(depDir);
+	if(dir.exists()==false){
+		return false;
+	}
+	QStringList	nameFilters;
+	nameFilters << QString(/**/"*.dll");
+	return (dir.entryInfoList(nameFilters, QDir::Files | QDir::Readable).isEmpty()==false);
+}
+#else
+static bool	PreloadAdditionalLibrariesLinux(const QString &depDir)
+{
+	QDir	dir(depDir);
+	if(dir.exists()==false){
+		return false;
+	}
+
+	QStringList	nameFilters;
+	nameFilters << QString(/**/"*.so") << QString(/**/"*.so.*");
+	QFileInfoList	entries=dir.entryInfoList(nameFilters, QDir::Files | QDir::Readable);
+	if(entries.isEmpty()==true){
+		return false;
+	}
+
+	QStringList		pending;
+	QSet<QString>	seen;
+	for(int i=0;i<entries.size();i++){
+		QString	canonical=entries[i].canonicalFilePath();
+		if(canonical.isEmpty()==false && seen.contains(canonical)==false){
+			seen.insert(canonical);
+			pending.append(canonical);
+		}
+	}
+
+	bool	progressed=true;
+	while(pending.isEmpty()==false && progressed==true){
+		progressed=false;
+		QStringList	nextPending;
+		for(int i=0;i<pending.size();i++){
+			QByteArray	encoded=QFile::encodeName(pending[i]);
+			// RTLD_NODELETE: アンロード時の静的デストラクタ競合を防ぐ
+			void	*handle=dlopen(encoded.constData(), RTLD_LAZY | RTLD_GLOBAL | RTLD_NODELETE);
+			if(handle!=NULL){
+				progressed=true;
+			}
+			else{
+				nextPending.append(pending[i]);
+			}
+		}
+		pending=nextPending;
+	}
+	return true;
+}
+#endif
+
 AlgorithmDLLList::AlgorithmDLLList(LayersBase *Base)
 :ServiceForLayers(Base)
 ,Parent(NULL)
@@ -219,6 +338,8 @@ AlgorithmDLLList::AlgorithmDLLList(const AlgorithmDLLList *parent ,LayersBase *B
 	PriorityManageResult							=Parent->PriorityManageResult		;
 }
 
+
+
 AlgorithmDLLList::~AlgorithmDLLList(void)
 {
 	if(ReEntrantDLL==true){
@@ -236,9 +357,50 @@ AlgorithmDLLList::~AlgorithmDLLList(void)
 
 bool	AlgorithmDLLList::LoadDLL(const QString &filename)
 {
+	QString	AddLibDir=FindAdditionalLibDir(GetLayersBase(), filename);
+	bool	loaded=false;
+
 	DllLib.setFileName(filename);
-	if(DllLib.load()==false)
+
+#if defined(Q_OS_WIN) || defined(_WIN32)
+	{
+		QMutexLocker	locker(&s_AdditionalLibMutex);
+		wchar_t	prevDir[MAX_PATH]={};
+		DWORD	prevLen=0;
+		bool	changedDllDir=false;
+
+		if(AddLibDir.isEmpty()==false && HasAdditionalDllsWin(AddLibDir)==true){
+			prevLen=GetDllDirectoryW(MAX_PATH, prevDir);
+			QString	nativeDir=QDir::toNativeSeparators(AddLibDir);
+			SetDllDirectoryW(reinterpret_cast<LPCWSTR>(nativeDir.utf16()));
+			changedDllDir=true;
+		}
+
+		loaded=DllLib.load();
+
+		if(changedDllDir==true){
+			if(prevLen>0 && prevLen<MAX_PATH){
+				SetDllDirectoryW(prevDir);
+			}
+			else{
+				SetDllDirectoryW(NULL);
+			}
+		}
+	}
+#else
+	{
+		QMutexLocker	locker(&s_AdditionalLibMutex);
+		if(AddLibDir.isEmpty()==false){
+			PreloadAdditionalLibrariesLinux(AddLibDir);
+		}
+		loaded=DllLib.load();
+	}
+#endif
+
+	if(loaded==false){
 		return(false);
+	}
+
 	DLL_GetDLLType				=(WORD (*)(void))DllLib.resolve("DLL_GetDLLType");
 	DLL_GetOrganization			=(bool (*)(QString &))DllLib.resolve("DLL_GetOrganization");
 	DLL_GetName					=(bool (*)(QString &Root ,QString &Name))DllLib.resolve("DLL_GetName");

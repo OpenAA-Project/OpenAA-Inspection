@@ -19,7 +19,6 @@
 #ifndef CONTECNC3D_H
 #define CONTECNC3D_H
 
-#include <QMainWindow>
 #include "ui_ContecNC3D.h"
 #include "XContecNC3DInfo.h"
 #include<QTimer>

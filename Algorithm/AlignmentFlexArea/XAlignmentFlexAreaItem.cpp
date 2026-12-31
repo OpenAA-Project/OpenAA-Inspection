@@ -1047,7 +1047,7 @@ void    AlignmentFlexAreaItem::MoveTo(int dx ,int dy)
 	MasterY	+=dy;
 }
 
-bool	AlignmentFlexAreaItem::GetVisible(void)	
+bool	AlignmentFlexAreaItem::GetVisible(void)	const
 {
 	if(AlgorithmItemPI::GetVisible()==false)
 		return false;
